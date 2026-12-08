@@ -14,12 +14,18 @@ import pyarrow.parquet as pq
 ap = argparse.ArgumentParser(); ap.add_argument("--introns", required=True); ap.add_argument("--name", required=True)
 ap.add_argument("--outdir", required=True); ap.add_argument("--id", type=float, default=0.85)
 ap.add_argument("--min-members", type=int, default=5); ap.add_argument("--min-genes", type=int, default=3)
+ap.add_argument("--genomes", default=""); ap.add_argument("--max-per-genome", type=int, default=0)
 ap.add_argument("--threads", type=int, default=1); ap.add_argument("--tmp", default=os.environ.get("SCRATCH", "/tmp"))
 a = ap.parse_args()
-t = pq.read_table(a.introns, columns=["genome", "intron_id", "transcript_id", "seq", "len"]).to_pydict()
+KEEP = {l.split("\t")[0] for l in open(a.genomes).read().splitlines()[1:]} if a.genomes else None
 by = {}
-for g, i, tr, s, l in zip(t["genome"], t["intron_id"], t["transcript_id"], t["seq"], t["len"]):
-    by.setdefault(g, []).append((i, tr, s, l))
+pf = pq.ParquetFile(a.introns)
+for rg in range(pf.num_row_groups):
+    t = pf.read_row_group(rg, columns=["genome", "intron_id", "transcript_id", "seq", "len"]).to_pydict()
+    for g, i, tr, s, l in zip(t["genome"], t["intron_id"], t["transcript_id"], t["seq"], t["len"]):
+        if KEEP is not None and g not in KEEP: continue
+        if a.max_per_genome and len(by.get(g, [])) >= a.max_per_genome: continue
+        by.setdefault(g, []).append((i, tr, s, l))
 cl = open(os.path.join(a.outdir, f"introner_{a.name}_clusters.tsv"), "w"); cl.write("genome\tcluster\tn_members\tn_transcripts\tmean_len\trep_intron_id\n")
 sm = open(os.path.join(a.outdir, f"introner_{a.name}_summary.tsv"), "w"); sm.write("genome\tn_introns\tn_families\tn_introns_in_families\tfrac_in_families\n")
 for g, L in by.items():

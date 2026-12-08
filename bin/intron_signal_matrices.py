@@ -13,7 +13,10 @@ Run with /usr/bin/python3.12.
 import argparse, os
 import numpy as np, pyarrow as pa, pyarrow.parquet as pq
 ap = argparse.ArgumentParser(); ap.add_argument("--introns", required=True); ap.add_argument("--name", required=True)
-ap.add_argument("--outdir", required=True); a = ap.parse_args()
+ap.add_argument("--outdir", required=True); ap.add_argument("--genomes", default=""); ap.add_argument("--max-per-genome", type=int, default=0)
+a = ap.parse_args()
+KEEP = {l.split("\t")[0] for l in open(a.genomes).read().splitlines()[1:]} if a.genomes else None
+SEEN = {}
 BASES = "ACGT"; IDX = {c: i for i, c in enumerate(BASES)}
 MOTIF = "TACTAAC"
 def best_bp(seq):
@@ -28,6 +31,10 @@ pwm = {}; bpk = {}; bpd = {}
 for rg in range(pf.num_row_groups):
     t = pf.read_row_group(rg, columns=["genome", "seq"]).to_pydict()
     for g, s in zip(t["genome"], t["seq"]):
+        if KEEP is not None and g not in KEEP: continue
+        if a.max_per_genome:
+            SEEN[g] = SEEN.get(g, 0) + 1
+            if SEEN[g] > a.max_per_genome: continue
         if len(s) < 12: continue
         P = pwm.setdefault(g, {"5ss": np.zeros((12, 4), np.int64), "3ss": np.zeros((30, 4), np.int64)})
         for j in range(12):
