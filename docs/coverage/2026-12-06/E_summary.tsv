@@ -1,0 +1,33 @@
+item	count
+A replaced assemblies listed	11
+A  still on the old ASMID in species	5
+B suppress.txt entries	239
+B  still rows in species	103
+B  of those with data in a result table	2
+C orphan (table,key) pairs	57
+C  distinct non_locustag_key	15
+C  distinct locustag_not_in_species	16
+D species with no gene_info rows	254
+D  skipped_too_small	147
+D  suppressed	100
+D  no_folder	3
+D  folder_without_predict_results	3
+D  predicted_but_not_in_tables	1
+D    skipped_too_small:preflight_small_fragmented	116
+D    skipped_too_small:preflight_too_small	7
+D    skipped_too_small:preflight_no_training_contigs	5
+D    skipped_too_small:funannotate_too_few_models:17	2
+D    skipped_too_small:funannotate_too_few_models:9	2
+D    skipped_too_small:funannotate_too_few_models:21	2
+D    skipped_too_small:funannotate_too_few_models:28	2
+D    skipped_too_small:funannotate_too_few_models:24	1
+D    skipped_too_small:funannotate_too_few_models:2	1
+D    skipped_too_small:funannotate_too_few_models:29	1
+D    skipped_too_small:funannotate_too_few_models:26	1
+D    skipped_too_small:funannotate_too_few_models:15	1
+D    skipped_too_small:funannotate_too_few_models:14	1
+D    skipped_too_small:funannotate_too_few_models:11	1
+D    skipped_too_small:funannotate_too_few_models:25	1
+D    skipped_too_small:funannotate_too_few_models:7	1
+D    skipped_too_small:funannotate_too_few_models:13	1
+D    skipped_too_small:funannotate_too_few_models:23	1

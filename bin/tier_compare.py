@@ -39,8 +39,8 @@ for r in con.execute("""select phylum, sum((tc='PASA')::int), sum((tc='BUSCO')::
     w(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} |")
 w("\n## Tier A: splice-site pair fractions per phylum (Tier A genomes, summed introns)\n")
 w("| phylum | introns | GT-AG | GC-AG | AT-AC | other |\n|---|---|---|---|---|---|")
-for r in con.execute(f"""select a.phylum, sum(n), sum(n) filter (splice_5='GT' and splice_3='AG')/sum(n), sum(n) filter (splice_5='GC' and splice_3='AG')/sum(n),
-   sum(n) filter (splice_5='AT' and splice_3='AC')/sum(n), 1 - (sum(n) filter ((splice_5='GT' and splice_3='AG') or (splice_5='GC' and splice_3='AG') or (splice_5='AT' and splice_3='AC')))/sum(n)
+for r in con.execute(f"""select a.phylum, sum(n), coalesce(sum(n) filter (splice_5='GT' and splice_3='AG'),0)/sum(n), coalesce(sum(n) filter (splice_5='GC' and splice_3='AG'),0)/sum(n),
+   coalesce(sum(n) filter (splice_5='AT' and splice_3='AC'),0)/sum(n), 1 - coalesce(sum(n) filter ((splice_5='GT' and splice_3='AG') or (splice_5='GC' and splice_3='AG') or (splice_5='AT' and splice_3='AC')),0)/sum(n)
    from read_parquet('{D}/summary/genome_splice_pairs.parquet') p join a on a.g=p.genome group by 1 order by 2 desc""").fetchall():
     w(f"| {r[0]} | {int(r[1])} | {r[2]:.4f} | {r[3]:.4f} | {r[4]:.5f} | {r[5]:.4f} |")
 # Tier B paired

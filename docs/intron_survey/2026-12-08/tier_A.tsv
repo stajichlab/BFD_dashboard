@@ -1,0 +1,469 @@
+LOCUSTAG	PHYLUM	CLASS	GENUS	SPECIES	busco_complete	training_class	note
+F464DE56	Basidiomycota	Agaricomycetes	Jaapia	Jaapia argillacea	99.6	BUSCO	
+FEC9051D	Basidiomycota	Agaricomycetes	Guyanagaster	Guyanagaster necrorhizus	99.3	BUSCO	
+F19F014C	Basidiomycota	Agaricomycetes	Royoungia	Royoungia palumana	97.8	BUSCO	
+F758E30B	Basidiomycota	Agaricomycetes	Heimioporus	Heimioporus aff. retisporus	91.0	BUSCO	
+F3C6D0A1	Basidiomycota	Agaricomycetes	Tricholomella	Tricholomella constricta	98.9	PASA	
+FCC6441C	Basidiomycota	Agaricomycetes	Lactarius	Lactarius deliciosus	99.3	PASA	
+FBEC887B	Basidiomycota	Agaricomycetes	Protostropharia	Protostropharia sp. ZRL20200861	99.6	BUSCO	
+FC79E456	Basidiomycota	Agaricomycetes	Porogramme	Porogramme epimiltina	98.3	BUSCO	
+FA0AC598	Basidiomycota	Agaricomycetes	Irpex	Irpex laceratus	99.7	BUSCO	
+F62A08F8	Basidiomycota	Agaricomycetes	Ramariopsis	Ramariopsis corniculata	99.0	BUSCO	
+F2F84183	Basidiomycota	Agaricomycetes	Antrodiella	Antrodiella citrinella	98.9	BUSCO	
+FCAE58FD	Basidiomycota	Agaricomycetes	Candolleomyces	Candolleomyces aberdarensis	99.2	BUSCO	
+F0CDC540	Basidiomycota	Agaricomycetes	Clavulina	Clavulina sp. PMI_390	97.1	BUSCO	
+FA44B50B	Basidiomycota	Agaricomycetes	Spongiforma	Spongiforma cf. squarepantsii	52.3	BUSCO	
+FB5B1D00	Basidiomycota	Agaricomycetes	Gloeopeniophorella	Gloeopeniophorella convolvens	98.1	BUSCO	
+FFADAD41	Basidiomycota	Agaricomycetes	Fomitiporia	Fomitiporia mediterranea	99.5	PASA	
+F0091375	Basidiomycota	Agaricomycetes	Armillaria	Armillaria ostoyae	99.6	PASA	
+FBE7A065	Basidiomycota	Agaricomycetes	Mycena	Mycena galericulata	99.5	PASA	
+F79FEBB7	Basidiomycota	Agaricomycetes	Termitomyces	Termitomyces sp. T70a	99.6	BUSCO	
+F6E446AF	Basidiomycota	Agaricomycetes	Lenzites	Lenzites betulinus	99.0	BUSCO	
+FF584383	Basidiomycota	Agaricomycetes	Amylocystis	Amylocystis lapponica	95.4	BUSCO	
+F3616C3A	Basidiomycota	Agaricomycetes	Rugiboletus	Rugiboletus extremiorientalis	49.6	BUSCO	
+F893C3FA	Basidiomycota	Agaricomycetes	Pholiota	Pholiota brunnescens	99.6	BUSCO	
+F0CF8D08	Basidiomycota	Agaricomycetes	Rubinoboletus	Rubinoboletus rubinus	51.6	own-reuse-BUSCO	
+F0B88F2F	Basidiomycota	Agaricomycetes	Mucidula	Mucidula mucida	97.4	BUSCO	
+F0C44CC3	Basidiomycota	Agaricomycetes	Cystoderma	Cystoderma amianthinum	99.2	BUSCO	
+FE0250B3	Basidiomycota	Agaricomycetes	Laetiporus	Laetiporus sulphureus	99.5	PASA	
+F0465657	Basidiomycota	Agaricomycetes	Gymnopilus	Gymnopilus sp. ZRL20210270E	99.4	BUSCO	
+FA1B47E3	Basidiomycota	Agaricomycetes	Ampulloclitocybe	Ampulloclitocybe clavipes	99.6	BUSCO	
+F64028C5	Basidiomycota	Agaricomycetes	Meruliopsis	Meruliopsis variegata	96.7	BUSCO	
+FB219AA8	Basidiomycota	Agaricomycetes	Sanguinoderma	Sanguinoderma rugosum	99.7	BUSCO	
+FD817A2A	Basidiomycota	Agaricomycetes	Fistulina	Fistulina hepatica	98.7	BUSCO	
+F6714C01	Basidiomycota	Agaricomycetes	Mycocalia	Mycocalia duriaeana	36.7	BUSCO	
+FB82E819	Basidiomycota	Agaricomycetes	Phlebiopsis	Phlebiopsis sp. L20-19	99.4	BUSCO	
+FBBE50E5	Basidiomycota	Agaricostilbomycetes	Sterigmatomyces	Sterigmatomyces hyphaenes	89.0	BUSCO	
+FB950F4F	Basidiomycota	Agaricostilbomycetes	Kurtzmanomyces	Kurtzmanomyces sp. YL-2025a	89.2	BUSCO	
+F7B103CA	Basidiomycota	Agaricostilbomycetes	Cystobasidiopsis	Cystobasidiopsis lactophilus	90.6	BUSCO	
+F9FDEFE1	Basidiomycota	Agaricostilbomycetes	Kondoa	Kondoa malvinella	91.1	BUSCO	
+F4259DD7	Basidiomycota	Tremellomycetes	Holtermannia	Holtermannia corniformis	95.9	BUSCO	
+FF8A3D2E	Basidiomycota	Tremellomycetes	Tremella	Tremella fuciformis	96.7	PASA	
+FD44D908	Basidiomycota	Tremellomycetes	Pascua	Pascua sp. PH3313A	97.2	BUSCO	
+F56E78F8	Basidiomycota	Tremellomycetes	Cryptococcus	Cryptococcus neoformans	97.4	PASA	
+F0625E0F	Basidiomycota	Tremellomycetes	Kwoniella	Kwoniella heveanensis	97.5	BUSCO	
+F33AF0CE	Basidiomycota	Tremellomycetes	Mrakia	Mrakia hoshinonis	92.4	BUSCO	
+FB97012B	Basidiomycota	Tremellomycetes	Holtermanniella	Holtermanniella nyarrowii	96.0	BUSCO	
+F4A9C2EC	Basidiomycota	Tremellomycetes	Kockovaella	Kockovaella fuzhouensis	96.7	BUSCO	
+F72C339E	Basidiomycota	Tremellomycetes	Apiotrichum	Apiotrichum mycotoxinovorans	97.6	PASA	
+F0AF3B58	Basidiomycota	Tremellomycetes	Saitozyma	Saitozyma sp. JCM 24511	97.1	BUSCO	
+F102C8CB	Basidiomycota	Tremellomycetes	Tausonia	Tausonia pullulans	91.8	PASA	
+FD343C0D	Basidiomycota	Microbotryomycetes	Trigonosporomyces	Trigonosporomyces sp. YL-2025a	87.4	BUSCO	
+F71490B2	Basidiomycota	Microbotryomycetes	Glaciozyma	Glaciozyma antarctica	96.1	BUSCO	
+F1B8EB63	Basidiomycota	Microbotryomycetes	Leucosporidium	Leucosporidium creatinivorum	97.1	PASA	
+F7CEB1BD	Basidiomycota	Microbotryomycetes	Reniforma	Reniforma strues	76.6	BUSCO	
+F7D9855F	Basidiomycota	Microbotryomycetes	Meredithblackwellia	Meredithblackwellia eburnea	95.0	BUSCO	
+FEEC3D92	Basidiomycota	Microbotryomycetes	Sporobolomyces	Sporobolomyces salmonicolor	96.7	BUSCO	
+FBBC614A	Basidiomycota	Microbotryomycetes	Rhodotorula	Rhodotorula pacifica	97.3	BUSCO	
+F272F6E1	Basidiomycota	Pucciniomycetes	Melampsora	Melampsora americana	95.9	BUSCO	
+F90F14B6	Basidiomycota	Pucciniomycetes	Endocronartium	Endocronartium harknessii	38.3	BUSCO	
+FC20AD55	Basidiomycota	Pucciniomycetes	Uromyces	Uromyces viciae-fabae	86.7	own-reuse-BUSCO	
+F9E4744C	Basidiomycota	Pucciniomycetes	Hemileia	Hemileia vastatrix	95.5	PASA	
+FB682192	Basidiomycota	Pucciniomycetes	Puccinia	Puccinia graminis	94.7	PASA	
+FB7EFA92	Basidiomycota	Ustilaginomycetes	Sporisorium	Sporisorium graminicola	97.8	PASA	
+FD157492	Basidiomycota	Ustilaginomycetes	Ustilago	Ustilago crameri	97.8	BUSCO	
+F08096FB	Basidiomycota	Ustilaginomycetes	Moesziomyces	Moesziomyces rugulosus	97.6	BUSCO	
+FBF1FC94	Basidiomycota	Ustilaginomycetes	Violaceomyces	Violaceomyces palustris	94.6	BUSCO	
+F5551264	Basidiomycota	Ustilaginomycetes	Mycosarcoma	Mycosarcoma maydis	97.2	BUSCO	
+FFBF3543	Basidiomycota	Ustilaginomycetes	Pseudozyma	Pseudozyma pruni	97.7	BUSCO	
+FE85A8B4	Basidiomycota	Ustilaginomycetes	Kalmanozyma	Kalmanozyma brasiliensis	97.1	BUSCO	
+F2E00E46	Basidiomycota	Cystobasidiomycetes	Cystobasidium	Cystobasidium pallidum	93.4	BUSCO	
+F80D5443	Basidiomycota	Cystobasidiomycetes	Cystastrum	Cystastrum externum	83.1	BUSCO	
+F9136DAA	Basidiomycota	Cystobasidiomycetes	Symmetrospora	Symmetrospora coprosmae	92.9	BUSCO	
+FE289278	Basidiomycota	Cystobasidiomycetes	Naohidea	Naohidea sebacea	91.2	BUSCO	
+F36687D7	Basidiomycota	Mixiomycetes	Mixia	Mixia osmundae	91.5	BUSCO	
+F940B56A	Basidiomycota	Dacrymycetes	Dacryopinax	Dacryopinax primogenitus	97.1	BUSCO	
+F13F58B8	Basidiomycota	Dacrymycetes	Calocera	Calocera cornea	98.1	BUSCO	
+F7FF3227	Basidiomycota	Exobasidiomycetes	Meira	Meira miltonrushii	97.2	BUSCO	
+FB04F47E	Basidiomycota	Exobasidiomycetes	Tilletiaria	Tilletiaria anomala	95.9	BUSCO	
+FDC7E164	Basidiomycota	Exobasidiomycetes	Pseudomicrostroma	Pseudomicrostroma phylloplanum	95.5	BUSCO	
+F8305898	Basidiomycota	Exobasidiomycetes	Sympodiomycopsis	Sympodiomycopsis kandeliae	95.5	BUSCO	
+FE194081	Basidiomycota	Exobasidiomycetes	Tilletiopsis	Tilletiopsis washingtonensis	93.7	BUSCO	
+FAB2FA7C	Basidiomycota	Exobasidiomycetes	Quambalaria	Quambalaria eucalypti	90.7	BUSCO	
+F1B0566C	Basidiomycota	Exobasidiomycetes	Exobasidium	Exobasidium rhododendri	97.0	BUSCO	
+FC8FFADD	Basidiomycota	Exobasidiomycetes	Salmacisia	Salmacisia buchloeana	92.2	BUSCO	
+FB5C9F7D	Basidiomycota	Peribolosporomycetes	Peribolospora	Peribolospora kevripleyi	96.9	BUSCO	
+F4CE132E	Basidiomycota	Wallemiomycetes	Wallemia	Wallemia mellicola	88.0	BUSCO	
+F4909EF4	Basidiomycota	Classiculomycetes	Classicula	Classicula fluitans	88.9	BUSCO	
+FDB08AFC	Basidiomycota	Spiculogloeomycetes	Phyllozyma	Phyllozyma linderae	88.0	BUSCO	
+F90996AD	Basidiomycota	Tritirachiomycetes	Tritirachium	Tritirachium sp. CBS 265.96	84.7	BUSCO	
+F76D1687	Basidiomycota	Geminibasidiomycetes	Basidioascus	Basidioascus undulatus	97.1	BUSCO	
+FF98D398	Basidiomycota	Atractiellomycetes	Atractiella	Atractiella rhizophila	85.6	BUSCO	
+F5DAAAF3	Basidiomycota	Moniliellomycetes	Moniliella	Moniliella sp. wahieum	83.2	BUSCO	
+FFB6F341	Ascomycota	Sordariomycetes	Celoporthe	Celoporthe dispersa	99.7	BUSCO	
+F646B309	Ascomycota	Sordariomycetes	Eutypa	Eutypa lata	99.8	BUSCO	
+FB7F8AEB	Ascomycota	Sordariomycetes	Truncatella	Truncatella angustata	99.6	PASA	
+FEEFED20	Ascomycota	Sordariomycetes	Wilhelmdebeerea	Wilhelmdebeerea oxyuri	99.2	BUSCO	
+F978FEAC	Ascomycota	Sordariomycetes	Rosellinia	Rosellinia necatrix	99.3	PASA	
+F990FAD3	Ascomycota	Sordariomycetes	Dendrostoma	Dendrostoma leiphaemia	99.6	BUSCO	
+FD418F3C	Ascomycota	Sordariomycetes	Pseudofusicolla	Pseudofusicolla belgica	99.6	BUSCO	
+F77F16E8	Ascomycota	Sordariomycetes	Ceratocystis	Ceratocystis fimbriata	99.3	BUSCO	
+F00A4F77	Ascomycota	Sordariomycetes	Huntiella	Huntiella moniliformis	98.9	BUSCO	
+FAED2092	Ascomycota	Sordariomycetes	Niveomyces	Niveomyces insectorum	96.6	BUSCO	
+FEEB07FD	Ascomycota	Sordariomycetes	Thermothielavioides	Thermothielavioides terrestris	99.6	BUSCO	
+F379C868	Ascomycota	Sordariomycetes	Hapsidospora	Hapsidospora chrysogena	99.6	ab-initio-reuse	
+FF0B17B2	Ascomycota	Sordariomycetes	Akanthomyces	Akanthomyces muscarius	99.9	PASA	
+F573F648	Ascomycota	Sordariomycetes	Torrubiellomyces	Torrubiellomyces zombiae	95.9	BUSCO	
+FC2720DD	Ascomycota	Sordariomycetes	Stachybotrys	Stachybotrys echinatus	99.6	BUSCO	
+F105EECF	Ascomycota	Sordariomycetes	Phomopsis	Phomopsis mahothocarpi	99.6	BUSCO	
+FDFA0628	Ascomycota	Sordariomycetes	Phyllachora	Phyllachora maydis	98.8	BUSCO	
+FA317EBD	Ascomycota	Sordariomycetes	Gnomoniopsis	Gnomoniopsis sp. YN0743	99.4	BUSCO	
+F54A0BF8	Ascomycota	Sordariomycetes	Conoideocrella	Conoideocrella luteorostrata	99.4	BUSCO	
+FE9E38D7	Ascomycota	Sordariomycetes	Thielaviopsis	Thielaviopsis euricoi	99.2	BUSCO	
+FBA8C1A3	Ascomycota	Sordariomycetes	Neurospora	Neurospora cerealis	99.9	BUSCO	
+FE0FB23B	Ascomycota	Sordariomycetes	Furcasterigmium	Furcasterigmium furcatum	98.7	BUSCO	
+F9CE6946	Ascomycota	Sordariomycetes	Codinaeella	Codinaeella sp. EC4	99.2	BUSCO	
+FBAA30D0	Ascomycota	Sordariomycetes	Coccinonectria	Coccinonectria pachysandricola	99.5	BUSCO	
+F97D7DA3	Ascomycota	Sordariomycetes	Mycogone	Mycogone sp. X01501	99.6	BUSCO	
+F0000039	Ascomycota	Sordariomycetes	Scedosporium	Scedosporium aurantiacum	99.8	PASA	
+FFAD1117	Ascomycota	Sordariomycetes	Humicola	Humicola sp. MLY179	99.3	BUSCO	
+F93111FD	Ascomycota	Sordariomycetes	Alloperoneutypa	Alloperoneutypa sp. GZCC 26-0136	99.5	BUSCO	
+FEA343C5	Ascomycota	Pichiomycetes	Komagataella	Komagataella phaffii	82.9	PASA	
+F0699BD5	Ascomycota	Pichiomycetes	Teunomyces	Teunomyces kruisii	83.4	BUSCO	
+F69D6841	Ascomycota	Pichiomycetes	Lodderomyces	Lodderomyces metapsilosis	81.3	BUSCO	
+F9905936	Ascomycota	Pichiomycetes	Danielia	Danielia reshetovae	81.9	BUSCO	
+F24B1BD2	Ascomycota	Pichiomycetes	Intestinozyma	Intestinozyma alai	80.5	BUSCO	
+F7AB0556	Ascomycota	Pichiomycetes	Helenozyma	Helenozyma rhizophorensis	80.5	BUSCO	
+F88D5A02	Ascomycota	Pichiomycetes	Saturnispora	Saturnispora zaruensis	74.5	BUSCO	
+FEE46F7A	Ascomycota	Pichiomycetes	Pachysolen	Pachysolen tannophilus	82.4	BUSCO	
+FE43399E	Ascomycota	Pichiomycetes	Schwanniomyces	Schwanniomyces occidentalis	83.8	BUSCO	
+F102D2A7	Ascomycota	Pichiomycetes	Nematodospora	Nematodospora anomalae	82.9	BUSCO	
+FD6D7CE7	Ascomycota	Pichiomycetes	Wilhelminamyces	Wilhelminamyces savonicus	82.4	BUSCO	
+FEC3FC83	Ascomycota	Pichiomycetes	Ambrosiozyma	Ambrosiozyma philentoma	82.1	BUSCO	
+FE7B72C4	Ascomycota	Pichiomycetes	Nakazawaea	Nakazawaea ishiwadae	84.1	BUSCO	
+FDF0739E	Ascomycota	Pichiomycetes	Hemisphaericaspora	Hemisphaericaspora nanyangensis	81.4	BUSCO	
+F7123ADE	Ascomycota	Eurotiomycetes	Fonsecaea	Fonsecaea pedrosoi	98.8	BUSCO	
+F1047EE5	Ascomycota	Eurotiomycetes	Byssoonygena	Byssoonygena ceratinophila	96.2	BUSCO	
+F17CA823	Ascomycota	Eurotiomycetes	Onygena	Onygena corvina	98.8	BUSCO	
+F192E294	Ascomycota	Eurotiomycetes	Pseudophaeomoniella	Pseudophaeomoniella oleicola	99.5	BUSCO	
+F0D9437A	Ascomycota	Eurotiomycetes	Anthracina	Anthracina ramosa	98.6	BUSCO	
+FCA5E144	Ascomycota	Eurotiomycetes	Ascosphaera	Ascosphaera apis	96.0	PASA	
+F0C54309	Ascomycota	Eurotiomycetes	Arthroderma	Arthroderma sp. MBC 290	99.2	BUSCO	
+FB82DBAA	Ascomycota	Eurotiomycetes	Elaphomyces	Elaphomyces granulatus	98.5	BUSCO	
+FDFA1A9D	Ascomycota	Eurotiomycetes	Muellerella	cf. Muellerella sp. BF14	98.6	BUSCO	
+F3B131E9	Ascomycota	Eurotiomycetes	Arachnomyces	Arachnomyces sp. PD_36	99.6	BUSCO	
+F3903710	Ascomycota	Eurotiomycetes	Malbranchea	Malbranchea cinnamomea	99.0	BUSCO	
+FCC9E12F	Ascomycota	Eurotiomycetes	Knufia	Knufia petricola	98.6	PASA	
+F16C95E4	Ascomycota	Eurotiomycetes	Lithohypha	Lithohypha guttulata	98.6	BUSCO	
+FC3DA32D	Ascomycota	Eurotiomycetes	Endocarpon	Endocarpon pusillum	99.4	PASA	
+FD2192CD	Ascomycota	Dothideomycetes	Salinomyces	Salinomyces thailandicus	99.0	BUSCO	
+F2EE48A7	Ascomycota	Dothideomycetes	Floridaphiala	Floridaphiala radiotolerans	99.6	BUSCO	
+F649C75A	Ascomycota	Dothideomycetes	Karstenula	Karstenula rhodostoma	98.9	BUSCO	
+F4E48CF3	Ascomycota	Dothideomycetes	Verruconis	Verruconis gallopava	99.5	PASA	
+F1458033	Ascomycota	Dothideomycetes	Mycocentrospora	Mycocentrospora acerina	99.0	BUSCO	
+F2BB7E27	Ascomycota	Dothideomycetes	Elsinoe	Elsinoe ampelina	99.5	PASA	
+F2B0FEBC	Ascomycota	Dothideomycetes	Septoriella	Septoriella neoarundinis	98.9	BUSCO	
+F451B373	Ascomycota	Dothideomycetes	Byssothecium	Byssothecium circinans	98.9	BUSCO	
+FB075358	Ascomycota	Dothideomycetes	Dothistroma	Dothistroma septosporum	99.7	PASA	
+F2BF8CFA	Ascomycota	Dothideomycetes	Rhizosphaera	Rhizosphaera kalkhoffii	99.6	BUSCO	
+FD853B40	Ascomycota	Dothideomycetes	Lophiostoma	Lophiostoma macrostomum	98.8	BUSCO	
+F4A4F7CC	Ascomycota	Dothideomycetes	Dothidotthia	Dothidotthia symphoricarpi	99.0	BUSCO	
+FD57FD6A	Ascomycota	Dothideomycetes	Sclerotiophoma	Sclerotiophoma versabilis	99.0	BUSCO	
+FE5BFC7A	Ascomycota	Dothideomycetes	Lizonia	Lizonia empirigonia	99.1	BUSCO	
+F4EE98AD	Ascomycota	Dothideomycetes	Beverwykella	Beverwykella pulmonaria	99.4	BUSCO	
+F8D81143	Ascomycota	Dothideomycetes	Ophiosphaerella	Ophiosphaerella herpotricha	98.8	BUSCO	
+FE347AAE	Ascomycota	Dothideomycetes	Microthyrium	Microthyrium microscopicum	99.0	BUSCO	
+F5CF0355	Ascomycota	Dothideomycetes	Acrocalymma	Acrocalymma vagum	99.4	PASA	
+F9E7F636	Ascomycota	Dothideomycetes	Amniculicola	Amniculicola lignicola	99.1	BUSCO	
+F95736F6	Ascomycota	Dothideomycetes	Baudoinia	Baudoinia panamericana	99.5	BUSCO	
+F1FBD2D2	Ascomycota	Dothideomycetes	Saxispiralis	Saxispiralis lemnorum	86.4	BUSCO	
+F06C35B6	Ascomycota	Dothideomycetes	Lecanosticta	Lecanosticta acicola	99.1	BUSCO	
+F59477BF	Ascomycota	Dothideomycetes	Ascochyta	Ascochyta rabiei	99.2	ab-initio-reuse	
+F7746CC6	Ascomycota	Dothideomycetes	Alternaria	Alternaria ventricosa	99.5	BUSCO	
+F87CE563	Ascomycota	Lecanoromycetes	Villophora	Villophora microphyllina	84.5	BUSCO	
+FA57834A	Ascomycota	Lecanoromycetes	Acarospora	Acarospora socialis	99.6	BUSCO	
+F532BADB	Ascomycota	Lecanoromycetes	Xanthomendoza	Xanthomendoza sp. 1 TL-2023	92.2	BUSCO	
+F6CF62C2	Ascomycota	Lecanoromycetes	Cladonia	Cladonia uncialis	99.5	BUSCO	
+F3249D40	Ascomycota	Lecanoromycetes	Tuckermannopsis	Tuckermannopsis ciliaris	88.3	BUSCO	
+F695AFC7	Ascomycota	Lecanoromycetes	Brianaria	Brianaria bauschiana	88.5	BUSCO	
+FC82363D	Ascomycota	Lecanoromycetes	Melanelixia	Melanelixia glabra	66.3	BUSCO	
+F5A9A89C	Ascomycota	Lecanoromycetes	Crespoa	Crespoa crozalsiana	90.6	BUSCO	
+FF34001B	Ascomycota	Lecanoromycetes	Rhizocarpon	Rhizocarpon subgeminatum	93.2	BUSCO	
+FA787783	Ascomycota	Lecanoromycetes	Pseudocyphellaria	Pseudocyphellaria aurata	98.3	BUSCO	
+F0800C91	Ascomycota	Lecanoromycetes	Loxospora	Loxospora ochrophaea	99.3	BUSCO	
+F603B15E	Ascomycota	Lecanoromycetes	Ramalina	Ramalina farinacea	99.5	BUSCO	
+F0693843	Ascomycota	Lecanoromycetes	Xanthoparmelia	Xanthoparmelia taractica	99.4	BUSCO	
+FA1C622D	Ascomycota	Lecanoromycetes	Evernia	Evernia prunastri	99.6	BUSCO	
+F4616F58	Ascomycota	Lecanoromycetes	Sticta	Sticta sp. Lendemer_47364_NY-2795562	90.8	BUSCO	
+F0F26609	Ascomycota	Lecanoromycetes	Loekoesia	Loekoesia sp. 1 TL-2023	85.7	BUSCO	
+F4E3B9F1	Ascomycota	Lecanoromycetes	Pleopsidium	Pleopsidium flavum	88.6	BUSCO	
+FAABF78A	Ascomycota	Lecanoromycetes	Lignoscripta	Lignoscripta atroalba	99.5	BUSCO	
+FC72D032	Ascomycota	Lecanoromycetes	Protoblastenia	Protoblastenia rupestris	86.8	BUSCO	
+FA726085	Ascomycota	Lecanoromycetes	Niebla	Niebla homalea	99.1	BUSCO	
+FDA08A41	Ascomycota	Lecanoromycetes	Bachmanniomyces	Bachmanniomyces sp. S44760	99.2	BUSCO	
+F5C1CC8D	Ascomycota	Leotiomycetes	Oidiodendron	Oidiodendron maius	99.7	BUSCO	
+FE60BAC5	Ascomycota	Leotiomycetes	Glarea	Glarea lozoyensis	99.9	PASA	
+FFF662BE	Ascomycota	Leotiomycetes	Margaritispora	Margaritispora aquatica	99.8	BUSCO	
+FBE63F28	Ascomycota	Leotiomycetes	Leptodophora	Leptodophora sp. Broadleaf-Isolate-01	99.6	BUSCO	
+FA3F297A	Ascomycota	Leotiomycetes	Gamarada	Gamarada debralockiae	99.6	BUSCO	
+FC566554	Ascomycota	Leotiomycetes	Pyrenopeziza	Pyrenopeziza brassicae	99.6	BUSCO	
+FEA05764	Ascomycota	Leotiomycetes	Lanzia	Lanzia echinophila	83.2	BUSCO	
+F0858DA5	Ascomycota	Leotiomycetes	Ovulinia	Ovulinia azaleae	99.6	BUSCO	
+F8E2A55D	Ascomycota	Leotiomycetes	Gyoerffyella	Gyoerffyella rotula	99.7	BUSCO	
+FF887E32	Ascomycota	Leotiomycetes	Hyphodiscus	Hyphodiscus sp. D1413	99.6	BUSCO	
+FCF133E6	Ascomycota	Leotiomycetes	Chaetoscypha	Chaetoscypha palmicola	99.7	BUSCO	
+F74D2E4C	Ascomycota	Leotiomycetes	Acephala	Acephala macrosclerotiorum	99.6	BUSCO	
+FF3C82E0	Ascomycota	Leotiomycetes	Arachnopeziza	Arachnopeziza aurata	99.7	BUSCO	
+F9926188	Ascomycota	Leotiomycetes	Xenosphaeropsis	Xenosphaeropsis pyriputrescens	99.6	BUSCO	
+F0E3EC65	Ascomycota	Leotiomycetes	Myriosclerotinia	Myriosclerotinia curreyana	99.0	BUSCO	
+F6C65C5B	Ascomycota	Leotiomycetes	Clarireedia	Clarireedia jacksonii	99.6	PASA	
+F40A6D80	Ascomycota	Lipomycetes	Lipomyces	Lipomyces orientalis	94.0	BUSCO	
+FF5D997E	Ascomycota	Lipomycetes	Myxozyma	Myxozyma sirexii	93.0	BUSCO	
+F3AEFE5D	Ascomycota	Lipomycetes	Dipodascopsis	Dipodascopsis uninucleata	92.1	BUSCO	
+F45AB14C	Ascomycota	Lipomycetes	Neoaidaea	Neoaidaea tothii	93.1	BUSCO	
+F0B688F8	Ascomycota	Saccharomycetes	Petasospora	Petasospora fabianii	87.4	BUSCO	
+FF722744	Ascomycota	Saccharomycetes	Henningerozyma	Henningerozyma blattae	71.8	PASA	
+F7F61EE9	Ascomycota	Saccharomycetes	Saccharomyces	Saccharomyces cerevisiae x Saccharomyces eubayanus x Saccharomyces kudriavzevii x Saccharomyces uvarum	76.7	BUSCO	
+FE924AFD	Ascomycota	Saccharomycetes	Starmera	Starmera stellimalicola	81.5	BUSCO	
+F2CD093D	Ascomycota	Saccharomycetes	Jamesozyma	Jamesozyma lodderae	75.3	BUSCO	
+FAAA48E9	Ascomycota	Saccharomycetes	Liangdongia	Liangdongia dryadoides	86.0	BUSCO	
+F6D2977D	Ascomycota	Saccharomycetes	Grigorovia	Grigorovia humatica	71.9	BUSCO	
+F187FA91	Ascomycota	Saccharomycetes	Naumovozyma	Naumovozyma castellii	75.3	PASA	
+F0168B3C	Ascomycota	Saccharomycetes	Eremothecium	Eremothecium gossypii	76.2	BUSCO	
+F04CFDFB	Ascomycota	Saccharomycetes	Huiozyma	Huiozyma sinensis	72.7	BUSCO	
+F4084682	Ascomycota	Saccharomycetes	Arxiozyma	Arxiozyma telluris	72.5	BUSCO	
+FCA09E2E	Ascomycota	Dipodascomycetes	Grinbergsozyma	Grinbergsozyma bentonensis	84.8	BUSCO	
+FB7817FC	Ascomycota	Dipodascomycetes	Middelhovenomyces	Middelhovenomyces tepae	94.4	BUSCO	
+F51934E8	Ascomycota	Dipodascomycetes	Starmerella	Starmerella sirachaensis	72.2	BUSCO	
+FC22DC67	Ascomycota	Dipodascomycetes	Spencermartinsiella	Spencermartinsiella ligniputridi	94.0	BUSCO	
+F11DF9D5	Ascomycota	Dipodascomycetes	Sugiyamaella	Sugiyamaella lignohabitans	93.6	BUSCO	
+F9DD1E91	Ascomycota	Dipodascomycetes	Entelexis	Entelexis vaccinii	73.0	BUSCO	
+F5C4389D	Ascomycota	Dipodascomycetes	Deakozyma	Deakozyma indianensis	86.3	BUSCO	
+FCBB52DE	Ascomycota	Dipodascomycetes	Crinitomyces	Crinitomyces ghanaensis	88.1	BUSCO	
+F417D980	Ascomycota		Helicoceras	Helicoceras oryzae	99.0	BUSCO	
+F4C2B5A4	Ascomycota		Aristastoma	Aristastoma oeconomicum	98.8	BUSCO	
+FAFCEFBD	Ascomycota		Thelocarpon	Thelocarpon impressellum	99.2	BUSCO	
+F7DCCD49	Ascomycota		Sarcosagium	Sarcosagium campestre	98.5	BUSCO	
+FDE3DBED	Ascomycota		Anguillospora	Anguillospora crassa	99.7	BUSCO	
+F88C307D	Ascomycota		Caeruleum	Caeruleum heppii	99.7	BUSCO	
+F47D85C7	Ascomycota	Geoglossomycetes	Geoglossum	Geoglossum simile	98.6	BUSCO	
+F6A1822B	Ascomycota	Geoglossomycetes	Sarcoleotia	Sarcoleotia globosa	98.8	BUSCO	
+F624A265	Ascomycota	Geoglossomycetes	Sabuloglossum	Sabuloglossum arenarium	98.7	BUSCO	
+FB3604A4	Ascomycota	Geoglossomycetes	Nothomitra	Nothomitra cinnamomea	98.3	BUSCO	
+F87402E5	Ascomycota	Laboulbeniomycetes	Herpomyces	Herpomyces periplanetae	79.7	BUSCO	
+F02703F5	Ascomycota	Pezizomycetes	Wilcoxina	Wilcoxina mikolae	98.8	own-reuse-BUSCO	
+F4883A63	Ascomycota	Pezizomycetes	Terfezia	Terfezia boudieri	99.1	BUSCO	
+FA94C438	Ascomycota	Pezizomycetes	Tricharina	Tricharina praecox	97.0	BUSCO	
+FD054B29	Ascomycota	Pezizomycetes	Gyromitra	Gyromitra recurva	99.5	BUSCO	
+F4EC750B	Ascomycota	Pezizomycetes	Rhizina	Rhizina undulata	98.1	BUSCO	
+F4195DFA	Ascomycota	Pezizomycetes	Hydnotrya	Hydnotrya sp. 3 AD-2023	99.2	BUSCO	
+FF2CB73C	Ascomycota	Pezizomycetes	Marcelleina	Marcelleina donadinii	99.0	BUSCO	
+F36A162E	Ascomycota	Pezizomycetes	Piscidiscina	Piscidiscina leucoxantha	99.5	BUSCO	
+F3990BF3	Ascomycota	Pezizomycetes	Pseudodiscina	Pseudodiscina melaleucoides	99.1	BUSCO	
+F5D8B8B3	Ascomycota	Lichinomycetes	Watsoniomyces	Watsoniomyces obsoletus	97.3	BUSCO	
+F36F3AA5	Ascomycota	Lichinomycetes	Ephebe	Ephebe lanata	83.2	BUSCO	
+FC0630B4	Ascomycota	Lichinomycetes	Phylliscum	Phylliscum demangeonii	98.0	BUSCO	
+FE8D482B	Ascomycota	Lichinomycetes	Lichina	Lichina pygmaea	98.6	BUSCO	
+FF4070FC	Ascomycota	Sareomycetes	Sarea	Sarea resinae	99.1	BUSCO	
+F4173319	Ascomycota	Neolectomycetes	Neolecta	Neolecta irregularis	88.3	BUSCO	
+FB5CF295	Ascomycota	Taphrinomycetes	Protomyces	Protomyces arabidopsidicola	91.2	BUSCO	
+F929528F	Ascomycota	Taphrinomycetes	Taphrina	Taphrina wiesneri	93.1	BUSCO	
+FAD3C0EC	Ascomycota	Taphrinomycetes	Savitreella	Savitreella phatthalungensis	86.5	BUSCO	
+F3264CDE	Ascomycota	Xylonomycetes	Xylona	Xylona heveae	99.9	BUSCO	
+F3B4A0F0	Ascomycota	Novakomycetes	Novakomyces	Novakomyces olei	88.8	BUSCO	
+F6365D46	Ascomycota	Saitoellomycetes	Saitoella	Saitoella complicata	97.0	BUSCO	
+F5F0D4F4	Ascomycota	Sporopachydermiomycetes	Sporopachydermia	Sporopachydermia lactativora	87.7	BUSCO	
+F0EF08F0	Ascomycota	Arthoniomycetes	Zwackhia	Zwackhia viridis	88.6	BUSCO	
+FEDD44C9	Ascomycota	Arthoniomycetes	Coniocarpon	Coniocarpon cinnabarinum	93.5	BUSCO	
+F4A8841F	Ascomycota	Arthoniomycetes	Phaeococcomyces	Phaeococcomyces sp. EXF-18165	98.7	BUSCO	
+F89DCF30	Ascomycota	Arthoniomycetes	Opegrapha	Opegrapha moroziana	89.1	BUSCO	
+F7C1580B	Ascomycota	Arthoniomycetes	Chrysothrix	Chrysothrix sp. TS-e1954	97.8	BUSCO	
+F25738B3	Ascomycota	Coniocybomycetes	Sclerophora	Sclerophora amabilis	99.2	BUSCO	
+F484F006	Ascomycota	Coniocybomycetes	Chaenotheca	Chaenotheca gracillima	97.7	BUSCO	
+F0F8C45E	Ascomycota	Trigonopsidomycetes	Ascobotryozyma	Ascobotryozyma americana	84.8	BUSCO	
+FEB86B74	Ascomycota	Trigonopsidomycetes	Tortispora	Tortispora starmeri	83.3	BUSCO	
+F06605DD	Ascomycota	Trigonopsidomycetes	Trigonopsis	Trigonopsis cantarellii	91.2	BUSCO	
+FEE78F2D	Ascomycota	Schizosaccharomycetes	Schizosaccharomyces	Schizosaccharomyces osmophilus	84.7	BUSCO	
+F65DF58B	Ascomycota	Orbiliomycetes	Arthrobotrys	Arthrobotrys conoides	98.7	BUSCO	
+FD7A79A3	Ascomycota	Orbiliomycetes	Drechslerella	Drechslerella dactyloides	98.3	PASA	
+F23AAAAB	Ascomycota	Orbiliomycetes	Hyalorbilia	Hyalorbilia sp. HsImV25	95.1	BUSCO	
+F3B976A6	Ascomycota	Orbiliomycetes	Dactylellina	Dactylellina cionopaga	98.7	BUSCO	
+FF328DEF	Ascomycota	Pneumocystomycetes	Pneumocystis	Pneumocystis murina	87.3	BUSCO	
+FCA1EBEE	Ascomycota	Candelariomycetes	Pycnora	Pycnora praestabilis	99.2	BUSCO	
+F2AE9633	Ascomycota	Candelariomycetes	Candelina	Candelina mexicana	99.3	BUSCO	
+F18311DC	Ascomycota	Candelariomycetes	Candelaria	Candelaria pacifica	95.6	BUSCO	
+FD1C370C	Ascomycota	Xylobotryomycetes	Cirrosporium	Cirrosporium novae-zelandiae	99.3	BUSCO	
+F5FD6588	Ascomycota	Alloascoideomycetes	Alloascoidea	Alloascoidea africana	91.4	BUSCO	
+F45BD9C7	Kickxellomycota	Harpellomycetes	Furculomyces	Furculomyces boomerangus	80.9	BUSCO	
+F3D937C5	Kickxellomycota	Harpellomycetes	Capniomyces	Capniomyces stellatus	80.0	BUSCO	
+F23D95F9	Kickxellomycota	Harpellomycetes	Zancudomyces	Zancudomyces culisetae	75.0	PASA	
+F5C985FA	Kickxellomycota	Kickxellomycetes	Spiromyces	Spiromyces aspiralis	44.1	BUSCO	
+F4C3EFF5	Kickxellomycota	Kickxellomycetes	Dipsacomyces	Dipsacomyces acuminosporus	74.3	BUSCO	
+F43C8248	Kickxellomycota	Kickxellomycetes	Linderina	Linderina pennispora	91.1	PASA	
+F18CA942	Kickxellomycota	Kickxellomycetes	Mycoemilia	Mycoemilia scoparia	85.6	BUSCO	
+FE0E32D4	Kickxellomycota	Kickxellomycetes	Martensiomyces	Martensiomyces pterosporus	93.7	BUSCO	
+F0DE0BF4	Kickxellomycota	Kickxellomycetes	Coemansia	Coemansia spiralis	91.8	PASA	
+F4FD0401	Kickxellomycota	Dimargaritomycetes	Tieghemiomyces	Tieghemiomyces parasiticus	87.3	BUSCO	
+F4B9487E	Kickxellomycota	Dimargaritomycetes	Dispira	Dispira simplex	88.3	BUSCO	
+F1C537C3	Kickxellomycota	Dimargaritomycetes	Dimargaris	Dimargaris cristalligena	87.2	BUSCO	
+F7FE4923	Kickxellomycota		Ramicandelaber	Ramicandelaber brevisporus	76.9	BUSCO	
+F9F51274	Kickxellomycota	Kickxellomycetes	Kickxella	Kickxella alabastrina	89.6	PASA	
+F1D30920	Kickxellomycota	Harpellomycetes	Smittium	Smittium angustum	81.4	BUSCO	
+F2D4453A	Glomeromycota	Glomeromycetes	Cetraspora	Cetraspora pellucida	89.8	BUSCO	
+FC303ED2	Glomeromycota	Glomeromycetes	Geosiphon	Geosiphon pyriformis	90.1	BUSCO	
+F7D7056F	Glomeromycota	Glomeromycetes	Acaulospora	Acaulospora colombiana	79.1	BUSCO	
+FED7A29A	Glomeromycota	Glomeromycetes	Funneliformis	Funneliformis geosporum	91.3	own-reuse-BUSCO	
+FBDE6CDC	Glomeromycota	Glomeromycetes	Racocetra	Racocetra fulgida	64.7	BUSCO	
+F3A2FF18	Glomeromycota	Glomeromycetes	Oehlia	Oehlia diaphana	92.6	BUSCO	
+F359FEE0	Glomeromycota	Glomeromycetes	Diversispora	Diversispora epigaea	91.4	BUSCO	
+F232E018	Glomeromycota	Glomeromycetes	Dentiscutata	Dentiscutata erythropus	87.0	own-reuse-BUSCO	
+FDB574B3	Glomeromycota	Glomeromycetes	Rhizophagus	Rhizophagus irregularis	92.5	PASA	
+F5931C4A	Glomeromycota	Glomeromycetes	Paraglomus	Paraglomus brasilianum	90.6	BUSCO	
+F37C7C9A	Glomeromycota	Glomeromycetes	Scutellospora	Scutellospora calospora	25.4	BUSCO	
+F9F7649B	Glomeromycota	Glomeromycetes	Ambispora	Ambispora gerdemannii	90.8	BUSCO	
+FD3A14F2	Glomeromycota	Glomeromycetes	Gigaspora	Gigaspora rosea	91.7	PASA	
+F1815028	Glomeromycota	Glomeromycetes	Entrophospora	Entrophospora sp. SA101	88.0	BUSCO	
+F9C77A76	Glomeromycota	Glomeromycetes	Glomus	Glomus cerebriforme	91.9	BUSCO	
+F71A943E	Microsporidia		Ordospora	Ordospora colligata	12.6	ab-initio-reuse	
+F0BB6585	Microsporidia		Trachipleistophora	Trachipleistophora hominis	9.8	BUSCO	
+F470390A	Microsporidia		Amphiamblys	Amphiamblys sp. WSBS2006	12.6	BUSCO	
+FF24C1C4	Microsporidia		Anncaliia	Anncaliia algerae	8.3	PASA	
+F22B00B3	Microsporidia		Encephalitozoon	Encephalitozoon romaleae	13.0	BUSCO	
+F93EB3E4	Microsporidia		Vavraia	Vavraia culicis	10.2	BUSCO	
+F4684146	Microsporidia		Agmasoma	Agmasoma carcini nom. nud.	5.7	BUSCO	
+FB120E04	Microsporidia		Dictyocoela	Dictyocoela muelleri	8.5	BUSCO	
+F53B2856	Microsporidia		Vittaforma	Vittaforma corneae	8.7	BUSCO	
+FF93C64C	Microsporidia		Nucleospora	Nucleospora cyclopteri	7.2	BUSCO	
+FBFB4B38	Microsporidia		Hamiltosporidium	Hamiltosporidium tvaerminnensis	12.7	BUSCO	
+FEEC04D5	Microsporidia		Vairimorpha	Vairimorpha sp. gmOTU16 NHMUK010884576	10.6	BUSCO	
+FEEEF7F0	Microsporidia		Astathelohania	Astathelohania contejeani	12.9	BUSCO	
+F79C886E	Microsporidia		Hepatospora	Hepatospora eriocheir	5.1	BUSCO	
+F705FA39	Microsporidia		Nosema	Nosema astafloridana	11.8	ab-initio-reuse	
+F590564B	Microsporidia		Nematocida	Nematocida ironsii	11.1	BUSCO	
+FEEA49D5	Microsporidia		Edhazardia	Edhazardia aedis	8.9	BUSCO	
+F0F9A738	Microsporidia		Glugoides	Glugoides intestinalis	8.5	BUSCO	
+F8582F6F	Microsporidia		Pancytospora	Pancytospora philotis	7.6	BUSCO	
+F28A0749	Microsporidia		Binucleata	Binucleata daphniae	9.7	BUSCO	
+F9A30992	Microsporidia		Cucumispora	Cucumispora dikerogammari	4.8	BUSCO	
+FD2CF99B	Microsporidia		Enterocytospora	Enterocytospora artemiae	7.9	BUSCO	
+F8EC9299	Microsporidia		Enterocytozoon	Enterocytozoon bieneusi	6.2	BUSCO	
+F3D876A9	Microsporidia		Gurleya	Gurleya vavrai	10.3	BUSCO	
+F9E6004B	Microsporidia		Conglomerata	Conglomerata obtusa	10.2	BUSCO	
+F7740A5A	Microsporidia		Albopleistophora	Albopleistophora grylli	10.2	BUSCO	
+F11FA1E0	Microsporidia		Antonospora	Antonospora locustae	10.2	BUSCO	
+FDEA0ED3	Microsporidia		Ecytonucleospora	Ecytonucleospora hepatopenaei	6.1	ab-initio-reuse	
+F906E61A	Microsporidia		Enteropsectra	Enteropsectra breve	7.8	BUSCO	
+FAD41D01	Microsporidia		Enterospora	Enterospora canceri	7.0	BUSCO	
+FBAB06C3	Mucoromycota	Mucoromycetes	Thermomucor	Thermomucor indicae-seudaticae	97.3	BUSCO	
+FA3CC5B2	Mucoromycota	Mucoromycetes	Halteromyces	Halteromyces radiatus	98.0	BUSCO	
+FA853BAA	Mucoromycota	Mucoromycetes	Gilbertella	Gilbertella persicaria	98.0	PASA	
+FA45611F	Mucoromycota	Mucoromycetes	Radiomyces	Radiomyces spectabilis	98.3	BUSCO	
+F4CCC899	Mucoromycota	Mucoromycetes	Saksenaea	Saksenaea oblongispora	98.0	BUSCO	
+FE45FA48	Mucoromycota	Mucoromycetes	Mucor	Mucor ardhlaengiktus	98.5	BUSCO	
+F268574B	Mucoromycota	Endogonomycetes	Jimgerdemannia	Jimgerdemannia flammicorona	74.1	PASA	
+FA0FA9DE	Mucoromycota	Mucoromycetes	Spinellus	Spinellus fusiger	94.3	BUSCO	
+F19C9321	Mucoromycota	Mucoromycetes	Rhizopus	Rhizopus microsporus	98.7	PASA	
+F5387F0C	Mucoromycota	Mucoromycetes	Mycotypha	Mycotypha africana	97.4	BUSCO	
+FEBF3DD9	Mucoromycota	Mucoromycetes	Absidia	Absidia repens	97.9	BUSCO	
+F3B4DB5C	Mucoromycota	Mucoromycetes	Blakeslea	Blakeslea trispora	95.8	BUSCO	
+F75422C7	Mucoromycota	Mucoromycetes	Backusella	Backusella mclennaniae	98.0	BUSCO	
+FAC8BA67	Mucoromycota	Mucoromycetes	Syncephalastrum	Syncephalastrum contaminatum	97.8	BUSCO	
+F1E30E74	Mucoromycota	Mucoromycetes	Benjaminiella	Benjaminiella poitrasii	98.2	BUSCO	
+F7B78768	Mucoromycota	Mucoromycetes	Actinomucor	Actinomucor elegans	97.9	BUSCO	
+F19A1D49	Mucoromycota	Mucoromycetes	Parasitella	Parasitella parasitica	97.8	PASA	
+F50698D8	Mucoromycota	Mucoromycetes	Apophysomyces	Apophysomyces variabilis	98.1	BUSCO	
+FA4E09D3	Mucoromycota	Mucoromycetes	Phascolomyces	Phascolomyces articulosus	97.3	BUSCO	
+FAC60CBF	Mucoromycota	Mucoromycetes	Cunninghamella	Cunninghamella blakesleeana	98.0	BUSCO	
+F22945DF	Mucoromycota	Endogonomycetes	Bifiguratus	Bifiguratus adelaidae	95.9	BUSCO	
+FD954DD4	Mucoromycota	Mucoromycetes	Thamnidium	Thamnidium elegans	97.9	PASA	
+FAC0D8D0	Mucoromycota	Mucoromycetes	Helicostylum	Helicostylum pulchrum	97.9	PASA	
+F315D669	Mucoromycota	Mucoromycetes	Sporodiniella	Sporodiniella umbellata	95.2	BUSCO	
+F280C406	Mucoromycota	Mucoromycetes	Choanephora	Choanephora cucurbitarum	93.5	PASA	
+F6FD6BCA	Mucoromycota	Mucoromycetes	Hesseltinella	Hesseltinella vesiculosa	96.9	BUSCO	
+F08FC5A1	Mucoromycota	Mucoromycetes	Circinella	Circinella umbellata	98.0	BUSCO	
+F068107F	Mucoromycota	Mucoromycetes	Pilobolus	Pilobolus umbonatus	97.5	BUSCO	
+FD50F00E	Mucoromycota	Mucoromycetes	Rhizomucor	Rhizomucor miehei	98.1	BUSCO	
+F3FD1A97	Mucoromycota	Mucoromycetes	Pilaira	Pilaira anomala	97.2	BUSCO	
+F9CB1E4C	Mucoromycota	Mucoromycetes	Lichtheimia	Lichtheimia ramosa	98.5	BUSCO	
+FEC49E8E	Mucoromycota	Endogonomycetes	Endogone	Endogone sp. FLAS-F59071	78.5	BUSCO	
+FF241265	Mucoromycota	Mucoromycetes	Fennellomyces	Fennellomyces sp. T-0311	97.9	BUSCO	
+FB7A610E	Mucoromycota	Umbelopsidomycetes	Umbelopsis	Umbelopsis vinacea	99.2	BUSCO	
+FD0C72C1	Mucoromycota	Mucoromycetes	Zychaea	Zychaea mexicana	98.2	BUSCO	
+F888095F	Mucoromycota	Mucoromycetes	Phycomyces	Phycomyces blakesleeanus	98.3	PASA	
+F9401A9E	Mucoromycota	Mucoromycetes	Dichotomocladium	Dichotomocladium elegans	97.6	BUSCO	
+FD9BC2BF	Mucoromycota	Mucoromycetes	Chlamydoabsidia	Chlamydoabsidia padenii	97.0	BUSCO	
+FE0889C4	Mucoromycota	Mucoromycetes	Cokeromyces	Cokeromyces recurvatus	97.4	PASA	
+F7F7C035	Mucoromycota	Mucoromycetes	Gongronella	Gongronella sp. w5	97.1	BUSCO	
+F76F2617	Neocallimastigomycota	Neocallimastigomycetes	Anaeromyces	Anaeromyces robustus	72.9	BUSCO	
+F18B6B82	Neocallimastigomycota	Neocallimastigomycetes	Piromyces	Piromyces finnis	74.8	BUSCO	
+FB080388	Neocallimastigomycota	Neocallimastigomycetes	Caecomyces	Caecomyces sp.	58.7	BUSCO	
+FA47218D	Neocallimastigomycota	Neocallimastigomycetes	Pecoramyces	Pecoramyces ruminantium	45.3	BUSCO	
+FA0B2598	Neocallimastigomycota	Neocallimastigomycetes	Neocallimastix	Neocallimastix sp. constans	76.9	BUSCO	
+F6C0647F	Mortierellomycota	Mortierellomycetes	Cryptocalciella	Cryptocalciella humilis	95.9	BUSCO	
+F45BE378	Mortierellomycota	Mortierellomycetes	Dissophora	Dissophora globulifera	93.8	BUSCO	
+F44A1BA6	Mortierellomycota	Mortierellomycetes	Podila	Podila verticillata	95.1	BUSCO	
+FAB251FE	Mortierellomycota	Mortierellomycetes	Actinomortierella	Actinomortierella wolfii	95.2	PASA	
+F942E519	Mortierellomycota	Mortierellomycetes	Mortierella	Mortierella alpina	96.1	PASA	
+FB220B5F	Mortierellomycota	Mortierellomycetes	Gamsiella	Gamsiella multidivaricata	93.9	PASA	
+F75D53DE	Mortierellomycota	Mortierellomycetes	Benniella	Benniella sp.	96.3	BUSCO	
+F8E71BEC	Mortierellomycota	Mortierellomycetes	Entomortierella	Entomortierella parvispora	95.7	PASA	
+F67CED83	Mortierellomycota	Mortierellomycetes	Haplosporangium	Haplosporangium gracile	94.8	BUSCO	
+F07749BD	Mortierellomycota	Mortierellomycetes	Lunasporangiospora	Lunasporangiospora selenospora	84.6	BUSCO	
+F1D081EF	Mortierellomycota	Mortierellomycetes	Lobosporangium	Lobosporangium transversale	94.7	PASA	
+F5C52743	Mortierellomycota	Mortierellomycetes	Gryganskiella	Gryganskiella cystojenkinii	93.9	BUSCO	
+F77A1D79	Mortierellomycota	Mortierellomycetes	Linnemannia	Linnemannia elongata	96.0	PASA	
+F8122E67	Mortierellomycota	Mortierellomycetes	Modicella	Modicella reniformis	76.3	BUSCO	
+FEB493EF	Zoopagomycota	Zoopagomycetes	Piptocephalis	Piptocephalis tieghemiana	76.6	BUSCO	
+FB2A68C7	Zoopagomycota	Zoopagomycetes	Syncephalis	Syncephalis plumigaleata	87.6	BUSCO	
+F9A17E9D	Zoopagomycota	Zoopagomycetes	Zoophagus	Zoophagus insidians	73.2	BUSCO	
+F186E471	Zoopagomycota	Zoopagomycetes	Stylopage	Stylopage hadra	66.9	BUSCO	
+F46AF962	Zoopagomycota	Zoopagomycetes	Acaulopage	Acaulopage tetraceros	81.6	BUSCO	
+FF98D640	Zoopagomycota	Zoopagomycetes	Zoopage	Zoopage sp. CT-All	61.0	BUSCO	
+FE0E7C3D	Zoopagomycota	Zoopagomycetes	Cochlonema	Cochlonema odontosperma	74.9	BUSCO	
+F9368871	Zoopagomycota	Zoopagomycetes	Thamnocephalis	Thamnocephalis sphaerospora	71.6	BUSCO	
+F37F92FF	Chytridiomycota	Chytridiomycetes	Homolaphlyctis	Homolaphlyctis polyrhiza	82.8	BUSCO	
+FB9DECEF	Chytridiomycota	Chytridiomycetes	Terramyces	Terramyces sp. JEL0728	81.0	BUSCO	
+F87CC697	Chytridiomycota	Chytridiomycetes	Rhizoclosmatium	Rhizoclosmatium globosum	87.3	BUSCO	
+F58B3FB2	Chytridiomycota	Chytridiomycetes	Nowakowskiella	Nowakowskiella sp. JEL0407	68.5	BUSCO	
+F9D9D89B	Chytridiomycota	Chytridiomycetes	Clydaea	Clydaea vesicula	77.5	BUSCO	
+FA52B7CF	Chytridiomycota	Chytridiomycetes	Fimicolochytrium	Fimicolochytrium jonesii	96.5	BUSCO	
+FE719DCE	Chytridiomycota	Chytridiomycetes	Blyttiomyces	Blyttiomyces sp. JEL0837	83.2	BUSCO	
+F3B19FD7	Chytridiomycota	Chytridiomycetes	Cladochytrium	Cladochytrium replicatum	90.1	BUSCO	
+F5A4E39E	Chytridiomycota	Chytridiomycetes	Phlyctochytrium	Phlyctochytrium arcticum	96.1	BUSCO	
+FBDB2FE6	Chytridiomycota	Chytridiomycetes	Rhizophlyctis	Rhizophlyctis rosea	93.9	BUSCO	
+FF74C8A6	Chytridiomycota	Chytridiomycetes	Lobulomyces	Lobulomyces angularis	82.5	BUSCO	
+FCDBFCBD	Chytridiomycota	Chytridiomycetes	Gorgonomyces	Gorgonomyces haynaldii	83.2	BUSCO	
+F30D4C03	Chytridiomycota	Chytridiomycetes	Quaeritorhiza	Quaeritorhiza haematococci	78.3	BUSCO	
+F277D783	Chytridiomycota	Chytridiomycetes	Entophlyctis	Entophlyctis helioformis	88.2	BUSCO	
+F4D866EA	Chytridiomycota	Chytridiomycetes	Chytridium	Chytridium lagenaria	88.6	BUSCO	
+F9537470	Chytridiomycota	Chytridiomycetes	Irineochytrium	Irineochytrium annulatum	85.2	BUSCO	
+F3C69CF2	Chytridiomycota	Chytridiomycetes	Geranomyces	Geranomyces variabilis	97.5	PASA	
+F5C6AA96	Chytridiomycota	Chytridiomycetes	Podochytrium	Podochytrium sp. JEL0797	76.5	BUSCO	
+F5417863	Chytridiomycota	Chytridiomycetes	Kappamyces	Kappamyces sp. JEL0829	64.4	BUSCO	
+F3EFA7DF	Chytridiomycota	Chytridiomycetes	Physocladia	Physocladia obscura	78.1	BUSCO	
+F22B2D3A	Chytridiomycota	Chytridiomycetes	Boothiomyces	Boothiomyces macroporosus	79.1	BUSCO	
+FB3027F8	Chytridiomycota	Chytridiomycetes	Thoreauomyces	Thoreauomyces humboldtii	94.4	BUSCO	
+F797C73E	Chytridiomycota	Chytridiomycetes	Zygophlyctis	Zygophlyctis sp. KS116	76.4	BUSCO	
+FC3A2542	Chytridiomycota	Chytridiomycetes	Obelidium	Obelidium mucronatum	86.4	BUSCO	
+F95A1A44	Chytridiomycota	Chytridiomycetes	Powellomyces	Powellomyces hirtus	97.9	PASA	
+F7609CBB	Chytridiomycota	Chytridiomycetes	Polychytrium	Polychytrium aggregatum	98.5	BUSCO	
+F3253B6A	Chytridiomycota	Chytridiomycetes	Synchytrium	Synchytrium microbalum	95.3	BUSCO	
+FFFB0CD2	Chytridiomycota	Chytridiomycetes	Borealophlyctis	Borealophlyctis nickersoniae	93.0	BUSCO	
+F8027CAE	Chytridiomycota	Chytridiomycetes	Dinochytrium	Dinochytrium kinnereticum	80.7	BUSCO	
+F9BFD60F	Chytridiomycota	Chytridiomycetes	Chytriomyces	Chytriomyces cf. hyalinus JEL632	84.9	BUSCO	
+F70AE161	Chytridiomycota	Chytridiomycetes	Gaertneriomyces	Gaertneriomyces sp. JEL0708	95.3	BUSCO	
+FEF8F4D3	Chytridiomycota	Chytridiomycetes	Polyrhizophydium	Polyrhizophydium stewartii	90.2	BUSCO	
+F3F252DC	Chytridiomycota	Caulochytriomycetes	Caulochytrium	Caulochytrium protostelioides	74.1	BUSCO	
+F2BF32B8	Chytridiomycota	Chytridiomycetes	Zopfochytrium	Zopfochytrium polystomum	88.0	BUSCO	
+F50DC5D1	Chytridiomycota	Chytridiomycetes	Batrachochytrium	Batrachochytrium salamandrivorans	90.8	PASA	
+F1D7B4F9	Chytridiomycota	Chytridiomycetes	Spizellomyces	Spizellomyces sp. palustris	98.6	BUSCO	
+FE5E6180	Entomophthoromycota	Entomophthoromycetes	Entomophthora	Entomophthora muscae	80.3	BUSCO	
+FBB08B1E	Entomophthoromycota	Entomophthoromycetes	Conidiobolus	Conidiobolus incongruus	80.2	BUSCO	
+FDAC0301	Entomophthoromycota	Entomophthoromycetes	Capillidium	Capillidium heterosporum	74.4	BUSCO	
+F67353AC	Entomophthoromycota	Entomophthoromycetes	Batkoa	Batkoa obscura	78.5	BUSCO	
+FC345CF7	Entomophthoromycota	Entomophthoromycetes	Neoconidiobolus	Neoconidiobolus thromboides	77.6	BUSCO	
+FA629528	Blastocladiomycota	Blastocladiomycetes	Allomyces	Allomyces arbusculus	81.8	BUSCO	
+FC97BE5F	Blastocladiomycota	Blastocladiomycetes	Coelomomyces	Coelomomyces lativittatus	42.7	PASA	
+FB31CF16	Blastocladiomycota	Blastocladiomycetes	Blastocladiella	Blastocladiella emersonii	79.7	BUSCO	
+FD4B4AC6	Blastocladiomycota	Physodermatomycetes	Paraphysoderma	Paraphysoderma sedebokerense	88.9	PASA	
+F5C4F326	Blastocladiomycota	Blastocladiomycetes	Sorochytrium	Sorochytrium milnesiophthora	84.3	BUSCO	
+FA566070	Blastocladiomycota	Blastocladiomycetes	Catenaria	Catenaria anguillulae	76.0	BUSCO	
+FFB2AB77	Aphelidiomycota	Aphelidea	Aphelidium	Aphelidium insulamus	69.7	BUSCO	
+FCC8231C	Aphelidiomycota	Aphelidea	Amoeboaphelidium	Amoeboaphelidium occidentale	68.4	BUSCO	
+F7EF265E	Olpidiomycota	Olpidiomycetes	Olpidium	Olpidium bornovanus	25.4	BUSCO	
+FCDD8027	Basidiobolomycota	Basidiobolomycetes	Basidiobolus	Basidiobolus sp. ARSEF 9891	96.4	BUSCO	
+F5655B54	Monoblepharomycota	Hyaloraphidiomycetes	Hyaloraphidium	Hyaloraphidium curvatum	83.8	BUSCO	
+FC8B8027	Monoblepharomycota	Monoblepharidomycetes	Gonapodya	Gonapodya prolifera	81.2	BUSCO	
+FAFA5985	Calcarisporiellomycota	Calcarisporiellomycetes	Calcarisporiella	Calcarisporiella thermophila	96.3	BUSCO	
+FE6F46FC	Rozellomycota		Paramicrosporidium	Paramicrosporidium saccamoebae	49.2	BUSCO	
+FF1FC3B3	Ascomycota			Ascomycota sp. Antarctolithica obscura	93.2	BUSCO	antarctolithica_manual

@@ -1,0 +1,43 @@
+level	taxon	n_tips	clade_size	recall	precision	monophyletic	n_outside	n_intruders	outside_tips	intruder_phyla
+phylum	Ascomycota	1032	1035	1.0	0.9971	False	0	3		?
+phylum	Basidiomycota	425	425	0.9976	0.9976	False	1	1	FE27BEF0	?
+phylum	Blastocladiomycota	6	6	1.0	1.0	True	0	0		
+phylum	Chytridiomycota	36	36	1.0	1.0	True	0	0		
+phylum	Entomophthoromycota	5	5	1.0	1.0	True	0	0		
+phylum	Glomeromycota	15	15	1.0	1.0	True	0	0		
+phylum	Kickxellomycota	15	15	1.0	1.0	True	0	0		
+phylum	Microsporidia	30	29	0.9667	1.0	False	1	0	F470390A	
+phylum	Mortierellomycota	14	14	1.0	1.0	True	0	0		
+phylum	Mucoromycota	40	40	1.0	1.0	True	0	0		
+phylum	Neocallimastigomycota	5	5	1.0	1.0	True	0	0		
+phylum	Zoopagomycota	8	8	1.0	1.0	True	0	0		
+class	Agaricomycetes	318	316	0.9906	0.9968	False	3	1	F64028C5,FC11E42B,FE27BEF0	?
+class	Arthoniomycetes	8	8	1.0	1.0	True	0	0		
+class	Blastocladiomycetes	5	5	1.0	1.0	True	0	0		
+class	Chytridiomycetes	35	36	1.0	0.9722	False	0	1		Chytridiomycota
+class	Cystobasidiomycetes	5	5	1.0	1.0	True	0	0		
+class	Dipodascomycetes	22	22	1.0	1.0	True	0	0		
+class	Dothideomycetes	202	201	0.9703	0.9751	False	6	5	F382DE4E,F650A957,FD8FAC39,F5F45F9B,F2E51F58,F3459717	?,Ascomycota
+class	Entomophthoromycetes	5	5	1.0	1.0	True	0	0		
+class	Eurotiomycetes	70	75	0.9857	0.92	False	1	6	FC36CB78	?,Ascomycota
+class	Exobasidiomycetes	16	18	1.0	0.8889	False	0	2		Basidiomycota
+class	Geoglossomycetes	6	6	1.0	1.0	True	0	0		
+class	Glomeromycetes	15	15	1.0	1.0	True	0	0		
+class	Kickxellomycetes	7	7	1.0	1.0	True	0	0		
+class	Lecanoromycetes	164	163	0.9939	1.0	False	1	0	FFE09323	
+class	Leotiomycetes	89	91	1.0	0.978	False	0	2		Ascomycota
+class	Lichinomycetes	5	5	1.0	1.0	True	0	0		
+class	Lipomycetes	7	7	1.0	1.0	True	0	0		
+class	Microbotryomycetes	12	12	1.0	1.0	True	0	0		
+class	Mortierellomycetes	14	14	1.0	1.0	True	0	0		
+class	Mucoromycetes	36	36	1.0	1.0	True	0	0		
+class	Neocallimastigomycetes	5	5	1.0	1.0	True	0	0		
+class	Orbiliomycetes	6	6	1.0	1.0	True	0	0		
+class	Pezizomycetes	31	30	0.9677	1.0	False	1	0	F0635A13	
+class	Pichiomycetes	66	66	1.0	1.0	True	0	0		
+class	Pucciniomycetes	7	7	1.0	1.0	True	0	0		
+class	Saccharomycetes	42	41	0.9762	1.0	False	1	0	FB66D786	
+class	Sordariomycetes	279	279	0.9892	0.9892	False	3	3	F694138C,FD8592A2,FC1F22EB	?,Ascomycota
+class	Tremellomycetes	36	36	1.0	1.0	True	0	0		
+class	Ustilaginomycetes	15	17	1.0	0.8824	False	0	2		Basidiomycota
+class	Zoopagomycetes	8	8	1.0	1.0	True	0	0		

@@ -1,0 +1,31 @@
+eligible tips: 1638 of 1643
+Tier A: 468
+  Ascomycota: 195
+  Basidiomycota: 91
+  Mucoromycota: 40
+  Chytridiomycota: 36
+  Microsporidia: 30
+  Kickxellomycota: 15
+  Glomeromycota: 15
+  Mortierellomycota: 14
+  Zoopagomycota: 8
+  Blastocladiomycota: 6
+  Neocallimastigomycota: 5
+  Entomophthoromycota: 5
+  Aphelidiomycota: 2
+  Monoblepharomycota: 2
+  Olpidiomycota: 1
+  Basidiobolomycota: 1
+  Calcarisporiellomycota: 1
+  Rozellomycota: 1
+Tier B paired: 1620 genomes in 336 genera
+  Ascomycota: 200 genera
+  Basidiomycota: 101 genera
+  Mucoromycota: 14 genera
+  Mortierellomycota: 8 genera
+  Chytridiomycota: 4 genera
+  Kickxellomycota: 3 genera
+  Blastocladiomycota: 2 genera
+  Glomeromycota: 2 genera
+  Neocallimastigomycota: 1 genera
+  Microsporidia: 1 genera
