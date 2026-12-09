@@ -75,3 +75,10 @@
 
 - [ ] Check whether nf_phyling can add genomes to an existing alignment.
 - [ ] One job per genus or order with a sister-genus outgroup; graft onto genus tips. Include all 8 Antarctolithica MAGs. Target 1 to 1.5 hours per job.
+
+
+## Status update (2026-12-08, evening)
+- Outgroups approved by the user and downloaded: five UniProt reference proteomes (Dictyostelium discoideum UP000002195, Capsaspora owczarzaki UP000008743, Monosiga brevicollis UP000001357, Salpingoeca rosetta UP000007799, Nematostella vectensis UP000001593). Protein counts match UniProt (12,726; 9,794; 9,150; 11,694; 24,435). Marker recovery is untested.
+- Staged as `pep_fa/OG_*.fa`; 1,810 files (1,805 fungal tips + 5 outgroups). Listed in `tips.tsv` with role `outgroup`.
+- nf_phyling driver submitted as SLURM job 32848418 (pending, reason Priority at last check). Run time is an estimate only.
+- Still to do after the build: choose the occupancy cut-off from the distribution before inspecting the tree, RF comparison with v0, 20% vs 30% BUSCO test, root test, release folder.
