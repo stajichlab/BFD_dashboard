@@ -51,7 +51,7 @@ At most 5,000 introns per genome (first 5,000 in file order, which is a hash ord
 
 The motif is the S. cerevisiae consensus. Fungal branch points differ, so a low hit rate does not show that a lineage lacks branch points.
 
-**Not interpretable yet without a null.** A random 7-mer is within 2 mismatches of TACTAAC with probability (1 + 21 + 189) / 16,384 = 1.3% per position. Over a 46-position window about 45% of random introns would have a candidate. The counts below therefore include many chance hits. The next step is the same search on reverse-complemented introns and on windows from the 5' half of the same introns, and a comparison of the modal distance and 7-mer enrichment against those controls.
+**Not interpretable alone; see `branchpoint_null_report.md` for the null controls (run 2026-12-08).** A random 7-mer is within 2 mismatches of TACTAAC with probability (1 + 21 + 189) / 16,384 = 1.3% per position. Over a 46-position window about 45% of random introns would have a candidate. The counts below therefore include many chance hits. The next step is the same search on reverse-complemented introns and on windows from the 5' half of the same introns, and a comparison of the modal distance and 7-mer enrichment against those controls.
 
 | phylum | introns with a candidate | most common 7-mer (share) | modal distance from 3' end (nt) |
 |---|---|---|---|
