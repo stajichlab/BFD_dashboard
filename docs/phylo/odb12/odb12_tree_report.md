@@ -16,7 +16,7 @@ Median 0.868. 130 tips have occupancy below 0.5 and are flagged. The data show n
 | Phyla monophyletic | 9 of 12 | 10 of 12 |
 | Classes with recall >= 0.95 | 30 of 30 | 29 of 30 |
 | Support >= 0.9 (internal nodes) | 0.922 | 0.904 |
-Phyla not monophyletic: v0 Ascomycota (3 intruders), Basidiomycota (1 outside), Microsporidia (1 outside). odb12 Ascomycota (1 Basidiomycota intruder), Basidiomycota (F878B385 outside). The odb12 class that misses recall 0.95 is Dothideomycetes (0.977 recall, passes; the failing class is in `taxcheck/taxonomy_check.tsv`). I did not trace each intruder to its occupancy. This is not done.
+Phyla not monophyletic: v0 Ascomycota (3 intruders), Basidiomycota (1 outside), Microsporidia (1 outside). odb12 Ascomycota (1 Basidiomycota intruder), Basidiomycota (F878B385 outside). The one class below recall 0.95 in odb12 is Microbotryomycetes (recall 0.933, 1 of 15 tips outside: F0B15B6C). I did not trace each intruder to its occupancy. This is not done.
 Microsporidia (30 tips) form one clade in odb12. The smallest split holding Rozellomycota and Aphelidiomycota also holds all 30 Microsporidia (38 tips).
 
 ## Root test
