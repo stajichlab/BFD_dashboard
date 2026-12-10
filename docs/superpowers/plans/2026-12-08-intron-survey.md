@@ -48,7 +48,7 @@
 - [x] Report generated. Findings: all introns are GT-AG or GC-AG; PASA vs BUSCO-trained genomes in the same genus differ by about -0.11 in log2 median length (outside the margin); Mucoromycota differ in four metrics.
 - [ ] Add a short interpretation section to the report once Task 3 gives per-intron data.
 
-### Task 3: Sequence cut and coordinate gate (RUNNING)
+### Task 3: Sequence cut and coordinate gate (DONE 2026-12-09; see coordinate_gate_report.md)
 
 **Files:** `bin/cut_introns.py`; output `Fungi_BFD_runs/analysis/intron_survey/2026-12-08/cut/{introns_AB.parquet,gate_AB.tsv}`
 
