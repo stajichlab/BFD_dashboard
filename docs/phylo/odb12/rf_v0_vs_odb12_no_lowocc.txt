@@ -1,0 +1,6 @@
+shared_tips	1512
+splits_A	1509
+splits_B	1509
+RF	536
+RF_normalized	0.1776
+shared_splits	1241
