@@ -96,3 +96,12 @@ Other tools will not read our logs. The release must contain:
 - Which 3 to 5 non-fungal outgroups, and whether fungi_odb12 12.0 markers are recovered in them.
 - Can `nf_phyling` add genomes to an existing marker alignment?
 - Should the Kickxellomycota odb12 trees be reconciled into this resource or kept separate?
+
+## Decision: occupancy cut-off for the odb12 tree (2026-12-09, written before the tree topology was inspected)
+
+Data: `docs/phylo/odb12/tip_occupancy.tsv` (non-gap fraction of the 80-marker concatenation, 1,796 tips). Median 0.868; 25th percentile 0.777; maximum 0.915. Tips below 0.05: 27; below 0.1: 42; below 0.2: 84; below 0.3: 99; below 0.4: 111; below 0.5: 130.
+
+The distribution has no clean gap. The data do not give a natural cut-off. The rule below is a judgment, not a result of the data.
+
+Rule: no tip is removed (consistent with "no BUSCO floor"). Every tip with occupancy below 0.5 (130 tips) is flagged `low_occupancy` in the tip map and the release manifest. Placement of flagged tips is not reliable. Clade-level comparisons (RF distance, taxonomy checks) are reported for all tips and again without the flagged tips.
+Cause of most low tips: phyling drops markers for genomes with duplicated genes (see `docs/phylo/odb12/missing_tips_report.md`). Replacement of representatives is deferred to the next version.
