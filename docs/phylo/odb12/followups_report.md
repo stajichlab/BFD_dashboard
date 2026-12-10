@@ -11,7 +11,7 @@ This is one FastTree tree. The deep order is not tested for stability here (see 
 
 ## 2. Taxonomy outliers against marker occupancy
 Both phylum failures come from one tip: F878B385 (*Agaricus bisporus*, occupancy 0.054). It sits inside the Ascomycota clade. Without it, Ascomycota and Basidiomycota are monophyletic in this tree. This is a low-occupancy placement, not evidence about taxonomy.
-Of 13 tips outside their class clade, 4 have occupancy below 0.12 (F878B385, F2E51F58, FC1F22EB, F694138C). 9 have occupancy 0.68 to 0.90 and are not explained by low data. Eight are Ascomycota genera (five Dothideomycetes: Ramularia, Lichenothelia, Pasadenomyces, Emarellia; and others in Lecanoromycetes, Pezizomycetes and Sordariomycetes). One is Basidiomycota (*Meruliopsis*, F64028C5, in Agaricomycetes) and one is *Phenoliferia* (F0B15B6C). I did not check whether the NCBI class labels or the tree are wrong for these nine.
+Of 13 tips outside their class clade, 4 have occupancy below 0.12 (F878B385, F2E51F58, FC1F22EB, F694138C). 9 have occupancy 0.68 to 0.90 and are not explained by low data. Seven are Ascomycota genera: four Dothideomycetes (Ramularia, Lichenothelia, Pasadenomyces, Emarellia), one Lecanoromycetes (Botryolepraria), one Pezizomycetes (Ascodesmis), one Sordariomycetes (Scortechinia). Two are Basidiomycota: *Meruliopsis* (F64028C5, Agaricomycetes) and *Phenoliferia* (F0B15B6C, Microbotryomycetes). I did not check whether the NCBI class labels or the tree are wrong for these nine.
 
 ## 3. Genomes with unexplained marker loss
 All five have an incomplete annotated proteome, not a duplication problem.
