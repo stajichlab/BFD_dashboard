@@ -11,7 +11,7 @@ Branch `intron-analysis`. Every number below comes from a script in `bin/` and a
 | First vs later intron length (429 genomes) | done | this file |
 | Intronic ncRNA scan with shuffled control (Tier A, 500 introns per genome) | done (pilot: 500 introns per Tier A genome) | `ncrna/ncrna_report.md` |
 | Phase 2 k-mer gate (introns vs CDS control) | done: FAILED condition 1 (both nulls); Tier B agreement passes | `phase2_gate_report.md` |
-| Introner null (shuffled introns) and host-gene filter (Pfam-sharing proxy), 40 genomes | submitted, job 32947150 (cluster run), then `bin/introner_host_filter.py` | `introners/` |
+| Introner null (shuffled introns) and host-gene filter (Pfam-sharing proxy), 40 genomes | done (job 32947594, 5 h 33 min), see section Introner null | `introners/` |
 | Phylogenetic length correlations | done, exploratory, on the candidate genus tree | section 2 |
 | intronfate gain/loss | not done (needs ortholog alignments and a tree decision) | |
 
@@ -71,6 +71,22 @@ See `splicing_report.md`. Phase 0 is the most frequent phase in every phylum (0.
 - Rfam 14.5 scan (`bin/intron_ncrna_scan.py`, job 32946908) of 500 introns >= 80 nt per Tier A genome (219,472 introns) with a dinucleotide-shuffled control: 887 real hits in 263 of 468 genomes and 0 control hits. 31 families meet the rule fixed before the run (at least 3 real hits and 0 control hits).
 - By category: snoRNA family names 246 hits in 115 genomes (210 of them in Ascomycota; the hit covers about half of the host intron; consistent with intron-hosted snoRNA genes, not validated); tRNA 238 hits in 124 genomes (small element inside a longer intron); TPP riboswitch 37 hits in 36 genomes; rRNA 278 hits, 46% covering 90% or more of the intron, so treated as a gene-model artefact signal. Details and caveats: `ncrna/ncrna_report.md`.
 - Regulatory elements (motif enrichment only, as the spec allows): the 3' window search is in section 3. A second search of the 5' interior (positions 13 to 64, introns >= 200 nt) against a 3'-side control found no 6-mer that passes the rule in any phylum with at least 10 genomes (`motifs_report.md`). Absence at this margin does not exclude weaker or longer elements.
+
+## Introner null and host-gene filter (40 Tier A genomes)
+Clustering: cd-hit-est, 0.85 identity. The null is the same introns after dinucleotide shuffling. The host filter rules were fixed before the run (see `bin/introner_host_filter.py`). Full table: `introners/introner_null_hostfilter.md`.
+
+| selection | run | families | introns in families | fraction in families | host-diverse families | introns in host-diverse families |
+|---|---|---|---|---|---|---|
+| random 20 | real | 382 | 2,957 | 0.0082 | 181 | 1,207 |
+| random 20 | shuffled | 113 | 691 | 0.0019 | 107 | 660 |
+| top 20 by fraction | real | 3,026 | 30,377 | 0.1209 | 786 | 6,947 |
+| top 20 by fraction | shuffled | 460 | 3,914 | 0.0156 | 439 | 3,734 |
+
+- Real introns form more families and place more introns in families than shuffled introns. The ratio is about 4.3x (random 20) and 7.8x (top 20) by fraction in families.
+- Shuffled introns also form families (0.19% and 1.6% of introns). The clustering has a non-zero false-positive rate at this threshold.
+- Host-diverse families (the best candidates for mobile introners) number 181 and 786 in the real sets. Shuffled sets give 107 and 439 host-diverse families, so most of the host-diverse count is within the null range. Only the host-shared and host-unknown families clearly separate from the null.
+- Host-unknown families (fewer than 3 annotated transcripts) are 146 and 1,697 in the real sets. Their status is not resolved.
+- Not tested: whether families are mobile. No claim about introner mobility.
 
 ## What this does not show
 - No claim about branch points, regulation or introner mobility.
