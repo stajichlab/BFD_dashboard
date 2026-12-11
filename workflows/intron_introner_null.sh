@@ -7,7 +7,7 @@
 #SBATCH --output=/bigdata/stajichlab/shared/projects/BFD/Fungi_BFD_runs/analysis/intron_survey/2026-12-11/introners/null_%j.log
 # Introner clustering on 40 Tier A genomes: real introns and dinucleotide-shuffled introns (null), same cd-hit-est settings.
 set -euo pipefail
-module load cd-hit/4.8.1
+export PATH=/opt/linux/rocky/8.x/x86_64/pkgs/cd-hit/4.8.1:/opt/linux/rocky/8.x/x86_64/pkgs/cd-hit/4.8.1/env/bin:$PATH  # the module file loads miniconda3, which failed in batch (job 32947150)
 REPO=/bigdata/stajichlab/shared/projects/BFD/BFD_dashboard
 OUT=/bigdata/stajichlab/shared/projects/BFD/Fungi_BFD_runs/analysis/intron_survey/2026-12-11/introners
 mkdir -p "$OUT"; cd "$REPO"
