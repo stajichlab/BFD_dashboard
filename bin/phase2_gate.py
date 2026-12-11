@@ -64,6 +64,7 @@ a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True)
 W = pq.read_table(a.windows).to_pandas()
 ta = pd.read_csv(a.tierA, sep="\t"); tb = pd.read_csv(a.tierB, sep="\t")
 meta = pd.concat([ta[["LOCUSTAG", "PHYLUM", "GENUS"]], tb[["LOCUSTAG", "PHYLUM", "GENUS"]]]).drop_duplicates("LOCUSTAG").set_index("LOCUSTAG")
+meta["GENUS"] = meta["GENUS"].fillna(pd.Series("NOGENUS_" + meta.index.to_series(), index=meta.index))  # a missing genus becomes its own group
 inB = set(tb.LOCUSTAG)
 W = W[W.seq.str.fullmatch("[ACGT]{60}")]
 # keep only genomes with both kinds
