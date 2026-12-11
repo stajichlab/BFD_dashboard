@@ -10,7 +10,7 @@ Branch `intron-analysis`. Every number below comes from a script in `bin/` and a
 | Placement and phase (Tier A, 468 genomes) | done | `splicing_report.md` |
 | First vs later intron length (429 genomes) | done | this file |
 | Intronic ncRNA scan with shuffled control (Tier A, 500 introns per genome) | submitted, job 32946908, not started | `ncrna/` |
-| Phase 2 k-mer gate (introns vs CDS control) | submitted, job 32946816, not started | spec section "Phase 2 gate: fixed values" |
+| Phase 2 k-mer gate (introns vs CDS control) | done: FAILED condition 1 (both nulls); Tier B agreement passes | `phase2_gate_report.md` |
 | Introner host-gene filter and null | not done | |
 | intronfate gain/loss and phylogenetic length correlations | not done (needs ortholog alignments and a tree decision) | |
 
@@ -60,4 +60,4 @@ See `splicing_report.md`. Phase 0 is the most frequent phase in every phylum (0.
 - No claim about branch points, regulation or introner mobility.
 - No phylogenetic control for any correlation.
 - Genome counts per phylum reflect the Tier A/B design, not the BFD composition.
-- The gate for a learned encoder has not run.
+- The Phase 2 gate failed (introns scored below the CDS control), so by the spec the encoder is dropped.

@@ -2,7 +2,7 @@
 
 Rules: spec section "Phase 2 gate: fixed values", commit `e6a816c`, written before the run. Scripts `bin/gate_windows.py`, `bin/phase2_gate.py`; job 32946816. Thresholds were not changed after the result. One code fix was made after a first job (32946354) stopped: a Tier A genome with no genus name (FF1FC3B3) now forms its own group. This does not touch the gate rules.
 
-Data: 1,984 genomes, 702 genera, 195,391 intron windows and 197,745 CDS control windows (60 nt each, 5-fold cross-validation grouped by genus, 1,000 genus-level bootstrap resamples). Genomes: 13 of the 1,997 `status=ok` genomes were dropped (fewer than 20 qualifying introns, or no CDS windows).
+Data: 1,984 genomes (of 1,997 in the cut set; I did not list why 13 dropped out, the rules drop genomes with fewer than 20 qualifying introns), 702 genera, 195,391 intron windows and 197,745 CDS control windows (60 nt each, 5-fold cross-validation grouped by genus, 1,000 genus-level bootstrap resamples).
 
 ## Result
 | Null | AUROC introns | AUROC CDS control | Margin | 95% interval of margin | Condition 1 (margin >= 0.03, interval above 0) | Tier B minus all, 95% interval | Condition 2 (inside +/-0.03) |
