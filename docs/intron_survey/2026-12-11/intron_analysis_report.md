@@ -12,7 +12,8 @@ Branch `intron-analysis`. Every number below comes from a script in `bin/` and a
 | Intronic ncRNA scan with shuffled control (Tier A, 500 introns per genome) | done (pilot: 500 introns per Tier A genome) | `ncrna/ncrna_report.md` |
 | Phase 2 k-mer gate (introns vs CDS control) | done: FAILED condition 1 (both nulls); Tier B agreement passes | `phase2_gate_report.md` |
 | Introner null (shuffled introns) and host-gene filter (Pfam-sharing proxy), 40 genomes | submitted, job 32947150 (cluster run), then `bin/introner_host_filter.py` | `introners/` |
-| intronfate gain/loss and phylogenetic length correlations | not done (needs ortholog alignments and a tree decision) | |
+| Phylogenetic length correlations | done, exploratory, on the candidate genus tree | section 2 |
+| intronfate gain/loss | not done (needs ortholog alignments and a tree decision) | |
 
 ## 1. Trends across clades
 - Median intron length is 29 to 124 nt across the 37 classes with at least 10 genomes. Most classes lie at 55 to 75 nt. Longer medians: Kickxellomycetes 94, Ustilaginomycetes 98, Mortierellomycetes 105, Neocallimastigomycetes 124. Shorter: Malasseziomycetes 29, Wallemiomycetes 46, Taphrinomycetes 47.
@@ -44,6 +45,21 @@ Spearman correlations on genus medians (1,601 genera; 95% genus-bootstrap interv
 | Mortierellomycota | 14 | 0.209 | 1.000 |
 | Microsporidia | 11 | 0.137 | 0.727 |
 
+### Phylogenetic control (exploratory)
+`bin/intron_pic.py`: Felsenstein independent contrasts on the candidate genus tree (`v1_candidate`, 1,796 tips, FastTree on 80 fungi_odb12 markers; not a CURRENT reference tree, so the reference choice is still the owner's). 1,559 tips had data, giving 1,558 contrasts. Rule fixed before the run: notable = |r| >= 0.30 and the 95% bootstrap interval over contrasts excludes 0.
+
+| x | y | r | 95% interval | notable |
+|---|---|---|---|---|
+| intron GC | genome GC | 0.567 | [0.499, 0.636] | yes |
+| 3n fraction | log2 median length | 0.303 | [0.224, 0.390] | yes (at the margin) |
+| log2 median length | log10 assembly size | -0.020 | [-0.220, 0.139] | no |
+| log2 median length | genome GC | -0.124 | [-0.256, -0.016] | no |
+| log2 median length | intron GC | -0.125 | [-0.296, 0.038] | no |
+| log2 median length | introns per transcript | -0.133 | [-0.261, -0.009] | no |
+| introns per transcript | log10 assembly size | -0.080 | [-0.218, 0.065] | no |
+
+Reading: with phylogeny controlled, intron length still shows no notable relation with assembly size, GC or intron number. The earlier genus-level correlation of introns per transcript with assembly size (rho 0.316) does not survive (r -0.080), so it followed clade structure. The intron GC to genome GC relation and the 3n fraction to length relation remain. Intervals are wide for some pairs because contrasts are heavy-tailed. Branch lengths are substitutions per site from a FastTree LG tree. Table: `trends/pic_correlations.tsv`.
+
 ## 3. Motifs
 See `motifs_report.md`. The search over all 6-mers in the 3' window, with no assumed motif, recovers CTAAC-core 6-mers in Ascomycota (GCTAAC, CTAACA, ACTAAC) and CTGAC-core 6-mers in Basidiomycota (GCTGAC, ACTGAC), concentrated 14 to 20 nt from the 3' end. Other phyla show CTAAC or CTGAC variants at other distances. This is motif enrichment against two controls. It is not a branch-point call.
 
@@ -58,6 +74,6 @@ See `splicing_report.md`. Phase 0 is the most frequent phase in every phylum (0.
 
 ## What this does not show
 - No claim about branch points, regulation or introner mobility.
-- No phylogenetic control for any correlation.
+- Correlations in section 1 and the first table of section 2 have no phylogenetic control. The contrast table in section 2 has one, on a candidate tree.
 - Genome counts per phylum reflect the Tier A/B design, not the BFD composition.
 - The Phase 2 gate failed (introns scored below the CDS control), so by the spec the encoder is dropped.
