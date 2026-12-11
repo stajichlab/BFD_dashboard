@@ -14,6 +14,7 @@ import numpy as np, pandas as pd, pyarrow.parquet as pq
 ap = argparse.ArgumentParser(); ap.add_argument("--introns", default="/bigdata/stajichlab/shared/projects/BFD/Fungi_BFD_runs/analysis/intron_survey/2026-12-08/cut/introns_AB.parquet")
 ap.add_argument("--out", default="docs/intron_survey/2026-12-11/motifs"); ap.add_argument("--cap", type=int, default=2000); ap.add_argument("--k", type=int, default=6)
 ap.add_argument("--limit-rowgroups", type=int, default=0)
+ap.add_argument("--target", choices=["3p", "5p"], default="3p", help="3p: target = positions -60..-8, control = 21..72. 5p: introns >= 200 nt, target = positions 13..64 (after the 5' splice region), control = positions -112..-61 (3' side, before the branch-point window); the same RC control and the same rule")
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); K = a.k; NK = 4 ** K
 tier = pd.concat([pd.read_csv("docs/intron_survey/2026-12-08/tier_A.tsv", sep="\t"), pd.read_csv("docs/intron_survey/2026-12-08/tier_B_paired.tsv", sep="\t")]).drop_duplicates("LOCUSTAG")
 phy = dict(zip(tier.LOCUSTAG, tier.PHYLUM))
@@ -35,11 +36,11 @@ for rg in range(pf.num_row_groups if not a.limit_rowgroups else a.limit_rowgroup
     t = pf.read_row_group(rg, columns=["genome", "seq", "len"]).to_pydict()
     byg = {}
     for g, s, L in zip(t["genome"], t["seq"], t["len"]):
-        if L < 132 or g not in phy: continue
+        if L < (132 if a.target == "3p" else 200) or g not in phy: continue
         if seen.get(g, 0) >= a.cap: continue
         seen[g] = seen.get(g, 0) + 1; byg.setdefault(g, []).append(s)
     for g, seqs in byg.items():
-        w3 = [s[-60:-8] for s in seqs]; w5 = [s[20:72] for s in seqs]
+        w3 = [s[-60:-8] for s in seqs] if a.target == "3p" else [s[12:64] for s in seqs]; w5 = [s[20:72] for s in seqs] if a.target == "3p" else [s[-112:-60] for s in seqs]
         c3 = kcodes(w3); c5 = kcodes(w5)
         e = cnt.setdefault(g, [0, np.zeros(NK, np.int64), np.zeros(NK, np.int64)])
         e[0] += len(seqs); e[1] += presence(c3); e[2] += presence(c5)
@@ -61,10 +62,10 @@ for p, grp in G.groupby("phylum"):
     P = pos[p]; res[p] = []
     for k in top:
         col = P[:, k]; pk = int(np.argmax(col)); lo, hi = max(0, pk - 2), min(npos, pk + 3)
-        dist = 60 - pk; res[p].append(dict(kmer=names[k], diff=float(d[k]), rate_W3=float(m3[k]), rate_ctl=float(mc[k]), peak_start_from_3prime=dist, frac_in_peak=float(col[lo:hi].sum() / col.sum())))
+        dist = (60 - pk) if a.target == '3p' else (13 + pk); res[p].append(dict(kmer=names[k], diff=float(d[k]), rate_W3=float(m3[k]), rate_ctl=float(mc[k]), peak_start_from_3prime=dist, frac_in_peak=float(col[lo:hi].sum() / col.sum())))
     if not len(top): out.append(f"| {p} | {len(grp)} | none passes the rule | | | | |")
     for r in res[p]:
-        out.append(f"| {p} | {len(grp)} | {r['kmer']} | {r['rate_W3']:.3f} | {r['rate_ctl']:.3f} | {r['diff']:.3f} | {r['peak_start_from_3prime']} nt, {r['frac_in_peak']:.2f} |")
-json.dump(res, open(f"{a.out}/bp_denovo_k{K}.json", "w"), indent=1)
-open(f"{a.out}/bp_denovo_k{K}.md", "w").write("| phylum | genomes | 6-mer | median rate W3 | median rate control | difference | peak start from 3' end, frac within +/-2 |\n|---|---|---|---|---|---|---|\n" + "\n".join(out) + "\n")
+        out.append(f"| {p} | {len(grp)} | {r['kmer']} | {r['rate_W3']:.3f} | {r['rate_ctl']:.3f} | {r['diff']:.3f} | {r['peak_start_from_3prime']}, {r['frac_in_peak']:.2f} |")
+json.dump(res, open(f"{a.out}/bp_denovo_{a.target}_k{K}.json", "w"), indent=1)
+open(f"{a.out}/bp_denovo_{a.target}_k{K}.md", "w").write("| phylum | genomes | 6-mer | median rate W3 | median rate control | difference | peak start (3p: nt from the 3' end; 5p: 1-based intron position), frac within +/-2 |\n|---|---|---|---|---|---|---|\n" + "\n".join(out) + "\n")
 print("\n".join(out))
