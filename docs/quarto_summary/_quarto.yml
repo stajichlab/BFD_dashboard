@@ -52,6 +52,18 @@ website:
             text: Gallery
           - href: 12_explore.qmd
             text: Explore
+      - text: Duplication
+        menu:
+          - href: 18_wgd_overview.qmd
+            text: Overview
+          - href: 19_wgd_clades.qmd
+            text: Clades
+          - href: 20_wgd_genome.qmd
+            text: Genome picker
+          - href: 21_wgd_paralogs.qmd
+            text: Paralogs
+          - href: 22_wgd_notes.qmd
+            text: Notes and limits
       - href: 06_data_notes.qmd
         text: Data and methods
 format:

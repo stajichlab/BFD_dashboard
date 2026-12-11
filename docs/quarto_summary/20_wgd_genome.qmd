@@ -1,0 +1,138 @@
+---
+title: "Genome duplication: genome picker"
+format:
+  html:
+    toc: false
+---
+
+Pick a genome to see the distribution of its node dS. The bars are the share of the genome's nodes in each of 70 log-spaced bins from 0.005 to 2.5. The line is the genome-weighted mean of its clade (genomes with at least 200 histogram nodes, no hybrids, no sampled giant families, one representative per species). The grey band marks dS above 1.5, where yn00 reads low and saturates. **Do not read a position in the grey band.** A peak is not proof of a whole-genome duplication. Each node value comes from at most 5 sampled pairs.
+
+The page reads the URL parameter `g` (a species prefix), for example `20_wgd_genome.html?g=F73ADB4F`.
+
+```{ojs}
+//| echo: false
+//| output: false
+raw = {
+  try { return await FileAttachment("tables/wgd/wgd_hist.json").json(); }
+  catch (e) { return null; }
+}
+clade_class = {
+  try { return await FileAttachment("tables/wgd/wgd_clade_hist_class.tsv").tsv({typed: true}); }
+  catch (e) { return []; }
+}
+clade_order = {
+  try { return await FileAttachment("tables/wgd/wgd_clade_hist_order.tsv").tsv({typed: true}); }
+  catch (e) { return []; }
+}
+```
+
+```{ojs}
+//| echo: false
+raw === null
+  ? html`<div style="border:2px solid #b00020;padding:0.75em;border-radius:4px">The data file <code>tables/wgd/wgd_hist.json</code> could not be loaded. It is part of the release asset. Run <code>workflows/fetch_site_assets.sh</code> for a local preview.</div>`
+  : html``
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+rows = raw === null ? [] : raw.rows
+edges = raw === null ? [] : raw.edges
+byPrefix = new Map(rows.map(r => [r.species_prefix, r]))
+urlG = new URLSearchParams(location.search).get("g")
+```
+
+```{ojs}
+//| echo: false
+viewof q = Inputs.text({label: "Search (species, strain, genus prefix)", placeholder: "e.g. Aspergillus fumigatus", value: urlG && byPrefix.has(urlG) ? byPrefix.get(urlG).species ?? "" : ""})
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+label = r => `${r.species ?? r.name}${r.strain ? " " + r.strain : ""} [${r.species_prefix}]`
+matches = {
+  const t = (q ?? "").trim().toLowerCase();
+  const pool = t ? rows.filter(r => label(r).toLowerCase().includes(t)) : rows;
+  return pool.slice().sort((a, b) => label(a).localeCompare(label(b))).slice(0, 300);
+}
+```
+
+```{ojs}
+//| echo: false
+viewof pick = Inputs.select(matches, {label: matches.length === 300 ? "Genome (first 300 matches)" : `Genome (${matches.length} matches)`, format: label, value: (urlG && byPrefix.get(urlG)) || undefined})
+```
+
+```{ojs}
+//| echo: false
+viewof rank = Inputs.radio(["class", "order", "none"], {label: "Clade line", value: "class"})
+viewof showCount = Inputs.toggle({label: "Show counts (not shares)", value: false})
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+cladeName = pick ? pick[rank === "none" ? "class" : rank] : null
+cladeRows = rank === "class" ? clade_class : rank === "order" ? clade_order : []
+cladeHist = cladeName ? cladeRows.filter(d => d.clade === cladeName).sort((a, b) => a.bin - b.bin) : []
+total = pick ? pick.h.reduce((a, b) => a + b, 0) : 0
+bars = pick ? pick.h.map((n, i) => ({lo: edges[i], hi: edges[i + 1], n, share: total ? n / total : 0, clade: cladeHist.length ? cladeHist[i].mean_share : null})) : []
+```
+
+```{ojs}
+//| echo: false
+pick ? html`<div style="margin:0.5em 0">
+<strong>${pick.species ?? pick.name}</strong> ${pick.strain ?? ""} &middot; ${[pick.phylum, pick.class, pick.order].filter(x => x).join(" / ") || "no taxonomy label"}<br>
+${pick.hybrid ? html`<span style="background:#fde7c3;padding:0 0.4em;border-radius:3px">hybrid</span> ` : ""}${pick.giant_sampled ? html`<span style="background:#f8c9c9;padding:0 0.4em;border-radius:3px">sampled giant family (${pick.n_giant.toLocaleString()} nodes left out)</span> ` : ""}${pick.weak ? html`<span style="background:#f8c9c9;padding:0 0.4em;border-radius:3px">weak: ${pick.n_pairs} kept pairs (fewer than 100)</span> ` : ""}${total < raw.min_nodes ? html`<span style="background:#f8c9c9;padding:0 0.4em;border-radius:3px">${total} histogram nodes (fewer than ${raw.min_nodes})</span> ` : ""}${pick.is_representative ? "" : html`<span style="background:#e6e6e6;padding:0 0.4em;border-radius:3px">not the representative of its species</span> `}
+</div>` : html``
+```
+
+```{ojs}
+//| echo: false
+{
+  if (!pick) return html``;
+  const desc = `Histogram of node dS for ${pick.species ?? pick.name}`;
+  const yv = showCount ? "n" : "share";
+  const fig = Plot.plot({
+    width: Math.min(width, 900),
+    height: 380,
+    marginLeft: 60,
+    caption: desc,
+    x: {type: "log", label: "node mean dS (yn00, log scale)", domain: [0.005, 2.5], grid: true},
+    y: {label: showCount ? "nodes" : "share of histogram nodes", grid: true},
+    marks: [
+      Plot.rectX([{x1: 1.5, x2: 2.5}], {x1: "x1", x2: "x2", fill: "#bbbbbb", fillOpacity: 0.35}),
+      Plot.rectY(bars, {x1: "lo", x2: "hi", y: yv, fill: "#3b6ea5", fillOpacity: 0.85,
+        title: d => `dS ${d.lo.toFixed(3)} to ${d.hi.toFixed(3)}\n${d.n} nodes (${(d.share * 100).toFixed(2)}%)`, tip: true}),
+      ...(cladeHist.length && rank !== "none" ? [Plot.line(bars.filter(d => d.clade !== null), {x: d => Math.sqrt(d.lo * d.hi), y: d => showCount ? d.clade * total : d.clade, stroke: "#d95f02", strokeWidth: 2})] : []),
+      Plot.ruleY([0])
+    ]
+  });
+  const svg = fig.tagName.toLowerCase() === "svg" ? fig : fig.querySelector("svg");
+  svg.setAttribute("aria-label", desc);
+  svg.setAttribute("role", "img");
+  return fig;
+}
+```
+
+```{ojs}
+//| echo: false
+pick ? html`<div style="font-size:0.85em">
+<span style="display:inline-block;width:1em;height:0.8em;background:#3b6ea5"></span> this genome &nbsp;
+${cladeHist.length && rank !== "none" ? html`<span style="display:inline-block;width:1em;height:3px;background:#d95f02;vertical-align:middle"></span> mean of ${rank} ${cladeName} (${cladeHist[0].n_genomes} genomes)` : (rank !== "none" ? html`<em>no clade line: ${cladeName ? cladeName + " has" : "this genome has"} fewer than 5 eligible genomes or no taxonomy label</em>` : "")}
+</div>` : html``
+```
+
+Nodes that are not in a bin:
+
+```{ojs}
+//| echo: false
+pick ? Inputs.table([
+  {group: "Identical groups (dS = 0, identical coding sequence)", nodes: pick.n_ident},
+  {group: "Tree nodes with mean dS = 0", nodes: pick.n_zero_tree},
+  {group: "Tree nodes with dS below 0.005 (not in a bin)", nodes: pick.n_below_floor},
+  {group: "Tree nodes in the histogram (0.005 to 2.5)", nodes: total},
+  {group: "Tree nodes with no usable dS", nodes: pick.n_no_ds},
+  {group: "Nodes of giant families (left out)", nodes: pick.n_giant}
+], {columns: ["group", "nodes"], header: {group: "Node group", nodes: "Nodes"}, format: {nodes: d => d.toLocaleString()}}) : html``
+```

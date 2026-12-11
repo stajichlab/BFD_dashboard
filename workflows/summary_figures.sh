@@ -15,4 +15,6 @@ mkdir -p "$OUT" "$MPLCONFIGDIR"
 cd "$ROOT"
 START=$(date +%s)
 $PY bin/summary/make_figures.py "$DATA" "$OUT"
+# genome duplication (paralogoscope dS) tables and figures; reads db/BFD.duckdb, writes OUT/figures/wgd and OUT/tables/wgd
+$PY bin/summary/build_wgd.py --db "${BFD_DB:-$ROOT/db/BFD.duckdb}" --out "$OUT"
 echo "elapsed_seconds=$(( $(date +%s) - START ))"
