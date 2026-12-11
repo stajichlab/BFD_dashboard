@@ -34,7 +34,8 @@ def test_navbar_hrefs_exist():
         assert (SITE / h).is_file(), h
     for page in ("07_gene_structure", "08_composition", "09_comparisons", "10_ordination", "11_gallery"):
         assert f"{page}.qmd" in hrefs
-    for page in ("18_wgd_overview", "19_wgd_clades", "20_wgd_genome", "21_wgd_paralogs", "22_wgd_notes"):
+    for page in ("18_wgd_overview", "19_wgd_clades", "20_wgd_genome", "21_wgd_paralogs", "22_wgd_notes",
+                 "23_intron_status", "24_intron_composition", "25_intron_signals", "26_intron_introners"):
         assert f"{page}.qmd" in hrefs
 
 

@@ -1,0 +1,15 @@
+---
+title: "Introns: candidate introner families"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report
+```
+
+The report `docs/intron_survey/2026-12-08/introner_report.md`, shown unchanged. These are sequence-similarity clusters only. There is no null and no filter for homologous host genes. No claim of introner elements or of horizontal transfer follows from them.
+
+```{python}
+report("introner_report")
+```

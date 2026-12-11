@@ -1,0 +1,23 @@
+---
+title: "Introns: splice sites and branch point"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report
+```
+
+Two reports, shown unchanged. The first gives splice-site information content and a branch-point candidate search with the yeast motif. Its own text says the branch-point counts are not interpretable alone. The second is the null-control test of that search. **Read the second report before using the first.**
+
+## Splice-site and branch-point candidates
+
+```{python}
+report("signal_report")
+```
+
+## Null controls for the branch-point search
+
+```{python}
+report("branchpoint_null_report")
+```

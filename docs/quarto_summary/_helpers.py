@@ -161,6 +161,19 @@ def say(text):
     display(Markdown(text))
 
 
+def report(name, folder="intron_survey/2026-12-08", drop_title=True):
+    """Show a Markdown report from docs/<folder>/<name>.md (outside the site tree, in git). The first '# ' title line
+    is dropped because the page has its own title. A missing file is said so, not an error."""
+    path = HERE.parent / folder / f"{name}.md"
+    if not path.exists():
+        display(Markdown(f"*Report `{name}` was not found in docs/{folder}/.*"))
+        return
+    lines = path.read_text().splitlines()
+    if drop_title and lines and lines[0].startswith("# "):
+        lines = lines[1:]
+    display(Markdown("\n".join(lines)))
+
+
 INDEX_COLS = ["name", "level", "topic", "kind", "scope", "n_genomes", "n_groups", "pooled_share", "effect_size",
               "score", "signal", "signal_kind"]
 _NUM = {"n_genomes": "{:,.0f}", "n_groups": "{:,.0f}", "pooled_share": "{:.2f}", "effect_size": "{:.3f}",

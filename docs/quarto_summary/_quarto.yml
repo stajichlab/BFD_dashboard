@@ -64,6 +64,16 @@ website:
             text: Paralogs
           - href: 22_wgd_notes.qmd
             text: Notes and limits
+      - text: Introns
+        menu:
+          - href: 23_intron_status.qmd
+            text: Status and plan
+          - href: 24_intron_composition.qmd
+            text: Composition
+          - href: 25_intron_signals.qmd
+            text: Splice sites and branch point
+          - href: 26_intron_introners.qmd
+            text: Introner candidates
       - href: 06_data_notes.qmd
         text: Data and methods
 format:
