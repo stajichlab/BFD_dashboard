@@ -26,11 +26,15 @@ def _read(name):
 
 def test_navbar_hrefs_exist():
     cfg = yaml.safe_load(_read("_quarto.yml"))
-    hrefs = [i["href"] for i in cfg["website"]["navbar"]["left"]]
+    hrefs = []
+    for i in cfg["website"]["navbar"]["left"]:
+        hrefs += [m["href"] for m in i["menu"]] if "menu" in i else [i["href"]]   # a menu item has no href of its own
     assert len(hrefs) >= 12
     for h in hrefs:
         assert (SITE / h).is_file(), h
     for page in ("07_gene_structure", "08_composition", "09_comparisons", "10_ordination", "11_gallery"):
+        assert f"{page}.qmd" in hrefs
+    for page in ("18_wgd_overview", "19_wgd_clades", "20_wgd_genome", "21_wgd_paralogs", "22_wgd_notes"):
         assert f"{page}.qmd" in hrefs
 
 
@@ -165,7 +169,8 @@ def test_index_and_notes_caveats():
 
 def test_explore_page_wired():
     cfg = yaml.safe_load(_read("_quarto.yml"))
-    nav = {i["href"]: i["text"] for i in cfg["website"]["navbar"]["left"]}
+    items = [m for i in cfg["website"]["navbar"]["left"] for m in (i.get("menu") or [i])]   # menus hold the page links
+    nav = {i["href"]: i["text"] for i in items}
     assert nav.get("12_explore.qmd") == "Explore"
     assert "data/genomes.json" in cfg["project"]["resources"] and "CNAME" in cfg["project"]["resources"]
     page = _read("12_explore.qmd")

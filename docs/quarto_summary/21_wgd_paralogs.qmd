@@ -1,0 +1,42 @@
+---
+title: "Genome duplication: paralogs"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import single, flat_table, say
+```
+
+Two measures describe recent paralog content.
+
+- **Young share.** The share of all nodes with a node dS from 0.05 to 0.3. The denominator is all nodes of the genome, including nodes with no usable dS. A low value can mean few young paralogs, or many nodes beyond the identity window.
+- **Identical-group share.** Genes with a byte-identical coding sequence are collapsed into one group. The share is groups divided by all nodes. A high value can be real recent duplication. It can also be an assembly artefact or a repeat family. The data cannot tell these apart.
+
+Each point or box is one genome. Hybrids, genomes with a sampled giant family and genomes with fewer than 200 histogram nodes are left out.
+
+## Young share by class
+
+```{python}
+single("W05_young_share_class", "Young share (node dS 0.05 to 0.3) per genome, by class.", "wgd", "85%")
+```
+
+## Identical groups by class
+
+```{python}
+single("W06_identical_share_class", "Identical-group share per genome, by class.", "wgd", "85%")
+```
+
+## Both measures
+
+```{python}
+single("W08_young_vs_identical", "Identical-group share against young share, one point per genome (log axes, 1e-4 added).", "wgd", "65%")
+```
+
+## Genomes at the extremes
+
+The table lists the 40 genomes with the highest young share and the 40 with the highest identical-group share. These are screening results. A genome in this list needs an independent check (assembly source, heterokaryon or dikaryon assembly, contamination, repeat content) before anyone calls it a duplication. Open the genome on the [picker page](20_wgd_genome.qmd) to see its histogram.
+
+```{python}
+flat_table("wgd_flags", "wgd", columns=["reason", "genome", "phylum", "class", "order", "n_nodes_all", "n_hist", "share_Y", "ident_share", "n_identical_groups", "largest_identical_group"])
+```

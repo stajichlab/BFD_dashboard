@@ -1,0 +1,62 @@
+---
+title: "Genome duplication: overview"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import single, flat_table, read_flat, say
+```
+
+This section summarises paralogs and synonymous divergence (dS) in the BFD genomes. The data are the paralogoscope tables `wgd.ks`, `wgd.ks.nodes` and `wgd.ks.summary` (final version of 2026-12-10). Each genome has gene families. Each family has a tree. Each copy event in that tree is a **node**. A node has a mean dS from up to 5 sampled gene pairs. The unit of every plot here is the node, and the unit of every comparison is the genome.
+
+| Page | What it shows |
+|---|---|
+| [Clades](19_wgd_clades.qmd) | Node-dS shape and bin shares by class and order |
+| [Genome picker](20_wgd_genome.qmd) | The histogram of one genome, next to the mean of its clade |
+| [Paralogs](21_wgd_paralogs.qmd) | Young paralogs, identical copies and the genomes at the extremes |
+| [Notes and limits](22_wgd_notes.qmd) | Method, filters, what dS can and cannot show, how the page is built |
+
+## What dS can show
+
+- Below dS 0.5, yn00 agrees with codeml. Above 0.5 it reads lower. It saturates near 2.
+- **Do not read dS above about 1.5 as a position.** The figures on these pages that show shape stop at 1.5. The share of nodes above 1.5 is shown as a bar, not as a position.
+- A peak in a dS histogram is not proof of a whole-genome duplication. Old fungal duplications (for example in the Saccharomycetaceae and the Mucorales) fall in the saturated range. This data set cannot find them.
+- Node values are noisy (at most 5 sampled pairs per node). Genome-wide distributions are reliable. A single node is not.
+
+```{python}
+import pandas as pd
+g = read_flat("wgd_genome", "wgd")
+if g is None:
+    say("*Table `wgd_genome` has not been built (tables/wgd/). Run `bin/summary/build_wgd.py`.*")
+else:
+    n = len(g)
+    e = int(g["eligible_clade"].sum())
+    say(f"""## Coverage
+
+- Genomes in the tables: **{n:,}** (the tables hold 7,389 of 7,390 genomes; *Pachysolen tannophilus* is skipped because it uses genetic code 26. Genomes on the site suppress list are left out).
+- Genomes with a taxonomy label: {int(g['has_taxonomy'].sum()):,}.
+- Genomes used for clade summaries: **{e:,}**. A genome counts if it is the representative of its species, is not a hybrid, has no sampled giant family, and has at least 200 nodes in the histogram range (the cut of the earlier exploration report for mixture fits).
+- Hybrid genomes: {int(g['hybrid'].sum()):,}. Genomes with fewer than 100 kept pairs (weak): {int(g['weak'].sum()):,}. Genomes with a sampled giant family: {int(g['giant_sampled'].sum()):,}. Nodes of giant families are left out of every dS plot.
+""")
+```
+
+## How many nodes have a usable dS
+
+In many clades most nodes have no usable dS. The gene pairs of those nodes lie beyond the identity window of the method. The share differs strongly between clades: the mean share of nodes with no usable dS is about 26% in Agaricomycetes and about 79% in Sordariomycetes (see the tables below).
+
+```{python}
+single("W07_usable_share_phylum", "Share of nodes with a usable dS per genome, by phylum.", "wgd", "80%")
+```
+
+## Where the nodes fall
+
+Each bar is the mean over genomes of one class. The colours split the nodes into dS = 0, three position ranges, the saturated range (1.5 to 2.5) and nodes with no usable dS.
+
+```{python}
+single("W04_composition_class", "Mean share of nodes in each dS range, by class (classes with at least 10 genomes).", "wgd", "85%")
+```
+
+```{python}
+flat_table("wgd_clade_summary_class", "wgd", columns=["clade", "phylum", "n_genomes", "mean_share_Z", "mean_share_H", "mean_share_Y", "mean_share_MID", "mean_share_OLD", "mean_share_BEYOND", "mean_frac_with_ds"], max_rows=40)
+```
