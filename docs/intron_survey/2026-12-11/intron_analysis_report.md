@@ -1,0 +1,63 @@
+# BFD intron analysis: trends, motifs, size variation, splicing structure (2026-12-11)
+
+Branch `intron-analysis`. Every number below comes from a script in `bin/` and an output file in this folder or in `Fungi_BFD_runs/analysis/intron_survey/`. Decision rules were written in the script headers before the results were viewed. All results are descriptive. Where a test is missing, the text says so.
+
+## Status of each part
+| Part | Status | Where |
+|---|---|---|
+| Genome-level trends and correlates of intron length (18,984 genomes) | done | `trends/trends_report.md` |
+| De novo 3' motif search per phylum (1,997 genomes) | done | `motifs_report.md` |
+| Placement and phase (Tier A, 468 genomes) | done | `splicing_report.md` |
+| First vs later intron length (429 genomes) | done | this file |
+| Intronic ncRNA scan with shuffled control (Tier A, 500 introns per genome) | submitted, job 32946908, not started | `ncrna/` |
+| Phase 2 k-mer gate (introns vs CDS control) | submitted, job 32946816, not started | spec section "Phase 2 gate: fixed values" |
+| Introner host-gene filter and null | not done | |
+| intronfate gain/loss and phylogenetic length correlations | not done (needs ortholog alignments and a tree decision) | |
+
+## 1. Trends across clades
+- Median intron length is 45 to 124 nt across the 36 classes with at least 10 genomes. Most classes lie at 55 to 75 nt. Longer medians: Kickxellomycetes 94, Ustilaginomycetes 98, Mortierellomycetes 105, Neocallimastigomycetes 124. Shorter: Malasseziomycetes 29, Wallemiomycetes 46, Taphrinomycetes 47.
+- Introns per transcript range from 1.26 (Pichiomycetes) to 5.60 (Pneumocystomycetes). Agaricomycetes (5.34), Tremellomycetes (5.46) and Microbotryomycetes (5.46) are high. Sordariomycetes (2.34), Dothideomycetes (2.19) and Saccharomycetes (1.32) are low.
+- The fraction of introns with length divisible by 3 is below 1/3 in every class listed. It ranges 0.277 to 0.344.
+- GC-AG introns are a small fraction in every class (median 0.2% to 3.8%). The highest is Kickxellomycetes (3.75%). Every intron in the tables is GT-AG or GC-AG, plus 45 other cases, so AT-AC cannot be studied here.
+- Full table: `trends/by_class.tsv`.
+
+## 2. Possible explanations for size variation
+Spearman correlations on genus medians (1,601 genera; 95% genus-bootstrap intervals; notable = |rho| >= 0.30 and interval excludes 0). There is no phylogenetic control.
+- Intron length vs assembly size: rho -0.083, not notable. Vs genome GC: 0.023, not notable. Vs intron GC: 0.015, not notable.
+- Intron length vs introns per transcript: rho -0.222, not notable (weak, negative). Genera with more introns per gene tend to have slightly shorter introns.
+- Introns per transcript vs assembly size: rho 0.316, notable in the full set. In PASA-trained genomes only (336 genera) rho is 0.229, interval [0.117, 0.335], so it falls below the rule.
+- Intron GC vs genome GC: rho 0.849 (PASA only 0.883). Within genus, 0.482. Intron GC follows genome GC.
+- 3n fraction vs median length: rho 0.522 (PASA only 0.562, within genus 0.316). Genomes with shorter median introns have a lower 3n fraction. I did not test the mechanism.
+- GC-AG fraction vs length: rho -0.229 in the full set, -0.350 in PASA only (notable there, not in the full set).
+- Within-genus correlations of length with the other variables are all below 0.15 in absolute value.
+- Reading: in this data set, intron length is not explained by assembly size or GC at genus level. The strongest relations are GC with genome GC and the 3n fraction with length. Annotation class changes some estimates (PASA only vs all), so the annotation pipeline is a possible confounder.
+- Intron length within a gene: the first intron is longer than later introns in most genomes. Median difference in log2 length 0.069 (about 5%), with 93.5% of 429 genomes positive. The difference is below the 0.15 margin overall. Only Mortierellomycota (0.209) exceeds it.
+
+| phylum | genomes | median log2 difference, first minus later | fraction of genomes positive |
+|---|---|---|---|
+| Ascomycota | 175 | 0.069 | 0.943 |
+| Basidiomycota | 91 | 0.046 | 0.967 |
+| Mucoromycota | 40 | 0.062 | 0.975 |
+| Chytridiomycota | 36 | 0.115 | 0.917 |
+| Glomeromycota | 15 | 0.069 | 1.000 |
+| Kickxellomycota | 15 | 0.120 | 0.667 |
+| Mortierellomycota | 14 | 0.209 | 1.000 |
+| Microsporidia | 11 | 0.137 | 0.727 |
+
+## 3. Motifs
+See `motifs_report.md`. The search over all 6-mers in the 3' window, with no assumed motif, recovers CTAAC-core 6-mers in Ascomycota (GCTAAC, CTAACA, ACTAAC) and CTGAC-core 6-mers in Basidiomycota (GCTGAC, ACTGAC), concentrated 14 to 20 nt from the 3' end. Other phyla show CTAAC or CTGAC variants at other distances. This is motif enrichment against two controls. It is not a branch-point call.
+
+## 4. Splicing structure
+See `splicing_report.md`. Phase 0 is the most frequent phase in every phylum (0.35 to 0.45). Single-intron genes carry the intron at 0.28 to 0.30 of the CDS in Ascomycota and Kickxellomycota (5' side) and at 0.87 in Microsporidia (3' side). The stored `codon_frame` agrees with a recomputed phase for 99.968% of 14.2 M Tier A introns.
+
+## 5. Encoded RNAs and regulatory elements
+- BFD holds Rfam results for only 14 genomes (3,925 hits in `infernal_rfam`). That table cannot support a survey of intronic ncRNA.
+- I wrote and timed an Rfam 14.5 scan of introns with a dinucleotide-shuffled control (`bin/intron_ncrna_scan.py`). On 500 introns from one Ascomycota genome the scan gave 1 hit (tRNA, RF00005) and 0 hits in the control. One genome is not a result. The 468-genome run is queued (job 32946908).
+- Rule for the survey (fixed before results): a family counts as supported when it has at least 3 real hits and 0 control hits.
+- No regulatory-element analysis has been run beyond the 3' window motifs. The spec lists regulatory elements as motif enrichment at most.
+
+## What this does not show
+- No claim about branch points, regulation or introner mobility.
+- No phylogenetic control for any correlation.
+- Genome counts per phylum reflect the Tier A/B design, not the BFD composition.
+- The gate for a learned encoder has not run.
