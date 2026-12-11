@@ -15,7 +15,7 @@ Branch `intron-analysis`. Every number below comes from a script in `bin/` and a
 | intronfate gain/loss and phylogenetic length correlations | not done (needs ortholog alignments and a tree decision) | |
 
 ## 1. Trends across clades
-- Median intron length is 45 to 124 nt across the 36 classes with at least 10 genomes. Most classes lie at 55 to 75 nt. Longer medians: Kickxellomycetes 94, Ustilaginomycetes 98, Mortierellomycetes 105, Neocallimastigomycetes 124. Shorter: Malasseziomycetes 29, Wallemiomycetes 46, Taphrinomycetes 47.
+- Median intron length is 29 to 124 nt across the 37 classes with at least 10 genomes. Most classes lie at 55 to 75 nt. Longer medians: Kickxellomycetes 94, Ustilaginomycetes 98, Mortierellomycetes 105, Neocallimastigomycetes 124. Shorter: Malasseziomycetes 29, Wallemiomycetes 46, Taphrinomycetes 47.
 - Introns per transcript range from 1.26 (Pichiomycetes) to 5.60 (Pneumocystomycetes). Agaricomycetes (5.34), Tremellomycetes (5.46) and Microbotryomycetes (5.46) are high. Sordariomycetes (2.34), Dothideomycetes (2.19) and Saccharomycetes (1.32) are low.
 - The fraction of introns with length divisible by 3 is below 1/3 in every class listed. It ranges 0.277 to 0.344.
 - GC-AG introns are a small fraction in every class (median 0.2% to 3.8%). The highest is Kickxellomycetes (3.75%). Every intron in the tables is GT-AG or GC-AG, plus 45 other cases, so AT-AC cannot be studied here.
