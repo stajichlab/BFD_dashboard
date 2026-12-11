@@ -9,9 +9,9 @@ Branch `intron-analysis`. Every number below comes from a script in `bin/` and a
 | De novo 3' motif search per phylum (1,997 genomes) | done | `motifs_report.md` |
 | Placement and phase (Tier A, 468 genomes) | done | `splicing_report.md` |
 | First vs later intron length (429 genomes) | done | this file |
-| Intronic ncRNA scan with shuffled control (Tier A, 500 introns per genome) | submitted, job 32946908, not started | `ncrna/` |
+| Intronic ncRNA scan with shuffled control (Tier A, 500 introns per genome) | submitted, job 32946908 (array 0-7, running); then `bin/intron_ncrna_summarize.py` | `ncrna/` |
 | Phase 2 k-mer gate (introns vs CDS control) | done: FAILED condition 1 (both nulls); Tier B agreement passes | `phase2_gate_report.md` |
-| Introner host-gene filter and null | not done | |
+| Introner null (shuffled introns) and host-gene filter (Pfam-sharing proxy), 40 genomes | submitted, job 32947150 (cluster run), then `bin/introner_host_filter.py` | `introners/` |
 | intronfate gain/loss and phylogenetic length correlations | not done (needs ortholog alignments and a tree decision) | |
 
 ## 1. Trends across clades
@@ -54,7 +54,7 @@ See `splicing_report.md`. Phase 0 is the most frequent phase in every phylum (0.
 - BFD holds Rfam results for only 14 genomes (3,925 hits in `infernal_rfam`). That table cannot support a survey of intronic ncRNA.
 - I wrote and timed an Rfam 14.5 scan of introns with a dinucleotide-shuffled control (`bin/intron_ncrna_scan.py`). On 500 introns from one Ascomycota genome the scan gave 1 hit (tRNA, RF00005) and 0 hits in the control. One genome is not a result. The 468-genome run is queued (job 32946908).
 - Rule for the survey (fixed before results): a family counts as supported when it has at least 3 real hits and 0 control hits.
-- No regulatory-element analysis has been run beyond the 3' window motifs. The spec lists regulatory elements as motif enrichment at most.
+- Regulatory elements (motif enrichment only, as the spec allows): the 3' window search is in section 3. A second search of the 5' interior (positions 13 to 64, introns >= 200 nt) against a 3'-side control found no 6-mer that passes the rule in any phylum with at least 10 genomes (`motifs_report.md`). Absence at this margin does not exclude weaker or longer elements.
 
 ## What this does not show
 - No claim about branch points, regulation or introner mobility.
