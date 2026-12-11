@@ -50,7 +50,7 @@ Families with real hits: 57. Supported (>= 3 real hits, 0 control hits): 31.
 Scan: 500 randomly ordered introns of at least 80 nt per Tier A genome (219,472 introns, 53.1 Mnt) against Rfam 14.5 with `cmscan --cut_ga --rfam --nohmmonly`, and the same introns after dinucleotide shuffling as a control. Hits are Rfam gathering-threshold hits. They are not validated RNAs.
 
 - Real hits: 887 in 729 introns of 263 genomes (of 468). Control hits: 0.
-- 31 families meet the rule fixed before the run (at least 3 real hits and 0 control hits). The control gave no hit in any family, so this control cannot give a finer false-positive estimate than "0 in 887-scale hit counts". A shuffle keeps composition but removes structure, so it is a weak null for composition-driven hits.
+- 31 families meet the rule fixed before the run (at least 3 real hits and 0 control hits). The control gave no hit in any family, so the control shows no hits at all but cannot give a finer false-positive rate than 0 in 887 hits. A shuffle keeps composition but removes structure, so it is a weak null for composition-driven hits.
 
 | category (by Rfam family name) | hits | introns | genomes | median hit span (nt) | median fraction of the intron covered | fraction of hits covering >= 90% of the intron |
 |---|---|---|---|---|---|---|
@@ -63,7 +63,7 @@ Scan: 500 randomly ordered introns of at least 80 nt per Tier A genome (219,472 
 | group I/II intron | 8.0 | 8.0 | 3.0 | 284 | 0.39 | 0.00 |
 
 ## Reading
-- **snoRNA families (family name): 246 hits in 115 genomes, 210 of them in Ascomycota.** The hit covers about half of the host intron (median fraction 0.46) and none covers 90% or more. The families with most hits are snR44 (39), snoZ13_snr52 (35), snoR38 (34), snR191 (30), snosnR54 (24), snosnR60_Z15 (22), SNORD24 (22) and SNORD18 (20). This is consistent with intron-hosted snoRNA genes. I did not check box motifs, host-gene function or expression, so these are candidates.
+- **snoRNA families (family name): 246 hits in 115 genomes, 210 of them in Ascomycota.** The hit covers about half of the host intron (median fraction 0.45) and none covers 90% or more. The families with most hits are snR44 (39), snoZ13_snr52 (35), snoR38 (34), snR191 (30), snosnR54 (24), snosnR60_Z15 (22), SNORD24 (22) and SNORD18 (20). This is consistent with intron-hosted snoRNA genes. I did not check box motifs, host-gene function or expression, so these are candidates.
 - **TPP riboswitch (RF00059): 37 hits in 36 genomes (Ascomycota 28, Basidiomycota 9).** A match to this model inside an intron is consistent with the TPP riboswitch known to regulate splicing in some fungi. I did not test that role.
 - **tRNA: 238 hits in 215 introns of 124 genomes.** The hit covers a median 8% of the intron (74 nt), so a tRNA-sized element sits inside a longer intron. I did not check whether these are tRNA genes inside host-gene introns or annotation overlaps.
 - **rRNA: 278 hits. 46% cover 90% or more of the intron.** Microsporidia carry 119 of them and Ascomycota 79. A hit that spans the whole intron points to a gene model laid over rDNA, or to contamination. I treat the rRNA category as a gene-model quality signal, not as intronic ncRNA.
