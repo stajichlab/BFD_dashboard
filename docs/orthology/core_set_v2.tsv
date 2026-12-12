@@ -1,0 +1,99 @@
+LOCUSTAG	ASMID	PHYLUM	SUBPHYLUM	CLASS	GENUS	SPECIES	busco_complete	n_proteins	in_first_core	why	flag
+FCC8231C	GCA_023515795.1_ASM2351579v1	Aphelidiomycota	Aphelidiomycotina	Aphelidea	Amoeboaphelidium	Amoeboaphelidium occidentale	68.4	6746	False	subphylum minimum (Aphelidiomycotina)	no candidate passed quality; best by BUSCO
+FFB2AB77	GCA_036784855.1_ZIN_Aphins_1.0	Aphelidiomycota	Aphelidiomycotina	Aphelidea	Aphelidium	Aphelidium insulamus	69.7	8127	True	first core set	
+FF1FC3B3	GCA_057558045.1_FM_MARS-82.9_MAG_AntObs_1.0	Ascomycota	Antarctolithicomycotina			Ascomycota sp. Antarctolithica obscura	93.2	5387	False	requested: Antarctolithica (Antarctolithicomycotina)	
+F4A8841F	GCA_056506435.1_ASM5650643v1	Ascomycota	Pezizomycotina	Arthoniomycetes	Phaeococcomyces	Phaeococcomyces sp. EXF-18165	98.7	8563	True	first core set	
+F2AE9633	GCA_026023805.1_ASM2602380v1	Ascomycota	Pezizomycotina	Candelariomycetes	Candelina	Candelina mexicana	99.3	8392	True	first core set	
+F25738B3	GCA_026025825.1_ASM2602582v1	Ascomycota	Pezizomycotina	Coniocybomycetes	Sclerophora	Sclerophora amabilis	99.2	7700	True	first core set	
+FB075358	GCA_002236745.2_GRE1.long	Ascomycota	Pezizomycotina	Dothideomycetes	Dothistroma	Dothistroma septosporum	99.7	11971	True	first core set	
+F3B131E9	GCA_032988195.1_ASM3298819v1	Ascomycota	Pezizomycotina	Eurotiomycetes	Arachnomyces	Arachnomyces sp. PD_36	99.6	10133	True	first core set	
+F6A1822B	GCA_054684335.1_Sglo_1.0	Ascomycota	Pezizomycotina	Geoglossomycetes	Sarcoleotia	Sarcoleotia globosa	98.8	9128	True	first core set	
+FA1C622D	GCA_003184365.1_ASM318436v1	Ascomycota	Pezizomycotina	Lecanoromycetes	Evernia	Evernia prunastri	99.6	12946	True	first core set	
+F4ABCCAB	GCA_010623925.1_ASM1062392v1	Ascomycota	Pezizomycotina	Leotiomycetes	Antarctomyces	Antarctomyces pellizariae	98.6	7451	False	requested: Antarctomyces pellizariae	
+FE60BAC5	GCF_000409485.1_GLAREA	Ascomycota	Pezizomycotina	Leotiomycetes	Glarea	Glarea lozoyensis	99.9	13280	True	first core set	
+FE8D482B	GCA_963422465.1_glLicPygm2.1	Ascomycota	Pezizomycotina	Lichinomycetes	Lichina	Lichina pygmaea	98.6	6248	True	first core set	
+F3B976A6	GCA_036971285.1_ASM3697128v1	Ascomycota	Pezizomycotina	Orbiliomycetes	Dactylellina	Dactylellina cionopaga	98.7	12059	True	first core set	
+F36A162E	GCA_040803895.1_ASM4080389v1	Ascomycota	Pezizomycotina	Pezizomycetes	Piscidiscina	Piscidiscina leucoxantha	99.5	12299	True	first core set	
+FF4070FC	GCA_026026165.1_ASM2602616v1	Ascomycota	Pezizomycotina	Sareomycetes	Sarea	Sarea resinae	99.1	7638	True	first core set	
+FBA8C1A3	GCA_009806045.1_ASM980604v1	Ascomycota	Pezizomycotina	Sordariomycetes	Neurospora	Neurospora cerealis	99.9	9966	True	first core set	
+FD1C370C	GCA_026023565.1_ASM2602356v1	Ascomycota	Pezizomycotina	Xylobotryomycetes	Cirrosporium	Cirrosporium novae-zelandiae	99.3	9863	True	first core set	
+F3264CDE	GCF_001619985.1_Xylona_heveae_TC161_v1.0	Ascomycota	Pezizomycotina	Xylonomycetes	Xylona	Xylona heveae	99.9	7561	True	first core set	
+F88C307D	GCA_026023835.1_ASM2602383v1	Ascomycota	Pezizomycotina		Caeruleum	Caeruleum heppii	99.7	6947	True	first core set	
+F5FD6588	GCA_030581615.1_ASM3058161v1	Ascomycota	Saccharomycotina	Alloascoideomycetes	Alloascoidea	Alloascoidea africana	91.4	8555	True	first core set	
+FB7817FC	GCA_003708105.3_ASM370810v3	Ascomycota	Saccharomycotina	Dipodascomycetes	Middelhovenomyces	Middelhovenomyces tepae	94.4	6191	True	first core set	
+F40A6D80	GCA_038497515.1_Lipori1_1	Ascomycota	Saccharomycotina	Lipomycetes	Lipomyces	Lipomyces orientalis	94.0	7251	True	first core set	
+FE7B72C4	GCA_022817945.1_ASM2281794v1	Ascomycota	Saccharomycotina	Pichiomycetes	Nakazawaea	Nakazawaea ishiwadae	84.1	6050	True	first core set	
+F0B688F8	GCA_050575385.1_ASM5057538v1	Ascomycota	Saccharomycotina	Saccharomycetes	Petasospora	Petasospora fabianii	87.4	5864	True	first core set	
+F5F0D4F4	GCA_030579575.1_ASM3057957v1	Ascomycota	Saccharomycotina	Sporopachydermiomycetes	Sporopachydermia	Sporopachydermia lactativora	87.7	5415	True	first core set	
+F06605DD	GCA_030574495.1_ASM3057449v1	Ascomycota	Saccharomycotina	Trigonopsidomycetes	Trigonopsis	Trigonopsis cantarellii	91.2	5439	True	first core set	
+F4173319	GCA_001929475.1_NeoIirr1.0	Ascomycota	Taphrinomycotina	Neolectomycetes	Neolecta	Neolecta irregularis	88.3	5217	True	first core set	
+F3B4A0F0	GCA_016906335.1_ASM1690633v1	Ascomycota	Taphrinomycotina	Novakomycetes	Novakomyces	Novakomyces olei	88.8	5756	True	first core set	
+FF328DEF	GCF_000349005.2_Pneumo_murina_B123_V4	Ascomycota	Taphrinomycotina	Pneumocystomycetes	Pneumocystis	Pneumocystis murina	87.3	3340	True	first core set	
+F6365D46	GCF_001661265.1_Saico1	Ascomycota	Taphrinomycotina	Saitoellomycetes	Saitoella	Saitoella complicata	97.0	6567	True	first core set	
+FEE78F2D	GCF_027921745.1_ASM2792174v1	Ascomycota	Taphrinomycotina	Schizosaccharomycetes	Schizosaccharomyces	Schizosaccharomyces osmophilus	84.7	4903	True	first core set	
+F929528F	GCA_005281515.1_ASM528151v1	Ascomycota	Taphrinomycotina	Taphrinomycetes	Taphrina	Taphrina wiesneri	93.1	6331	True	first core set	
+FCDD8027	GCA_059548115.1_ASM5954811v1	Basidiobolomycota	Basidiobolomycotina	Basidiobolomycetes	Basidiobolus	Basidiobolus sp. ARSEF 9891	96.4	17900	True	first core set	
+F878B385	GCA_041430195.1_ASM4143019v1	Basidiomycota	Agaricomycotina	Agaricomycetes	Agaricus	Agaricus bisporus	100.0	22304	False	subphylum minimum (Agaricomycotina)	
+FA0AC598	GCA_051903565.1_ASM5190356v1	Basidiomycota	Agaricomycotina	Agaricomycetes	Irpex	Irpex laceratus	99.7	13514	True	first core set	
+F13F58B8	GCA_001632435.1_Calco1	Basidiomycota	Agaricomycotina	Dacrymycetes	Calocera	Calocera cornea	98.1	10456	True	first core set	
+F72C339E	GCA_013177335.1_ASM1317733v1	Basidiomycota	Agaricomycotina	Tremellomycetes	Apiotrichum	Apiotrichum mycotoxinovorans	97.6	8587	True	first core set	
+F9FDEFE1	GCA_039545315.1_JCM_3789_assembly_v001	Basidiomycota	Pucciniomycotina	Agaricostilbomycetes	Kondoa	Kondoa malvinella	91.1	8232	True	first core set	
+FF98D398	GCA_021432655.1_Atrsp2	Basidiomycota	Pucciniomycotina	Atractiellomycetes	Atractiella	Atractiella rhizophila	85.6	15345	True	first core set	
+F4909EF4	GCA_058224955.1_ASM5822495v1	Basidiomycota	Pucciniomycotina	Classiculomycetes	Classicula	Classicula fluitans	88.9	10225	True	first core set	
+F2E00E46	GCA_001599955.1_JCM_3780_assembly_v001	Basidiomycota	Pucciniomycotina	Cystobasidiomycetes	Cystobasidium	Cystobasidium pallidum	93.4	6877	True	first core set	
+FBBC614A	GCF_050403185.1_Rt_pacifica_JCM10908v1	Basidiomycota	Pucciniomycotina	Microbotryomycetes	Rhodotorula	Rhodotorula pacifica	97.3	7382	True	first core set	
+F36687D7	GCF_000708205.1_Mixia_osmundae_v1.0	Basidiomycota	Pucciniomycotina	Mixiomycetes	Mixia	Mixia osmundae	91.5	6496	True	first core set	
+F272F6E1	GCA_022264835.1_Melame1	Basidiomycota	Pucciniomycotina	Pucciniomycetes	Melampsora	Melampsora americana	95.9	22474	True	first core set	
+FDB08AFC	GCA_058224995.1_ASM5822499v1	Basidiomycota	Pucciniomycotina	Spiculogloeomycetes	Phyllozyma	Phyllozyma linderae	88.0	8635	True	first core set	
+F90996AD	GCA_058225015.1_ASM5822501v1	Basidiomycota	Pucciniomycotina	Tritirachiomycetes	Tritirachium	Tritirachium sp. CBS 265.96	84.7	6723	True	first core set	
+F7FF3227	GCF_003144205.1_Meimi1	Basidiomycota	Ustilaginomycotina	Exobasidiomycetes	Meira	Meira miltonrushii	97.2	7511	True	first core set	
+F6181437	GCA_009938135.1_ASM993813v1	Basidiomycota	Ustilaginomycotina	Malasseziomycetes	Malassezia	Malassezia furfur	91.5	3864	False	subphylum minimum (Ustilaginomycotina)	
+FB5C9F7D	GCA_029717565.1_ASM2971756v1	Basidiomycota	Ustilaginomycotina	Peribolosporomycetes	Peribolospora	Peribolospora kevripleyi	96.9	6865	True	first core set	
+FB7EFA92	GCA_023629955.1_ASM2362995v1	Basidiomycota	Ustilaginomycotina	Ustilaginomycetes	Sporisorium	Sporisorium graminicola	97.8	6679	True	first core set	
+F76D1687	GCA_055755435.1_ASM5575543v1	Basidiomycota	Wallemiomycotina	Geminibasidiomycetes	Basidioascus	Basidioascus undulatus	97.1	9761	True	first core set	
+F4CE132E	GCA_004918025.1_ASM491802v1	Basidiomycota	Wallemiomycotina	Wallemiomycetes	Wallemia	Wallemia mellicola	88.0	5049	True	first core set	
+F5C4F326	GCA_051624525.1_ASM5162452v1	Blastocladiomycota	Blastocladiomycotina	Blastocladiomycetes	Sorochytrium	Sorochytrium milnesiophthora	84.3	9111	False	subphylum minimum (Blastocladiomycotina)	no candidate passed quality; best by BUSCO
+FA566070	GCA_002102555.1_Catan2	Blastocladiomycota	Blastocladiomycotina	Blastocladiomycetes	Catenaria	Catenaria anguillulae	76.0	14242	False	subphylum minimum (Blastocladiomycotina)	no candidate passed quality; best by BUSCO
+FC97BE5F	GCA_026928455.1_CoeloLatAmber_1.0_UCR	Blastocladiomycota	Blastocladiomycotina	Blastocladiomycetes	Coelomomyces	Coelomomyces lativittatus	42.7	6176	False	subphylum minimum (Blastocladiomycotina)	no candidate passed quality; best by BUSCO
+FD4B4AC6	GCA_025602915.1_Parsed1	Blastocladiomycota	Blastocladiomycotina	Physodermatomycetes	Paraphysoderma	Paraphysoderma sedebokerense	88.9	10156	True	first core set	
+FAFA5985	GCF_041956535.1_Calth1	Calcarisporiellomycota	Calcarisporiellomycotina	Calcarisporiellomycetes	Calcarisporiella	Calcarisporiella thermophila	96.3	10186	True	first core set	
+F1D7B4F9	GCA_006535965.1_ASM653596v1	Chytridiomycota	Chytridiomycotina	Chytridiomycetes	Spizellomyces	Spizellomyces sp. palustris	98.6	8609	True	first core set	
+F3253B6A	GCF_006535985.1_ASM653598v1	Chytridiomycota	Chytridiomycotina	Chytridiomycetes	Synchytrium	Synchytrium microbalum	95.3	9613	False	subphylum minimum (Chytridiomycotina)	
+F3B19FD7	GCA_025526935.1_Clarep1_1	Chytridiomycota	Chytridiomycotina	Chytridiomycetes	Cladochytrium	Cladochytrium replicatum	90.1	15406	False	subphylum minimum (Chytridiomycotina)	
+F50DC5D1	GCA_020617735.1_ASM2061773v1	Chytridiomycota	Chytridiomycotina	Chytridiomycetes	Batrachochytrium	Batrachochytrium salamandrivorans	90.8	10802	False	subphylum minimum (Chytridiomycotina)	
+F67353AC	GCA_030770535.1_ASM3077053v1	Entomophthoromycota	Entomophthoromycotina	Entomophthoromycetes	Batkoa	Batkoa obscura	78.5	19844	False	subphylum minimum (Entomophthoromycotina)	no candidate passed quality; best by BUSCO
+FBB08B1E	GCA_000697335.1_ConIncB7586-1.0	Entomophthoromycota	Entomophthoromycotina	Entomophthoromycetes	Conidiobolus	Conidiobolus incongruus	80.2	19590	False	subphylum minimum (Entomophthoromycotina)	no candidate passed quality; best by BUSCO
+FDAC0301	GCA_016630905.1_ASM1663090v1	Entomophthoromycota	Entomophthoromycotina	Entomophthoromycetes	Capillidium	Capillidium heterosporum	74.4	10030	False	subphylum minimum (Entomophthoromycotina)	no candidate passed quality; best by BUSCO
+FE5E6180	GCA_014839935.2_UCR_Emusc_Berkeley_Nanopore.2	Entomophthoromycota	Entomophthoromycotina	Entomophthoromycetes	Entomophthora	Entomophthora muscae	80.3	24761	True	first core set	
+F359FEE0	GCA_003547095.1_Glomus_Soap2_v3.1	Glomeromycota	Glomeromycotina	Glomeromycetes	Diversispora	Diversispora epigaea	91.4	31137	False	subphylum minimum (Glomeromycotina)	
+F3A2FF18	GCA_003833135.1_ASM383313v1	Glomeromycota	Glomeromycotina	Glomeromycetes	Oehlia	Oehlia diaphana	92.6	30084	True	first core set	
+FC303ED2	GCA_016748015.1_ASM1674801v1	Glomeromycota	Glomeromycotina	Glomeromycetes	Geosiphon	Geosiphon pyriformis	90.1	22407	False	subphylum minimum (Glomeromycotina)	
+FD3A14F2	GCA_003550325.1_ASM355032v1	Glomeromycota	Glomeromycotina	Glomeromycetes	Gigaspora	Gigaspora rosea	91.7	29997	False	subphylum minimum (Glomeromycotina)	
+F4B9487E	GCA_027478255.1_UCR_DsimpRSA1455_1.1	Kickxellomycota	Kickxellomycotina	Dimargaritomycetes	Dispira	Dispira simplex	88.3	11101	True	first core set	
+F1D30920	GCA_003097675.1_ASM309767v1	Kickxellomycota	Kickxellomycotina	Harpellomycetes	Smittium	Smittium angustum	81.4	9810	True	first core set	
+F43C8248	GCF_002104995.1_Linpe1	Kickxellomycota	Kickxellomycotina	Kickxellomycetes	Linderina	Linderina pennispora	91.1	10959	False	subphylum minimum (Kickxellomycotina)	
+FE0E32D4	GCA_025201845.1_Marpt1	Kickxellomycota	Kickxellomycotina	Kickxellomycetes	Martensiomyces	Martensiomyces pterosporus	93.7	7363	True	first core set	
+F22B00B3	GCF_000280035.1_ASM28003v2	Microsporidia	Microsporidiomycotina		Encephalitozoon	Encephalitozoon romaleae	13.0	1874	True	first core set	
+F470390A	GCA_001875675.1_ASM187567v1	Microsporidia	Microsporidiomycotina		Amphiamblys	Amphiamblys sp. WSBS2006	12.6	3197	False	subphylum minimum (Microsporidiomycotina)	no candidate passed quality; best by BUSCO
+F590564B	GCA_001642415.1_ASM164241v1	Microsporidia	Microsporidiomycotina		Nematocida	Nematocida ironsii	11.1	2617	False	subphylum minimum (Microsporidiomycotina)	no candidate passed quality; best by BUSCO
+F9A30992	GCA_014805705.1_ASM1480570v1	Microsporidia	Microsporidiomycotina		Cucumispora	Cucumispora dikerogammari	4.8	4298	False	subphylum minimum (Microsporidiomycotina)	no candidate passed quality; best by BUSCO
+F5655B54	GCA_025558095.1_Hyacur1	Monoblepharomycota	Hyaloraphidiomycotina	Hyaloraphidiomycetes	Hyaloraphidium	Hyaloraphidium curvatum	83.8	14706	True	first core set	
+FC8B8027	GCA_001574975.1_Ganpr1	Monoblepharomycota	Monoblepharidomycotina	Monoblepharidomycetes	Gonapodya	Gonapodya prolifera	81.2	13201	False	subphylum minimum (Monoblepharidomycotina)	no candidate passed quality; best by BUSCO
+F5C52743	GCA_015852425.1_UCR_Mcyst1230_1.0	Mortierellomycota	Mortierellomycotina	Mortierellomycetes	Gryganskiella	Gryganskiella cystojenkinii	93.9	13631	False	subphylum minimum (Mortierellomycotina)	
+F6C0647F	GCA_057980025.1_ASM5798002v1	Mortierellomycota	Mortierellomycotina	Mortierellomycetes	Cryptocalciella	Cryptocalciella humilis	95.9	12231	False	subphylum minimum (Mortierellomycotina)	
+F75D53DE	GCA_033807495.1_MorAD185_1_1	Mortierellomycota	Mortierellomycotina	Mortierellomycetes	Benniella	Benniella sp.	96.3	16024	True	first core set	
+FAB251FE	GCA_016098105.1_UCR_MwolfiiNRRL6351_1.0	Mortierellomycota	Mortierellomycotina	Mortierellomycetes	Actinomortierella	Actinomortierella wolfii	95.2	9613	False	subphylum minimum (Mortierellomycotina)	
+F22945DF	GCA_002261195.1_ASM226119v1	Mucoromycota	Mucoromycotina	Endogonomycetes	Bifiguratus	Bifiguratus adelaidae	95.9	8638	False	subphylum minimum (Mucoromycotina)	
+F5387F0C	GCF_025528875.1_Mycafr1	Mucoromycota	Mucoromycotina	Mucoromycetes	Mycotypha	Mycotypha africana	97.4	9555	False	subphylum minimum (Mucoromycotina)	
+F7F7C035	GCA_001650995.1_ASM165099v1	Mucoromycota	Mucoromycotina	Mucoromycetes	Gongronella	Gongronella sp. w5	97.1	10679	False	subphylum minimum (Mucoromycotina)	
+FB7A610E	GCA_977110975.1_gzUmbVina2	Mucoromycota	Mucoromycotina	Umbelopsidomycetes	Umbelopsis	Umbelopsis vinacea	99.2	9354	True	first core set	
+F18B6B82	GCA_002104945.1_Piromyces_sp._finnis_v3.0	Neocallimastigomycota	Neocallimastigomycotina	Neocallimastigomycetes	Piromyces	Piromyces finnis	74.8	10754	False	subphylum minimum (Neocallimastigomycotina)	no candidate passed quality; best by BUSCO
+F76F2617	GCA_002104895.1_Anaeromyces_sp._S4_v1.0	Neocallimastigomycota	Neocallimastigomycotina	Neocallimastigomycetes	Anaeromyces	Anaeromyces robustus	72.9	13748	False	subphylum minimum (Neocallimastigomycotina)	no candidate passed quality; best by BUSCO
+FA0B2598	GCA_050613775.1_Neocon1	Neocallimastigomycota	Neocallimastigomycotina	Neocallimastigomycetes	Neocallimastix	Neocallimastix sp. constans	76.9	31572	True	first core set	
+FB080388	GCA_027248405.1_ASM2724840v1	Neocallimastigomycota	Neocallimastigomycotina	Neocallimastigomycetes	Caecomyces	Caecomyces sp.	58.7	14667	False	subphylum minimum (Neocallimastigomycotina)	no candidate passed quality; best by BUSCO
+F7EF265E	GCA_017911155.1_Olpbor1	Olpidiomycota	Olpidiomycotina	Olpidiomycetes	Olpidium	Olpidium bornovanus	25.4	3991	True	first core set	
+FE6F46FC	GCA_002794465.1_KSL3_v6	Rozellomycota	Rozellomycotina		Paramicrosporidium	Paramicrosporidium saccamoebae	49.2	4336	True	first core set	
+F186E471	GCA_005111325.1_ASM511132v1	Zoopagomycota	Zoopagomycotina	Zoopagomycetes	Stylopage	Stylopage hadra	66.9	13166	False	subphylum minimum (Zoopagomycotina)	no candidate passed quality; best by BUSCO
+FB2A68C7	GCA_025201365.1_Synplu1	Zoopagomycota	Zoopagomycotina	Zoopagomycetes	Syncephalis	Syncephalis plumigaleata	87.6	12050	True	first core set	
+FEB493EF	GCA_025603285.1_Piptie1	Zoopagomycota	Zoopagomycotina	Zoopagomycetes	Piptocephalis	Piptocephalis tieghemiana	76.6	5999	False	subphylum minimum (Zoopagomycotina)	no candidate passed quality; best by BUSCO
+FF98D640	GCA_004114245.1_ASM411424v1	Zoopagomycota	Zoopagomycotina	Zoopagomycetes	Zoopage	Zoopage sp. CT-All	61.0	6070	False	subphylum minimum (Zoopagomycotina)	no candidate passed quality; best by BUSCO

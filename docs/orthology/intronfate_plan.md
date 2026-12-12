@@ -24,3 +24,13 @@ Scripts and inputs are in `bin/orthology/`, `workflows/` and `Fungi_BFD_runs/ana
 - A missed intron looks like a loss and a false intron looks like a gain. No per-intron junction support exists yet (Task 6).
 - 64 genomes cover 64 of 72 sampled classes with one genome each. Gain and loss rates are per branch of this tree, not per lineage in BFD.
 - The tree is a candidate. Rooting changes the Dollo gain and loss counts.
+
+## Addendum 2026-12-12: extended core of 98 genomes
+Result of the 64-genome run: tiers B and C agreed at rho 0.797 (rule 0.8), and 83% (tier B) to 97.8% (tier C) of family sequences came from Ascomycota. Non-Ascomycota tips had too few observable positions to interpret (10 of 64 tips in tier B, 18 of 64 in tier C).
+The owner asked for at least 4 genomes in each non-Ascomycota subphylum, and one Antarctic genome.
+- Set: `core_set_v2.tsv` (script `bin/orthology/select_core_v2.py`, rules in its header). It keeps the 64 genomes and adds 34. Subphyla with fewer than 4 candidate tips in the candidate tree keep all of them. Ascomycota is unchanged except for one Antarctolithicomycotina genome.
+- The request said "Antarcticomyces". The BFD has *Antarctomyces pellizariae* (Leotiomycetes) and the Antarctolithicomycotina MAGs (*Antarctolithica*). Both closest matches are included.
+- OrthoFinder is run again on all 98 genomes (not `--assign`), so the results use the same pipeline as the 64-genome run. `--assign` is kept as a separate scaling test.
+- MIN for families is 25 (a quarter of 98). Tiers, aligner, intronfate methods and reading rules are unchanged. The 200-position rule applies to each tip.
+- Tree: the candidate tree pruned to the 98 genomes (`core98_candidate_pruned.nwk`).
+- Agaricomycotina has 389 tree tips and is represented by 4 genomes only, as the minimum rule gives. The Basidiomycota result is therefore weak for that subphylum.
