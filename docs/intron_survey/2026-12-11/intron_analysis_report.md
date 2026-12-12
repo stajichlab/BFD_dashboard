@@ -13,7 +13,7 @@ Branch `intron-analysis`. Every number below comes from a script in `bin/` and a
 | Phase 2 k-mer gate (introns vs CDS control) | done: FAILED condition 1 (both nulls); Tier B agreement passes | `phase2_gate_report.md` |
 | Introner null (shuffled introns) and host-gene filter (Pfam-sharing proxy), 40 genomes | done (job 32947594, 5 h 33 min), see section Introner null | `introners/` |
 | Phylogenetic length correlations | done, exploratory, on the candidate genus tree | section 2 |
-| intronfate gain/loss | not done (needs ortholog alignments and a tree decision) | |
+| intronfate gain/loss | done on a 64-genome core (tiers B and C), candidate tree; the tiers agree only at the margin (rho 0.797, rule 0.8) | `docs/orthology/intronfate_core64_report.md` |
 
 ## 1. Trends across clades
 - Median intron length is 29 to 124 nt across the 37 classes with at least 10 genomes. Most classes lie at 55 to 75 nt. Longer medians: Kickxellomycetes 94, Ustilaginomycetes 98, Mortierellomycetes 105, Neocallimastigomycetes 124. Shorter: Malasseziomycetes 29, Wallemiomycetes 46, Taphrinomycetes 47.
