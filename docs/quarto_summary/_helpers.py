@@ -174,6 +174,16 @@ def report(name, folder="intron_survey/2026-12-08", drop_title=True):
     display(Markdown("\n".join(lines)))
 
 
+def report_figure(name, folder="intron_survey/2026-12-11/trends"):
+    """Show a PNG kept next to a report in docs/<folder>/. A missing file is said so, not an error."""
+    from IPython.display import Image
+    path = HERE.parent / folder / name
+    if not path.exists():
+        display(Markdown(f"*Figure `{name}` was not found in docs/{folder}/.*"))
+        return
+    display(Image(filename=str(path)))
+
+
 INDEX_COLS = ["name", "level", "topic", "kind", "scope", "n_genomes", "n_groups", "pooled_share", "effect_size",
               "score", "signal", "signal_kind"]
 _NUM = {"n_genomes": "{:,.0f}", "n_groups": "{:,.0f}", "pooled_share": "{:.2f}", "effect_size": "{:.3f}",

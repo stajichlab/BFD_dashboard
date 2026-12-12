@@ -8,7 +8,7 @@ sys.path.insert(0, ".")
 from _helpers import report
 ```
 
-This section reports the intron survey of the BFD genomes. The design is in `docs/superpowers/specs/2026-12-06-intron-survey-design.md` and the task list is in `docs/superpowers/plans/2026-12-08-intron-survey.md`. The survey asks whether fungal introns are constrained, and if so by what: splicing and recognition signals, secondary structure, or the evolution of length, composition and placement. This page says what is done and what is not. Status as of 2026-12-11.
+This section reports the intron survey of the BFD genomes. The design is in `docs/superpowers/specs/2026-12-06-intron-survey-design.md` and the task list is in `docs/superpowers/plans/2026-12-08-intron-survey.md`. The survey asks whether fungal introns are constrained, and if so by what: splicing and recognition signals, secondary structure, or the evolution of length, composition and placement. This page says what is done and what is not. Status as of 2026-12-11 (updated with the trends, motif, ncRNA, gate and introner-null results).
 
 **All results here are descriptive and come from a sample.** Tier A is 468 genomes balanced by phylum. Tier B is 1,620 genomes in 336 genera, for the PASA comparison. Most phyla have few genomes. The pages do not make claims about regulation or horizontal transfer.
 
@@ -18,41 +18,44 @@ This section reports the intron survey of the BFD genomes. The design is in `doc
 |---|---|---|---|
 | 0 | Exclusion list (105 genomes), Tier A and Tier B sample | Done | `docs/coverage/2026-12-06/`, `tier_A.tsv`, `tier_B_paired.tsv` |
 | 0 | Cut intron sequence and check the coordinates (gate) | Done. 1,997 genomes ok. 31,309,537 introns match both splice sites. | [Notes](#coordinate-gate) |
-| 1 | Per-genome intron summary (length, 3n share, GT-AG share, GC, phase) | Done for 24,338 genomes (528,581,442 introns) | [Composition](24_intron_composition.qmd) |
+| 1 | Per-genome intron summary | Done for 24,338 genomes (528,581,442 introns) | [Composition](24_intron_composition.qmd) |
 | 1 | Tier A against Tier B comparison, margins fixed in advance | Done | [Composition](24_intron_composition.qmd) |
 | 1 | Splice-site matrices per phylum | Done for Tier A | [Signals](25_intron_signals.qmd) |
-| 1 | Branch-point candidate search and null controls | Done. Candidate search only. No de novo discovery. | [Signals](25_intron_signals.qmd) |
-| 1 | Introner (candidate family) clustering | Done for Tier A. No null and no host-gene filter yet. | [Introners](26_intron_introners.qmd) |
+| 1 | Branch-point candidate search and null controls | Done | [Signals](25_intron_signals.qmd) |
+| 1 | De novo 3' and 5' interior motif search | Done, 1,997 genomes | [Motifs](28_intron_motifs_splicing.qmd) |
+| 1 | Length and composition trends (18,984 genomes) | Done | [Trends](27_intron_trends.qmd) |
+| 1 | Length correlations with phylogenetic control | Done, exploratory, on a candidate tree | [Trends](27_intron_trends.qmd) |
+| 1 | Placement, phase and length by intron position | Done for Tier A | [Motifs and splicing](28_intron_motifs_splicing.qmd) |
+| 1 | Introner clustering, shuffled null and host-gene filter | Done for 40 Tier A genomes | [Introners](26_intron_introners.qmd) |
 | 1 | In-frame stop codons in short introns | Not done | |
 | 1 | Per-intron validation set (junction support) | Not started | |
-| 1 | intronfate: placement, gain and loss | Not started. Needs ortholog alignments. | |
-| 1 | Length correlations with phylogenetic control | Not started. Needs a chosen tree. | |
-| 1 | k-mer baseline classifier and negative control | Not started | |
-| 2 | Encoder or transformer model | **Not started. No code, no job, no gate margin written.** | |
-| 3 | Known ncRNA families in introns (Infernal) | Not started | |
+| 1 | intronfate: gain and loss | Not started. Needs ortholog alignments and a tree choice. | |
+| 2 | k-mer classifier and negative control (gate) | **Run. Gate failed.** | [Gate](30_intron_gate.qmd) |
+| 2 | Encoder or transformer model | **Dropped by the gate rule. Not built.** | [Gate](30_intron_gate.qmd) |
+| 3 | Known ncRNA families in introns (Infernal, Rfam 14.5) | Done for 219,472 Tier A introns | [ncRNA](29_intron_ncrna.qmd) |
 | 3 | Conserved structure among orthologous introns | Not started | |
-
-The task checkboxes in the plan file are older than the work. Tasks 3, 4 and 5 are marked as waiting or untested in the plan, but they ran and have reports. Task 6 onward has not run.
 
 ## What the results show so far
 
 Each statement is limited to the sample and is a screening result.
 
-- **Splice dinucleotides.** In Tier A, GT-AG is 96.6% to 100% of introns per phylum and GC-AG is the rest. The tables hold no AT-AC introns (only GT-AG, GC-AG and 45 other introns in all 528.7 million), so AT-AC cannot be studied from this table.
-- **Annotation class matters.** Within the same genus, PASA-trained genomes have a median intron length about 0.11 (log2) shorter than BUSCO-trained genomes (interval -0.155 to -0.061). The estimate is inside the margin of 0.15 set in advance, but the interval reaches past it, so the report marks it "differ". Mucoromycota differ in four metrics. A length comparison across genomes therefore partly measures how the genome was annotated.
-- **Branch point.** Candidates of the TACTAAC type separate real introns from controls in Ascomycota, Basidiomycota, Mucoromycota, Mortierellomycota and Kickxellomycota. They do not separate them in Microsporidia, Glomeromycota, Neocallimastigomycota and Monoblepharomycota. A failure does not show that those lineages lack a branch point. Their motif may differ.
-- **Introners.** Most Tier A genomes have few candidate families. 11 of 468 genomes have 10% or more of their sampled introns in candidate families. These may be paralogs and are not confirmed.
+- **Splice dinucleotides.** In Tier A, GT-AG is 96.6% to 100% of introns per phylum. The tables hold no AT-AC introns.
+- **Annotation class matters.** A length comparison across genomes partly measures how the genome was annotated (see [Composition](24_intron_composition.qmd)).
+- **Length and composition.** Median intron length per class is 29 to 124 nt (37 classes with 10 or more genomes). In every class listed, the share of introns divisible by 3 is below one third. Intron GC follows genome GC (genus-level rho 0.849; contrast r 0.567). Intron length shows no notable relation with assembly size, genome GC, intron GC or introns per transcript, with or without phylogenetic control. The earlier genus-level rho of 0.316 for introns per transcript against assembly size does not survive the contrasts (r -0.080).
+- **Branch-point motif, de novo.** The 3' end gives CTAAC-type 6-mers in Ascomycota and CTGAC-type 6-mers in Basidiomycota. No 6-mer passes in Glomeromycota or Microsporidia. The 5' interior search finds no 6-mer in any phylum with 10 or more genomes.
+- **Splice placement.** Phase 0 is the most frequent phase in every phylum. First introns are not longer than later ones, except in Mortierellomycota.
+- **ncRNA.** 887 Rfam hits and 0 shuffled-control hits in 219,472 introns. Many rRNA hits cover most of the intron and look like gene-model artefacts. snoRNA and tRNA hits are candidates only. The shuffle is a weak null.
+- **Introners.** Real introns form more candidate families than shuffled introns (about 4.3 and 7.8 times by share in families, two 20-genome sets). Shuffled introns also form families, and most host-diverse families fall within the null range. Mobility was not tested.
 
 ## Where the encoder idea stands
 
-You asked on 2026-12-07 whether an encoder could map introns into a space that shows structure or constraint. The design made it conditional (Phase 2). It is not built. Two requirements come first, written in the design: a gate margin committed to the spec before any classifier runs, and a k-mer baseline that the model must beat. Neither exists yet. I found no model code, embeddings or GPU job in this repository (`bin/`, `docs/`, `plans/`, `workflows/`) or in the intron survey output folder.
+The Phase 2 gate was run on 2026-12-11. Both nulls failed condition 1: the k-mer classifier scored introns below the CDS control (margin -0.068 for the reverse-complement null and -0.116 for the shuffle null). Condition 2 passed. By the rule written in the spec, the encoder is dropped. The CDS control is demanding, so this does not show that introns carry no signal. See [Gate](30_intron_gate.qmd).
 
 ## Next steps, in order
 
-1. **Fix the open weaknesses of Phase 1.** Add the dinucleotide-preserving shuffle null for the branch-point search. Add a null and a host-gene filter for introners. Build the per-intron junction-support set (Task 6) and repeat the Tier B comparison on supported introns.
-2. **Add de novo branch-point discovery.** Search the window 60 to 8 nt from the 3' end for the most enriched k-mers per phylum against the same controls (5' window, reverse complement, shuffle), instead of testing only the yeast motif. This is cheap, runs on the cut sequence, and gives the baseline that any model must beat.
-3. **Choose the tree and run the tree-based work.** intronfate and the length correlations wait for a chosen reference tree.
-4. **Only then Phase 2.** Write the gate margin into the spec, run the negative control, and compare a small model against the k-mer baseline. Hold out by gene family.
+1. **Per-intron validation.** Build the junction-support set (Task 6) and repeat the Tier B comparison on supported introns.
+2. **Choose the reference tree.** intronfate and the phylogenetic analysis wait for a tree chosen by the owner.
+3. **Follow up candidate ncRNAs and host-unknown introner families.** Both are unresolved.
 
 ## Coordinate gate
 

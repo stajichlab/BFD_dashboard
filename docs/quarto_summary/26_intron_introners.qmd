@@ -8,8 +8,16 @@ sys.path.insert(0, ".")
 from _helpers import report
 ```
 
-The report `docs/intron_survey/2026-12-08/introner_report.md`, shown unchanged. These are sequence-similarity clusters only. There is no null and no filter for homologous host genes. No claim of introner elements or of horizontal transfer follows from them.
+The report `docs/intron_survey/2026-12-08/introner_report.md`, shown unchanged. These are sequence-similarity clusters only. The null and host-gene filter are in the second report below. No claim of introner elements or of horizontal transfer follows from them.
 
 ```{python}
 report("introner_report")
+```
+
+## Null (shuffled introns) and host-gene filter, 40 Tier A genomes
+
+Results from 2026-12-11. Real introns form more families than dinucleotide-shuffled introns, but the shuffled set also forms families, so the clustering has a non-zero false-positive rate. Most host-diverse families fall within the null range. No claim of mobility follows.
+
+```{python}
+report("introners/introner_null_hostfilter", folder="intron_survey/2026-12-11")
 ```

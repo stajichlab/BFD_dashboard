@@ -74,6 +74,14 @@ website:
             text: Splice sites and branch point
           - href: 26_intron_introners.qmd
             text: Introner candidates
+          - href: 27_intron_trends.qmd
+            text: Length and composition trends
+          - href: 28_intron_motifs_splicing.qmd
+            text: Motifs and splicing
+          - href: 29_intron_ncrna.qmd
+            text: ncRNA scan
+          - href: 30_intron_gate.qmd
+            text: Phase 2 gate
       - href: 06_data_notes.qmd
         text: Data and methods
 format:

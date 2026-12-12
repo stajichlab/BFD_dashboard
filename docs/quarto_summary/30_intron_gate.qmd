@@ -1,0 +1,15 @@
+---
+title: "Introns: Phase 2 gate result"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report, report_figure
+```
+
+The gate report from 2026-12-11, shown unchanged. The gate values were written into the spec (commit `e6a816c`) before the classifier ran. The 0.03 margin is a choice by the analyst. No data justify it over other values.
+
+```{python}
+report("phase2_gate_report", folder="intron_survey/2026-12-11")
+```
