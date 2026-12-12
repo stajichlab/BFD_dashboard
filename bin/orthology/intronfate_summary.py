@@ -15,6 +15,11 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--run", required=True); ap.add_argument("--core", required=True); ap.add_argument("--out", required=True)
 a = ap.parse_args()
 core = pd.read_csv(a.core, sep="\t").set_index("LOCUSTAG")
+if "training_class" not in core.columns:      # the 98-genome table has none: take it from the first 64, mark the rest unknown
+    c64 = pd.read_csv(os.path.join(os.path.dirname(a.core), "core_set.tsv"), sep="\t").set_index("LOCUSTAG")
+    core["training_class"] = c64.training_class.reindex(core.index).fillna("not_assigned")
+if "SUBPHYLUM" not in core.columns:
+    core["SUBPHYLUM"] = ""
 tiers = ["B_partial", "C_hog"]
 res, tipt, br = {}, {}, {}
 for T in tiers:
@@ -42,9 +47,10 @@ for T in tiers:
 
 out = []
 w = out.append
-w("# intronfate on the core 64 genomes: ortholog families, tiers B and C\n")
-w("Script `bin/orthology/intronfate_summary.py`. Plan and rules: `docs/orthology/intronfate_plan.md`. "
-  "Tree: candidate tree pruned to the 64 genomes (not a reference tree). Dollo counts depend on the root.\n")
+NG = len(core)
+w(f"# intronfate on the core {NG} genomes: ortholog families, tiers B and C\n")
+w(f"Script `bin/orthology/intronfate_summary.py`. Plan and rules: `docs/orthology/intronfate_plan.md`. "
+  f"Tree: candidate tree pruned to the {NG} genomes (not a reference tree). Dollo counts depend on the root.\n")
 w("## Tier totals\n")
 w("| tier | families | positions | shared by >= 2 taxa | singleton share | Dollo gains | Dollo losses |\n|---|---|---|---|---|---|---|")
 for T in tiers:
@@ -57,19 +63,19 @@ for T in tiers:
 w("\n`no_cds` records are tRNA and similar genes (checked on one genome). Other diagnostics are described in the intronfate docs.\n")
 
 # tier consistency on per-branch losses
-j = br["B_partial"][["losses", "n_tips"]].join(br["C_hog"][["losses"]], lsuffix="_B", rsuffix="_C")
+j = br["B_partial"][["losses", "n_tips"]].join(br["C_hog"][["losses"]], lsuffix="_B", rsuffix="_C", how="inner")  # branches present in both tiers (tips with no data drop out of a tier)
 rho = spearmanr(j.losses_B, j.losses_C)
 w("## Tier consistency\n")
 w(f"Per-branch Dollo losses, tier B against tier C, {len(j)} branches: Spearman rho {rho.statistic:.3f} (rule: consistent when rho >= 0.8).")
 jt = j[j.n_tips == 1]
 rt = spearmanr(jt.losses_B, jt.losses_C)
 w(f"Terminal branches only ({len(jt)}): rho {rt.statistic:.3f}.")
-tb, tc = tipt["B_partial"].retention_shared, tipt["C_hog"].retention_shared
-rr = spearmanr(tb, tc, nan_policy="omit")
-w(f"Per-tip retention of shared positions, tier B against tier C: rho {rr.statistic:.3f}.\n")
+tj = pd.concat([tipt["B_partial"].retention_shared, tipt["C_hog"].retention_shared], axis=1, join="inner").dropna()
+rr = spearmanr(tj.iloc[:, 0], tj.iloc[:, 1])
+w(f"Per-tip retention of shared positions, tier B against tier C ({len(tj)} tips with data in both): rho {rr.statistic:.3f}.\n")
 
 # tip table
-tt = core[["PHYLUM", "CLASS", "SPECIES", "training_class", "busco_complete", "n_proteins"]].copy()
+tt = core[["PHYLUM", "SUBPHYLUM", "CLASS", "SPECIES", "training_class", "busco_complete", "n_proteins"]].copy()
 for T in tiers:
     s = tipt[T][["observable_shared", "retention_shared", "frac_present_all", "term_losses"]]
     tt = tt.join(s.add_suffix("_" + T[0]))
@@ -90,17 +96,30 @@ for T in tiers:
     w("| phylum | tips | median retention |\n|---|---|---|")
     for p, r in by.iterrows():
         w(f"| {p} | {int(r['count'])} | {r['median']:.3f} |")
+    if (d.SUBPHYLUM != "").any():
+        bs = d.groupby(["PHYLUM", "SUBPHYLUM"])[f"retention_shared_{c}"].agg(["count", "median"])
+        w("\n| phylum | subphylum | interpreted tips | median retention |\n|---|---|---|---|")
+        for (p_, sp_), r in bs.iterrows():
+            w(f"| {p_} | {sp_} | {int(r['count'])} | {r['median']:.3f} |")
     g = [v[f"retention_shared_{c}"].values for _, v in d.groupby("training_class") if len(v) >= 3]
     names = [k for k, v in d.groupby("training_class") if len(v) >= 3]
+    g = [x for x, n in zip(g, names) if n != "not_assigned"]; names = [n for n in names if n != "not_assigned"]
     if len(g) >= 2:
         k = kruskal(*g)
         w(f"\nBy training class ({', '.join(f'{n} n={len(x)}' for n, x in zip(names, g))}): Kruskal-Wallis p = {k.pvalue:.3g}. "
           "Training class and lineage are confounded, so this does not separate them.\n")
     else:
         w("\nToo few tips per training class for a test.\n")
+import glob, re
+share = {}
+for T in tiers:
+    tm = pd.read_csv(f"{a.run}/families/{T}/taxon_map.tsv", sep="\t", header=None, names=["prot", "tag"])
+    ph = tm.tag.map(core.PHYLUM)
+    share[T] = (ph == "Ascomycota").mean(), len(tm)
+asc = int((core.PHYLUM == "Ascomycota").sum())
 w("## Reading limits\n")
 w("- A missed intron looks like a loss. A false intron looks like a gain. No per-intron junction support exists yet.")
-w("- Sequence coverage is skewed to Ascomycota: 83% of tier B sequences and 97.8% of tier C sequences are from Ascomycota (29 of 64 genomes). Tier C says little about non-Ascomycota lineages.")
-w("- One genome per class. Rates are per branch of this 64-tip tree and are not lineage rates in BFD.")
+w(f"- Ascomycota share of family sequences: tier B {share['B_partial'][0]*100:.1f}% of {share['B_partial'][1]:,}, tier C {share['C_hog'][0]*100:.1f}% of {share['C_hog'][1]:,} ({asc} of {NG} genomes are Ascomycota).")
+w(f"- Rates are per branch of this {NG}-tip tree and are not lineage rates in BFD.")
 open(a.out + "_report.md", "w").write("\n".join(out) + "\n")
 print("\n".join(out))

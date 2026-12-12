@@ -22,7 +22,7 @@ Diagnostics (counts):
 
 Per-branch Dollo losses, tier B against tier C, 127 branches: Spearman rho 0.797 (rule: consistent when rho >= 0.8).
 Terminal branches only (64): rho 0.806.
-Per-tip retention of shared positions, tier B against tier C: rho 0.257.
+Per-tip retention of shared positions, tier B against tier C (64 tips with data in both): rho 0.828.
 
 ## Per-tip retention of shared positions
 
@@ -65,5 +65,5 @@ By training class (BUSCO n=42, PASA n=4): Kruskal-Wallis p = 0.0561. Training cl
 ## Reading limits
 
 - A missed intron looks like a loss. A false intron looks like a gain. No per-intron junction support exists yet.
-- Sequence coverage is skewed to Ascomycota: 83% of tier B sequences and 97.8% of tier C sequences are from Ascomycota (29 of 64 genomes). Tier C says little about non-Ascomycota lineages.
-- One genome per class. Rates are per branch of this 64-tip tree and are not lineage rates in BFD.
+- Ascomycota share of family sequences: tier B 83.3% of 7,661, tier C 97.8% of 75,135 (29 of 64 genomes are Ascomycota).
+- Rates are per branch of this 64-tip tree and are not lineage rates in BFD.

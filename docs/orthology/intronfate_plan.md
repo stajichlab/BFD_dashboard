@@ -34,3 +34,14 @@ The owner asked for at least 4 genomes in each non-Ascomycota subphylum, and one
 - MIN for families is 25 (a quarter of 98). Tiers, aligner, intronfate methods and reading rules are unchanged. The 200-position rule applies to each tip.
 - Tree: the candidate tree pruned to the 98 genomes (`core98_candidate_pruned.nwk`).
 - Agaricomycotina has 389 tree tips and is represented by 4 genomes only, as the minimum rule gives. The Basidiomycota result is therefore weak for that subphylum.
+
+## Result of the 98-genome run (2026-12-12, job 32967333, 3 h 3 min, peak 16.4 GB)
+Report: `intronfate_core98_report.md`. Rules were not changed after the results were viewed.
+- Families (MIN 25): tier B 151 families (4,972 sequences), tier C 1,973 families (62,619 sequences). Tiers A and D are empty. Intronfate scored 3,230 positions in tier B and 32,033 in tier C.
+- Tier consistency (rule rho >= 0.8): per-branch losses rho 0.866 over 195 branches (met). Terminal branches rho 0.868. Per-tip retention rho 0.900 over 78 tips.
+- Ascomycota share of sequences: 76.9% (tier B), 88.7% (tier C). It was 83.3% and 97.8% on 64 genomes.
+- Interpreted tips (>= 200 observable shared positions): 48 of 97 in tier B, 52 of 79 in tier C. In tier B only Ascomycota (31) and Basidiomycota (17) tips pass. In tier C one Kickxellomycota tip and one Zoopagomycota tip pass in addition. Every other non-Ascomycota, non-Basidiomycota lineage stays below 200. In tier C, 19 of 98 tips have no data at all.
+- Median retention of shared positions: tier B 0.246, tier C 0.273. Training class gives Kruskal p 0.151 (B) and 0.118 (C), confounded with lineage.
+
+## Correction (2026-12-12)
+The 64-genome report gave "per-tip retention, tier B against tier C: rho 0.257". The script paired the two tiers by row position, not by tip. The tips had different order in each tier. With pairing by tip the value is rho 0.828 over 64 tips. `intronfate_summary.py` is fixed and `intronfate_core64_report.md` is regenerated. The other numbers did not change.
