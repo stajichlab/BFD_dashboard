@@ -1,0 +1,13 @@
+PHYLUM	N-terminal	internal	C-terminal	whole
+Ascomycota	0.2884	0.3458	0.2571	0.1087
+Basidiomycota	0.2693	0.3721	0.2559	0.1026
+Mucoromycota	0.2673	0.4103	0.2454	0.0771
+Chytridiomycota	0.2520	0.4575	0.2170	0.0735
+Microsporidia	0.2071	0.4850	0.2158	0.0922
+Kickxellomycota	0.2396	0.4828	0.2101	0.0675
+Glomeromycota	0.2574	0.4017	0.2484	0.0926
+Mortierellomycota	0.2590	0.4167	0.2480	0.0763
+Zoopagomycota	0.2552	0.3999	0.2476	0.0974
+Entomophthoromycota	0.2465	0.3950	0.2629	0.0955
+Blastocladiomycota	0.2617	0.4292	0.2490	0.0601
+Neocallimastigomycota	0.1492	0.6059	0.1971	0.0478
