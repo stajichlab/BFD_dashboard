@@ -1,0 +1,65 @@
+LOCUSTAG	ASMID	PHYLUM	CLASS	GENUS	SPECIES	busco_complete	n_proteins	training_class	flag	why
+FFB2AB77	GCA_036784855.1_ZIN_Aphins_1.0	Aphelidiomycota	Aphelidea	Aphelidium	Aphelidium insulamus	69.7	8127	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+F3264CDE	GCF_001619985.1_Xylona_heveae_TC161_v1.0	Ascomycota	Xylonomycetes	Xylona	Xylona heveae	99.9	7561	BUSCO		phylum representative
+FCDD8027	GCA_059548115.1_ASM5954811v1	Basidiobolomycota	Basidiobolomycetes	Basidiobolus	Basidiobolus sp. ARSEF 9891	96.4	17900	BUSCO		phylum representative
+FA0AC598	GCA_051903565.1_ASM5190356v1	Basidiomycota	Agaricomycetes	Irpex	Irpex laceratus	99.7	13514	BUSCO		phylum representative
+FD4B4AC6	GCA_025602915.1_Parsed1	Blastocladiomycota	Physodermatomycetes	Paraphysoderma	Paraphysoderma sedebokerense	88.9	10156	PASA	no genome in this class passed quality; best by BUSCO	phylum representative
+FAFA5985	GCF_041956535.1_Calth1	Calcarisporiellomycota	Calcarisporiellomycetes	Calcarisporiella	Calcarisporiella thermophila	96.3	10186	BUSCO		phylum representative
+F1D7B4F9	GCA_006535965.1_ASM653596v1	Chytridiomycota	Chytridiomycetes	Spizellomyces	Spizellomyces sp. palustris	98.6	8609	BUSCO		phylum representative
+FE5E6180	GCA_014839935.2_UCR_Emusc_Berkeley_Nanopore.2	Entomophthoromycota	Entomophthoromycetes	Entomophthora	Entomophthora muscae	80.3	24761	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+F3A2FF18	GCA_003833135.1_ASM383313v1	Glomeromycota	Glomeromycetes	Oehlia	Oehlia diaphana	92.6	30084	BUSCO		phylum representative
+FE0E32D4	GCA_025201845.1_Marpt1	Kickxellomycota	Kickxellomycetes	Martensiomyces	Martensiomyces pterosporus	93.7	7363	BUSCO		phylum representative
+F22B00B3	GCF_000280035.1_ASM28003v2	Microsporidia		Encephalitozoon	Encephalitozoon romaleae	13.0	1874	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+F5655B54	GCA_025558095.1_Hyacur1	Monoblepharomycota	Hyaloraphidiomycetes	Hyaloraphidium	Hyaloraphidium curvatum	83.8	14706	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+F75D53DE	GCA_033807495.1_MorAD185_1_1	Mortierellomycota	Mortierellomycetes	Benniella	Benniella sp.	96.3	16024	BUSCO		phylum representative
+FB7A610E	GCA_977110975.1_gzUmbVina2	Mucoromycota	Umbelopsidomycetes	Umbelopsis	Umbelopsis vinacea	99.2	9354	BUSCO		phylum representative
+FA0B2598	GCA_050613775.1_Neocon1	Neocallimastigomycota	Neocallimastigomycetes	Neocallimastix	Neocallimastix sp. constans	76.9	31572	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+F7EF265E	GCA_017911155.1_Olpbor1	Olpidiomycota	Olpidiomycetes	Olpidium	Olpidium bornovanus	25.4	3991	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+FE6F46FC	GCA_002794465.1_KSL3_v6	Rozellomycota		Paramicrosporidium	Paramicrosporidium saccamoebae	49.2	4336	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+FB2A68C7	GCA_025201365.1_Synplu1	Zoopagomycota	Zoopagomycetes	Syncephalis	Syncephalis plumigaleata	87.6	12050	BUSCO	no genome in this class passed quality; best by BUSCO	phylum representative
+FBA8C1A3	GCA_009806045.1_ASM980604v1	Ascomycota	Sordariomycetes	Neurospora	Neurospora cerealis	99.9	9966	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FE60BAC5	GCF_000409485.1_GLAREA	Ascomycota	Leotiomycetes	Glarea	Glarea lozoyensis	99.9	13280	PASA		next unclaimed class in the phylum with most unclaimed classes
+F88C307D	GCA_026023835.1_ASM2602383v1	Ascomycota		Caeruleum	Caeruleum heppii	99.7	6947	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FB075358	GCA_002236745.2_GRE1.long	Ascomycota	Dothideomycetes	Dothistroma	Dothistroma septosporum	99.7	11971	PASA		next unclaimed class in the phylum with most unclaimed classes
+F3B131E9	GCA_032988195.1_ASM3298819v1	Ascomycota	Eurotiomycetes	Arachnomyces	Arachnomyces sp. PD_36	99.6	10133	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FA1C622D	GCA_003184365.1_ASM318436v1	Ascomycota	Lecanoromycetes	Evernia	Evernia prunastri	99.6	12946	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F36A162E	GCA_040803895.1_ASM4080389v1	Ascomycota	Pezizomycetes	Piscidiscina	Piscidiscina leucoxantha	99.5	12299	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F2AE9633	GCA_026023805.1_ASM2602380v1	Ascomycota	Candelariomycetes	Candelina	Candelina mexicana	99.3	8392	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FD1C370C	GCA_026023565.1_ASM2602356v1	Ascomycota	Xylobotryomycetes	Cirrosporium	Cirrosporium novae-zelandiae	99.3	9863	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F25738B3	GCA_026025825.1_ASM2602582v1	Ascomycota	Coniocybomycetes	Sclerophora	Sclerophora amabilis	99.2	7700	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FF4070FC	GCA_026026165.1_ASM2602616v1	Ascomycota	Sareomycetes	Sarea	Sarea resinae	99.1	7638	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F6A1822B	GCA_054684335.1_Sglo_1.0	Ascomycota	Geoglossomycetes	Sarcoleotia	Sarcoleotia globosa	98.8	9128	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F3B976A6	GCA_036971285.1_ASM3697128v1	Ascomycota	Orbiliomycetes	Dactylellina	Dactylellina cionopaga	98.7	12059	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F13F58B8	GCA_001632435.1_Calco1	Basidiomycota	Dacrymycetes	Calocera	Calocera cornea	98.1	10456	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F4A8841F	GCA_056506435.1_ASM5650643v1	Ascomycota	Arthoniomycetes	Phaeococcomyces	Phaeococcomyces sp. EXF-18165	98.7	8563	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FB7EFA92	GCA_023629955.1_ASM2362995v1	Basidiomycota	Ustilaginomycetes	Sporisorium	Sporisorium graminicola	97.8	6679	PASA		next unclaimed class in the phylum with most unclaimed classes
+FE8D482B	GCA_963422465.1_glLicPygm2.1	Ascomycota	Lichinomycetes	Lichina	Lichina pygmaea	98.6	6248	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F72C339E	GCA_013177335.1_ASM1317733v1	Basidiomycota	Tremellomycetes	Apiotrichum	Apiotrichum mycotoxinovorans	97.6	8587	PASA		next unclaimed class in the phylum with most unclaimed classes
+F6365D46	GCF_001661265.1_Saico1	Ascomycota	Saitoellomycetes	Saitoella	Saitoella complicata	97.0	6567	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FBBC614A	GCF_050403185.1_Rt_pacifica_JCM10908v1	Basidiomycota	Microbotryomycetes	Rhodotorula	Rhodotorula pacifica	97.3	7382	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FB7817FC	GCA_003708105.3_ASM370810v3	Ascomycota	Dipodascomycetes	Middelhovenomyces	Middelhovenomyces tepae	94.4	6191	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F7FF3227	GCF_003144205.1_Meimi1	Basidiomycota	Exobasidiomycetes	Meira	Meira miltonrushii	97.2	7511	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F40A6D80	GCA_038497515.1_Lipori1_1	Ascomycota	Lipomycetes	Lipomyces	Lipomyces orientalis	94.0	7251	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F76D1687	GCA_055755435.1_ASM5575543v1	Basidiomycota	Geminibasidiomycetes	Basidioascus	Basidioascus undulatus	97.1	9761	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F929528F	GCA_005281515.1_ASM528151v1	Ascomycota	Taphrinomycetes	Taphrina	Taphrina wiesneri	93.1	6331	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+FB5C9F7D	GCA_029717565.1_ASM2971756v1	Basidiomycota	Peribolosporomycetes	Peribolospora	Peribolospora kevripleyi	96.9	6865	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F5FD6588	GCA_030581615.1_ASM3058161v1	Ascomycota	Alloascoideomycetes	Alloascoidea	Alloascoidea africana	91.4	8555	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F272F6E1	GCA_022264835.1_Melame1	Basidiomycota	Pucciniomycetes	Melampsora	Melampsora americana	95.9	22474	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F06605DD	GCA_030574495.1_ASM3057449v1	Ascomycota	Trigonopsidomycetes	Trigonopsis	Trigonopsis cantarellii	91.2	5439	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F2E00E46	GCA_001599955.1_JCM_3780_assembly_v001	Basidiomycota	Cystobasidiomycetes	Cystobasidium	Cystobasidium pallidum	93.4	6877	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F3B4A0F0	GCA_016906335.1_ASM1690633v1	Ascomycota	Novakomycetes	Novakomyces	Novakomyces olei	88.8	5756	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F36687D7	GCF_000708205.1_Mixia_osmundae_v1.0	Basidiomycota	Mixiomycetes	Mixia	Mixia osmundae	91.5	6496	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F4173319	GCA_001929475.1_NeoIirr1.0	Ascomycota	Neolectomycetes	Neolecta	Neolecta irregularis	88.3	5217	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F9FDEFE1	GCA_039545315.1_JCM_3789_assembly_v001	Basidiomycota	Agaricostilbomycetes	Kondoa	Kondoa malvinella	91.1	8232	BUSCO		next unclaimed class in the phylum with most unclaimed classes
+F5F0D4F4	GCA_030579575.1_ASM3057957v1	Ascomycota	Sporopachydermiomycetes	Sporopachydermia	Sporopachydermia lactativora	87.7	5415	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F4909EF4	GCA_058224955.1_ASM5822495v1	Basidiomycota	Classiculomycetes	Classicula	Classicula fluitans	88.9	10225	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F0B688F8	GCA_050575385.1_ASM5057538v1	Ascomycota	Saccharomycetes	Petasospora	Petasospora fabianii	87.4	5864	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F4CE132E	GCA_004918025.1_ASM491802v1	Basidiomycota	Wallemiomycetes	Wallemia	Wallemia mellicola	88.0	5049	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+FF328DEF	GCF_000349005.2_Pneumo_murina_B123_V4	Ascomycota	Pneumocystomycetes	Pneumocystis	Pneumocystis murina	87.3	3340	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+FDB08AFC	GCA_058224995.1_ASM5822499v1	Basidiomycota	Spiculogloeomycetes	Phyllozyma	Phyllozyma linderae	88.0	8635	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+FEE78F2D	GCF_027921745.1_ASM2792174v1	Ascomycota	Schizosaccharomycetes	Schizosaccharomyces	Schizosaccharomyces osmophilus	84.7	4903	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+FF98D398	GCA_021432655.1_Atrsp2	Basidiomycota	Atractiellomycetes	Atractiella	Atractiella rhizophila	85.6	15345	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F4B9487E	GCA_027478255.1_UCR_DsimpRSA1455_1.1	Kickxellomycota	Dimargaritomycetes	Dispira	Dispira simplex	88.3	11101	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+FE7B72C4	GCA_022817945.1_ASM2281794v1	Ascomycota	Pichiomycetes	Nakazawaea	Nakazawaea ishiwadae	84.1	6050	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F90996AD	GCA_058225015.1_ASM5822501v1	Basidiomycota	Tritirachiomycetes	Tritirachium	Tritirachium sp. CBS 265.96	84.7	6723	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
+F1D30920	GCA_003097675.1_ASM309767v1	Kickxellomycota	Harpellomycetes	Smittium	Smittium angustum	81.4	9810	BUSCO	no genome in this class passed quality; best by BUSCO	next unclaimed class in the phylum with most unclaimed classes
