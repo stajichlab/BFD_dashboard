@@ -45,3 +45,14 @@ Report: `intronfate_core98_report.md`. Rules were not changed after the results 
 
 ## Correction (2026-12-12)
 The 64-genome report gave "per-tip retention, tier B against tier C: rho 0.257". The script paired the two tiers by row position, not by tip. The tips had different order in each tier. With pairing by tip the value is rho 0.828 over 64 tips. `intronfate_summary.py` is fixed and `intronfate_core64_report.md` is regenerated. The other numbers did not change.
+
+## Addendum 2026-12-13: owner decisions and the non-Ascomycota family set
+Owner decisions (2026-12-13): (1) keep the candidate genus tree for now, as a provisional tree; (2) fix the root to Microsporidia + Rozellomycota (the pruned trees already have this root: the root splits Microsporidia and Rozellomycota, 5 tips in the 98-genome tree, from the other 93); (3) chase the lineages with too few observable positions; (4) build per-intron junction support; (5) run a 1,800-genome `--assign` test; (6) the Antarctic genome of interest is *Antarctolithica*, so *Antarctomyces pellizariae* (F4ABCCAB) is dropped from later sets (it stays in the finished 98-genome run); (7) supply the species tree to OrthoFinder (`-s`) in later runs when a rooted tree exists for the tips.
+
+Rules for the non-Ascomycota set, written before any result was viewed:
+- Set: the 67 non-Ascomycota genomes of `core_set_v2.tsv` (`core_set_nonasco.tsv`). No new OrthoFinder run. Orthogroups and HOGs come from the 98-genome run (`Results_core98`).
+- Families: `make_families.py` with MIN 17 (a quarter of 67), tiers B and C. Tiers A and D are expected empty. Proteomes are the original files.
+- Tree: `nonasco67_candidate_pruned.nwk`, the candidate tree pruned to the 67 tips, same root.
+- Aligner, intronfate methods (`-m dollo,mp,counts`), the 200-position rule per tip, and the tier rule (rho >= 0.8) are unchanged.
+- Reported: tips interpreted per subphylum, tier agreement, and the share of families with a member in each subphylum. If `make_families.py` takes its species set from the OrthoFinder results and not from the proteome folder, the family counts will show it, and I will state it.
+- Success is not assumed. If the early-diverging lineages still fall below 200 observable shared positions, that is the result.
