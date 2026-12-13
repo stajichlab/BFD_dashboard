@@ -31,7 +31,7 @@ Phylo.write(t, f"{D}/nonasco67_candidate_pruned.nwk", "newick")
 print("tips", len(t.get_terminals()), "root children", [len(c.get_terminals()) for c in t.root.clades])
 PY
 if [ ! -d families ]; then
-    /usr/bin/python3.12 "$REPO/scripts/make_families.py" --of "$B/results/Results_core98" --proteomes proteomes_orig --min "$MIN" --out families
+    /usr/bin/python3.12 /bigdata/stajichlab/shared/projects/BFD/BFD_dashboard/bin/orthology/make_families_subset.py --of "$B/results/Results_core98" --proteomes "$B/proteomes_orig" --species-list "$D/core_set_nonasco.tsv" --min "$MIN" --out families
 fi
 cat families/summary.tsv
 for T in B_partial C_hog; do

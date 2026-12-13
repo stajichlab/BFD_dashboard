@@ -51,7 +51,7 @@ Owner decisions (2026-12-13): (1) keep the candidate genus tree for now, as a pr
 
 Rules for the non-Ascomycota set, written before any result was viewed:
 - Set: the 67 non-Ascomycota genomes of `core_set_v2.tsv` (`core_set_nonasco.tsv`). No new OrthoFinder run. Orthogroups and HOGs come from the 98-genome run (`Results_core98`).
-- Families: `make_families.py` with MIN 17 (a quarter of 67), tiers B and C. Tiers A and D are expected empty. Proteomes are the original files.
+- Families: `bin/orthology/make_families_subset.py` (the same rules as intronfate's `make_families.py`, applied after each orthogroup and HOG is restricted to the 67 species; the first job failed because `make_families.py` reads every species of the run, so it was not usable for a subset) with MIN 17 (a quarter of 67), tiers B and C. Tiers A and D are expected empty. Proteomes are the original files.
 - Tree: `nonasco67_candidate_pruned.nwk`, the candidate tree pruned to the 67 tips, same root.
 - Aligner, intronfate methods (`-m dollo,mp,counts`), the 200-position rule per tip, and the tier rule (rho >= 0.8) are unchanged.
 - Reported: tips interpreted per subphylum, tier agreement, and the share of families with a member in each subphylum. If `make_families.py` takes its species set from the OrthoFinder results and not from the proteome folder, the family counts will show it, and I will state it.
