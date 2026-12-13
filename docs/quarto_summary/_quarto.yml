@@ -82,6 +82,8 @@ website:
             text: ncRNA scan
           - href: 30_intron_gate.qmd
             text: Phase 2 gate
+          - href: 31_intron_orthology.qmd
+            text: Orthology and intronfate
       - href: 06_data_notes.qmd
         text: Data and methods
 format:

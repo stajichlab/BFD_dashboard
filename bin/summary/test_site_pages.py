@@ -36,7 +36,7 @@ def test_navbar_hrefs_exist():
         assert f"{page}.qmd" in hrefs
     for page in ("18_wgd_overview", "19_wgd_clades", "20_wgd_genome", "21_wgd_paralogs", "22_wgd_notes",
                  "23_intron_status", "24_intron_composition", "25_intron_signals", "26_intron_introners",
-                 "27_intron_trends", "28_intron_motifs_splicing", "29_intron_ncrna", "30_intron_gate"):
+                 "27_intron_trends", "28_intron_motifs_splicing", "29_intron_ncrna", "30_intron_gate", "31_intron_orthology"):
         assert f"{page}.qmd" in hrefs
 
 
