@@ -1,0 +1,32 @@
+---
+title: "Introns: length and composition trends"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report, report_figure
+```
+
+Reports from 2026-12-11, shown unchanged. Scripts: `bin/intron_trends.py` and `bin/intron_pic.py`. The decision rules were fixed in the script headers before the results were viewed. Genera, not genomes, are the unit for correlations. The tree used for the contrasts is a **candidate** tree (1,796 tips, FastTree on 80 fungi_odb12 markers), not a reference tree chosen by the project owner.
+
+## Trends and correlations
+
+```{python}
+report("trends/trends_report", folder="intron_survey/2026-12-11")
+```
+
+## Figures
+
+```{python}
+report_figure("fig_length_vs_genome.png")
+report_figure("fig_length_by_class.png")
+```
+
+## Synthesis report, with the phylogenetic contrast table (exploratory)
+
+The whole synthesis report is shown. The contrast table is in its section 2.
+
+```{python}
+report("intron_analysis_report", folder="intron_survey/2026-12-11")
+```

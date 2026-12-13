@@ -1,0 +1,15 @@
+---
+title: "Introns: composition and annotation class"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report
+```
+
+This page is the report `docs/intron_survey/2026-12-08/tier_compare_report.md`, shown unchanged. Tier A is the phylum-balanced sample. Tier B compares PASA-trained and other genomes within the same genus. The margins were fixed in `bin/tier_compare.py` (commit b922fe6) before the first comparison was run. Read it with the [status page](23_intron_status.qmd).
+
+```{python}
+report("tier_compare_report")
+```

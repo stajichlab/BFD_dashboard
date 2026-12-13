@@ -1,0 +1,50 @@
+---
+title: "Introns: orthology and intronfate"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report
+```
+
+Intron gain and loss was scored on ortholog families with [intronfate](https://github.com/hyphaltip/intronfate) (Dollo, parsimony and counts). Orthology came from OrthoFinder 3.2, run in a public container (`ghcr.io/hyphaltip/orthofinder_container:3.2`). Two genome sets were used: a core of 64 genomes (one per class, from Tier A) and an extended core of 98 genomes (at least 4 genomes in each non-Ascomycota subphylum, plus two Antarctic Ascomycota genomes). The tree is the candidate genus tree pruned to each set. It is not a reference tree, and Dollo counts depend on the root.
+
+## Summary
+
+| | 64 genomes | 98 genomes |
+|---|---|---|
+| OrthoFinder run | 1 h 19 min | 3 h 3 min (whole chain, 16.4 GB peak) |
+| Tier B families (positions) | 342 (5,018) | 151 (3,230) |
+| Tier C families (positions) | 3,213 (39,363) | 1,973 (32,033) |
+| Tier agreement, per-branch losses (rule: rho ≥ 0.8) | 0.797, not met | 0.866, met |
+| Ascomycota share of sequences, tier B / C | 83.3% / 97.8% | 76.9% / 88.7% |
+| Tips with at least 200 observable shared positions, tier B / C | 54 of 64 / 46 of 64 | 48 of 97 / 52 of 79 |
+
+The two sets use different family minimums (16 and 25 species), so family counts are not comparable. No family is single-copy in all species (tier A is empty in both runs).
+
+- Most positions are singletons (63% to 73%). A singleton cannot be told apart from an annotation error or a lineage-specific gain.
+- The extension to 98 genomes did not give enough observable positions in the early-diverging lineages. Chytrid, Blastocladio-, Glomero-, Mucoro-, Mortierello-, Neocallimastigo- and Microsporidia tips stay below 200.
+- A missed intron looks like a loss. No per-intron junction support exists yet.
+- Training class and lineage are confounded (Kruskal p 0.12 to 0.24).
+- A correction: the first 64-genome report gave a per-tip tier correlation of 0.257. The script had paired tiers by row position. The value by tip is 0.828.
+
+## 98 genomes
+
+```{python}
+report("intronfate_core98_report", folder="orthology")
+```
+
+## 64 genomes
+
+```{python}
+report("intronfate_core64_report", folder="orthology")
+```
+
+## Plan, rules and addendum
+
+The rules were written before the results were viewed.
+
+```{python}
+report("intronfate_plan", folder="orthology")
+```
