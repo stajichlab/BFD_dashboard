@@ -1,0 +1,99 @@
+LOCUSTAG	evidence	out	B_partial_genes	B_partial_genes_all_supported	B_partial_introns	B_partial_supported	C_hog_genes	C_hog_genes_all_supported	C_hog_introns	C_hog_supported	genes_all_supported	n_genes_multi	n_introns	n_junctions	supported
+FCC8231C	False	Amoeboaphelidium_occidentale_FD01										3893	8515		
+FFB2AB77	False	Aphelidium_insulamus_X-133										6699	27402		
+FF1FC3B3	False	Ascomycota_sp._Antarctolithica_obscura_Mars-82.9										1675	2959		
+F4A8841F	False	Phaeococcomyces_sp._EXF-18165_EXF-18165										6288	15881		
+F2AE9633	False	Candelina_mexicana_AC779-DDE408										6796	19080		
+F25738B3	False	Sclerophora_amabilis_Spribille_43138-TS-e1925										6386	19291		
+FB075358	True	Dothistroma_septosporum_CMW_37965	89	37	145	61	1136	524	1952	903	2568	6970	12833	12580	4987
+F3B131E9	False	Arachnomyces_sp._PD_36_PD_36										7929	21320		
+F6A1822B	False	Sarcoleotia_globosa_NBRC_116039										7356	21404		
+FA1C622D	False	Evernia_prunastri_FR_SP7-11										9883	25937		
+F4ABCCAB	False	Antarctomyces_pellizariae_UFMG-CB-12416										5503	10066		
+FE60BAC5	True	Glarea_lozoyensis_ATCC_20868	120	51	252	123	1671	661	3943	1622	3338	10218	25917	23415	9051
+FE8D482B	False	Lichina_pygmaea										5352	15824		
+F3B976A6	False	Dactylellina_cionopaga_CGMCC_3.6777										9399	28186		
+F36A162E	False	Piscidiscina_leucoxantha_MICH352087										9591	28331		
+FF4070FC	False	Sarea_resinae_Spribille_s.n._20.10.2019-TS-e1941										6407	18729		
+FBA8C1A3	False	Neurospora_cerealis_FGSC_26650										7496	15352		
+FD1C370C	False	Cirrosporium_novae-zelandiae_CBS125236										7960	21118		
+F3264CDE	False	Xylona_heveae_TC161										6439	18992		
+F88C307D	False	Caeruleum_heppii_JK_8506-TS-e1937										5831	17118		
+F5FD6588	False	Alloascoidea_africana_NRRL_Y-6762-3										3686	6873		
+FB7817FC	False	Middelhovenomyces_tepae_NRRL_Y-17670										2804	4946		
+F40A6D80	False	Lipomyces_orientalis_CBS_10300										5738	15103		
+FE7B72C4	False	Nakazawaea_ishiwadae_GDMCC_60786										1136	1335		
+F0B688F8	False	Petasospora_fabianii_TBRC4498										1043	1369		
+F5F0D4F4	False	Sporopachydermia_lactativora_NRRL_Y-11591										1758	3000		
+F06605DD	False	Trigonopsis_cantarellii_NRRL_Y-17650										3068	6278		
+F4173319	False	Neolecta_irregularis_DAH-3										4748	21014		
+F3B4A0F0	False	Novakomyces_olei_NCAIM_Y.02187										4220	10808		
+FF328DEF	False	Pneumocystis_murina_B123										3216	18003		
+F6365D46	False	Saitoella_complicata_NRRL_Y-17804										3990	7708		
+FEE78F2D	False	Schizosaccharomyces_osmophilus_CBS_15793										2339	5121		
+F929528F	False	Taphrina_wiesneri_CBS_275.28										2805	5200		
+FCDD8027	False	Basidiobolus_sp._ARSEF_9891_ARSEF_9891										11021	46584		
+F878B385	True	Agaricus_bisporus_A10_9	114	1	235	4	1622	13	3741	91	2769	18500	73894	50924	20618
+FA0AC598	False	Irpex_laceratus_CXYL-007										12697	72807		
+F13F58B8	False	Calocera_cornea_HHB12733										9651	41827		
+F72C339E	True	Apiotrichum_mycotoxinovorans_CICC_1454	36	15	173	68	270	122	1122	552	2742	7816	30751	26514	12349
+F9FDEFE1	False	Kondoa_malvinella_JCM_3789										8067	54839		
+FF98D398	False	Atractiella_rhizophila_PMI_95										14138	75141		
+F4909EF4	False	Classicula_fluitans_ATCC_64713										8912	47580		
+F2E00E46	False	Cystobasidium_pallidum_JCM_3780										6578	32698		
+FBBC614A	False	Rhodotorula_pacifica_JCM10908										7169	39512		
+F36687D7	False	Mixia_osmundae_IAM_14324										6100	21178		
+F272F6E1	False	Melampsora_americana_R15-033-03										20370	97771		
+FDB08AFC	False	Phyllozyma_linderae_CBS_7893										8450	49030		
+F90996AD	False	Tritirachium_sp._CBS_265.96_CBS_265.96										5972	33834		
+F7FF3227	False	Meira_miltonrushii_MCA_3882										2073	3616		
+F6181437	True	Malassezia_furfur_CBS14141	16	0	34	0	149	4	307	7	91	2519	5715	1077	272
+FB5C9F7D	False	Peribolospora_kevripleyi_DAOMC_252472										6400	35308		
+FB7EFA92	True	Sporisorium_graminicola_P1410A	7	2	10	3	119	50	194	75	539	1920	3009	1856	857
+F76D1687	False	Basidioascus_undulatus_DAOM_241956										9458	69153		
+F4CE132E	False	Wallemia_mellicola_EXF-1277										4704	14960		
+F5C4F326	False	Sorochytrium_milnesiophthora_CZEUM2018										7851	37231		
+FA566070	False	Catenaria_anguillulae_PL171										11518	35304		
+FC97BE5F	True	Coelomomyces_lativittatus_CIRM-AVA-1-Amber	8	1	38	7	10	3	35	13	1075	5203	16187	9961	4410
+FD4B4AC6	True	Paraphysoderma_sedebokerense_JEL821	13	8	57	31	17	8	92	53	3080	9067	50161	54316	23628
+FAFA5985	False	Calcarisporiella_thermophila_CBS_279.70										8578	35749		
+F1D7B4F9	False	Spizellomyces_sp._palustris_CBS_455.65										7483	41798		
+F3253B6A	False	Synchytrium_microbalum_JEL517										9196	56014		
+F3B19FD7	False	Cladochytrium_replicatum_JEL_714										13318	65267		
+F50DC5D1	True	Batrachochytrium_salamandrivorans_AMFP18-2	7	0	31	2	19	9	87	42	2556	8351	36902	37751	16262
+F67353AC	False	Batkoa_obscura_7217										12636	56723		
+FBB08B1E	False	Conidiobolus_incongruus_B7586										12691	43986		
+FDAC0301	False	Capillidium_heterosporum_CGMCC_3.15857										6732	27887		
+FE5E6180	False	Entomophthora_muscae_Berkeley										13890	49882		
+F359FEE0	False	Diversispora_epigaea_IT104										27581	115465		
+F3A2FF18	False	Oehlia_diaphana_SD1										23639	91896		
+FC303ED2	False	Geosiphon_pyriformis_uo1										20637	104212		
+FD3A14F2	True	Gigaspora_rosea_DAOM_194757	14	4	69	27	0	0	0	0	2980	25060	93973	77754	20914
+F4B9487E	False	Dispira_simplex_RSA_1455										3794	6193		
+F1D30920	False	Smittium_angustum_AUS-126-30										6585	20604		
+F43C8248	True	Linderina_pennispora_ATCC_12442	0	0	0	0	16	2	56	2	642	4419	10679	3562	1107
+FE0E32D4	False	Martensiomyces_pterosporus_CBS_209.56										2697	4469		
+F22B00B3	False	Encephalitozoon_romaleae_SJ-2008										5	5		
+F470390A	False	Amphiamblys_sp._WSBS2006_WSBS2006										180	247		
+F590564B	False	Nematocida_ironsii_ERTm5										57	154		
+F9A30992	False	Cucumispora_dikerogammari_Dv6										1504	3589		
+F5655B54	False	Hyaloraphidium_curvatum_SAG235-1										10905	39817		
+FC8B8027	False	Gonapodya_prolifera_JEL478										12435	69259		
+F5C52743	False	Gryganskiella_cystojenkinii_1230										10629	35960		
+F6C0647F	False	Cryptocalciella_humilis_pcr120										9930	36482		
+F75D53DE	False	Benniella_sp._AD185										12248	43621		
+FAB251FE	True	Actinomortierella_wolfii_NRRL_6351	15	9	41	26	0	0	0	0	2598	7858	25721	25632	9571
+F22945DF	False	Bifiguratus_adelaidae_AZ0501										7251	32968		
+F5387F0C	False	Mycotypha_africana_NRRL_2978										8089	30430		
+F7F7C035	False	Gongronella_sp._w5_w5										9335	40885		
+FB7A610E	False	Umbelopsis_vinacea										8099	39767		
+F18B6B82	False	Piromyces_finnis_finn										8621	49634		
+F76F2617	False	Anaeromyces_robustus_S4										10427	54521		
+FA0B2598	False	Neocallimastix_sp._constans_G3										25934	145400		
+FB080388	False	Caecomyces_sp._SIG737										11195	52704		
+F7EF265E	False	Olpidium_bornovanus_S191										3512	9572		
+FE6F46FC	False	Paramicrosporidium_saccamoebae_KSL3										2200	4805		
+F186E471	False	Stylopage_hadra_SOG										11044	53979		
+FB2A68C7	False	Syncephalis_plumigaleata_NRRL_S24										10040	54706		
+FEB493EF	False	Piptocephalis_tieghemiana_RSA_1565										3865	12801		
+FF98D640	False	Zoopage_sp._CT-All_CT-All										3600	13813		

@@ -1,0 +1,434 @@
+{
+ "Ascomycota": [
+  {
+   "kmer": "GCTAAC",
+   "diff": 0.12880334166435248,
+   "rate_W3": 0.1348049857564943,
+   "rate_ctl": 0.005843376652833856,
+   "peak_start_from_3prime": 17,
+   "frac_in_peak": 0.3595292018059873
+  },
+  {
+   "kmer": "CTAACA",
+   "diff": 0.1095660733420496,
+   "rate_W3": 0.1165,
+   "rate_ctl": 0.006540225165109674,
+   "peak_start_from_3prime": 15,
+   "frac_in_peak": 0.36127557849331643
+  },
+  {
+   "kmer": "GCTGAC",
+   "diff": 0.10887665782493368,
+   "rate_W3": 0.11952620730270908,
+   "rate_ctl": 0.008,
+   "peak_start_from_3prime": 16,
+   "frac_in_peak": 0.3056274732676602
+  },
+  {
+   "kmer": "ACTAAC",
+   "diff": 0.09692615012106537,
+   "rate_W3": 0.10268378063010501,
+   "rate_ctl": 0.0055,
+   "peak_start_from_3prime": 17,
+   "frac_in_peak": 0.4013792771721812
+  },
+  {
+   "kmer": "ACTGAC",
+   "diff": 0.07928526574943767,
+   "rate_W3": 0.08627805145046524,
+   "rate_ctl": 0.006978527648402083,
+   "peak_start_from_3prime": 16,
+   "frac_in_peak": 0.350693933958658
+  },
+  {
+   "kmer": "TGCTAA",
+   "diff": 0.07460401216274173,
+   "rate_W3": 0.08192402449255393,
+   "rate_ctl": 0.00750234521575985,
+   "peak_start_from_3prime": 17,
+   "frac_in_peak": 0.3244340310156489
+  },
+  {
+   "kmer": "CTGACA",
+   "diff": 0.07063778287580683,
+   "rate_W3": 0.07977303741240152,
+   "rate_ctl": 0.008365701374204546,
+   "peak_start_from_3prime": 15,
+   "frac_in_peak": 0.3313191380523051
+  },
+  {
+   "kmer": "TGCTGA",
+   "diff": 0.06284142729537867,
+   "rate_W3": 0.0745,
+   "rate_ctl": 0.012277475467659517,
+   "peak_start_from_3prime": 18,
+   "frac_in_peak": 0.33102840130263583
+  }
+ ],
+ "Basidiomycota": [
+  {
+   "kmer": "GCTGAC",
+   "diff": 0.0525,
+   "rate_W3": 0.07234042553191489,
+   "rate_ctl": 0.019758507135016465,
+   "peak_start_from_3prime": 14,
+   "frac_in_peak": 0.15850047112666577
+  },
+  {
+   "kmer": "ACTGAC",
+   "diff": 0.050156739811912224,
+   "rate_W3": 0.06630824372759857,
+   "rate_ctl": 0.017094017094017096,
+   "peak_start_from_3prime": 17,
+   "frac_in_peak": 0.19363143002922215
+  },
+  {
+   "kmer": "TGCTGA",
+   "diff": 0.0392749244712991,
+   "rate_W3": 0.05964698721850274,
+   "rate_ctl": 0.020958083832335328,
+   "peak_start_from_3prime": 18,
+   "frac_in_peak": 0.22882882882882882
+  },
+  {
+   "kmer": "CTGACA",
+   "diff": 0.03619047619047619,
+   "rate_W3": 0.05152394775036284,
+   "rate_ctl": 0.01575757575757576,
+   "peak_start_from_3prime": 16,
+   "frac_in_peak": 0.2724207897611987
+  },
+  {
+   "kmer": "CTGACT",
+   "diff": 0.036,
+   "rate_W3": 0.054245283018867926,
+   "rate_ctl": 0.017,
+   "peak_start_from_3prime": 16,
+   "frac_in_peak": 0.1850919240337358
+  },
+  {
+   "kmer": "CTGACC",
+   "diff": 0.03406813627254509,
+   "rate_W3": 0.04838709677419355,
+   "rate_ctl": 0.015384615384615385,
+   "peak_start_from_3prime": 16,
+   "frac_in_peak": 0.1735180259658178
+  },
+  {
+   "kmer": "TACTGA",
+   "diff": 0.03209628886659979,
+   "rate_W3": 0.045,
+   "rate_ctl": 0.013,
+   "peak_start_from_3prime": 20,
+   "frac_in_peak": 0.22757302530435866
+  },
+  {
+   "kmer": "CTGACG",
+   "diff": 0.028455284552845527,
+   "rate_W3": 0.0447427293064877,
+   "rate_ctl": 0.015444015444015444,
+   "peak_start_from_3prime": 16,
+   "frac_in_peak": 0.24265552995391704
+  }
+ ],
+ "Blastocladiomycota": [
+  {
+   "kmer": "ACTGAC",
+   "diff": 0.034810126582278486,
+   "rate_W3": 0.05,
+   "rate_ctl": 0.014647137150466045,
+   "peak_start_from_3prime": 29,
+   "frac_in_peak": 0.21961184882533197
+  },
+  {
+   "kmer": "ACTAAC",
+   "diff": 0.029500000000000002,
+   "rate_W3": 0.0335,
+   "rate_ctl": 0.0085,
+   "peak_start_from_3prime": 45,
+   "frac_in_peak": 0.11413043478260869
+  },
+  {
+   "kmer": "CTGACT",
+   "diff": 0.0235,
+   "rate_W3": 0.0385,
+   "rate_ctl": 0.015,
+   "peak_start_from_3prime": 29,
+   "frac_in_peak": 0.18688524590163935
+  },
+  {
+   "kmer": "AACTGA",
+   "diff": 0.023,
+   "rate_W3": 0.030120481927710843,
+   "rate_ctl": 0.009627727856225931,
+   "peak_start_from_3prime": 34,
+   "frac_in_peak": 0.15257352941176472
+  },
+  {
+   "kmer": "CTAATT",
+   "diff": 0.022,
+   "rate_W3": 0.0395,
+   "rate_ctl": 0.0155,
+   "peak_start_from_3prime": 57,
+   "frac_in_peak": 0.10458715596330276
+  },
+  {
+   "kmer": "CTGACA",
+   "diff": 0.02197070572569907,
+   "rate_W3": 0.035286284953395475,
+   "rate_ctl": 0.01139240506329114,
+   "peak_start_from_3prime": 26,
+   "frac_in_peak": 0.17582417582417584
+  },
+  {
+   "kmer": "TTAACT",
+   "diff": 0.02197070572569907,
+   "rate_W3": 0.043037974683544304,
+   "rate_ctl": 0.016566265060240965,
+   "peak_start_from_3prime": 44,
+   "frac_in_peak": 0.15025041736227046
+  },
+  {
+   "kmer": "CTAACT",
+   "diff": 0.0215,
+   "rate_W3": 0.0265,
+   "rate_ctl": 0.009,
+   "peak_start_from_3prime": 26,
+   "frac_in_peak": 0.1431297709923664
+  }
+ ],
+ "Chytridiomycota": [
+  {
+   "kmer": "CTAACC",
+   "diff": 0.028499999999999998,
+   "rate_W3": 0.035,
+   "rate_ctl": 0.004392386530014641,
+   "peak_start_from_3prime": 31,
+   "frac_in_peak": 0.161400512382579
+  },
+  {
+   "kmer": "TCTAAC",
+   "diff": 0.0273109243697479,
+   "rate_W3": 0.032210834553440704,
+   "rate_ctl": 0.0055,
+   "peak_start_from_3prime": 26,
+   "frac_in_peak": 0.20588235294117646
+  },
+  {
+   "kmer": "ACTGAC",
+   "diff": 0.02623612512613522,
+   "rate_W3": 0.03479576399394856,
+   "rate_ctl": 0.0085,
+   "peak_start_from_3prime": 23,
+   "frac_in_peak": 0.17754010695187167
+  },
+  {
+   "kmer": "ACTAAC",
+   "diff": 0.026,
+   "rate_W3": 0.031,
+   "rate_ctl": 0.005856515373352855,
+   "peak_start_from_3prime": 26,
+   "frac_in_peak": 0.1859816806053365
+  },
+  {
+   "kmer": "ACTCAC",
+   "diff": 0.022388059701492536,
+   "rate_W3": 0.03233830845771144,
+   "rate_ctl": 0.008271298593879239,
+   "peak_start_from_3prime": 29,
+   "frac_in_peak": 0.18202853837254146
+  },
+  {
+   "kmer": "TCTGAC",
+   "diff": 0.022338049143708117,
+   "rate_W3": 0.03194888178913738,
+   "rate_ctl": 0.009146341463414634,
+   "peak_start_from_3prime": 30,
+   "frac_in_peak": 0.16651031894934334
+  },
+  {
+   "kmer": "CTGACA",
+   "diff": 0.02176165803108808,
+   "rate_W3": 0.03201787043931496,
+   "rate_ctl": 0.009584664536741214,
+   "peak_start_from_3prime": 23,
+   "frac_in_peak": 0.18185269552012148
+  },
+  {
+   "kmer": "CTAACA",
+   "diff": 0.020497803806734993,
+   "rate_W3": 0.026759167492566897,
+   "rate_ctl": 0.006153846153846154,
+   "peak_start_from_3prime": 25,
+   "frac_in_peak": 0.1925601750547046
+  }
+ ],
+ "Glomeromycota": [],
+ "Kickxellomycota": [
+  {
+   "kmer": "ACTAAC",
+   "diff": 0.04519414385741566,
+   "rate_W3": 0.050922978994271166,
+   "rate_ctl": 0.0075,
+   "peak_start_from_3prime": 55,
+   "frac_in_peak": 0.15759312320916904
+  },
+  {
+   "kmer": "TACTAA",
+   "diff": 0.0405,
+   "rate_W3": 0.0605,
+   "rate_ctl": 0.009779951100244499,
+   "peak_start_from_3prime": 54,
+   "frac_in_peak": 0.15986099044309296
+  },
+  {
+   "kmer": "TGCTAA",
+   "diff": 0.0375,
+   "rate_W3": 0.051,
+   "rate_ctl": 0.0115,
+   "peak_start_from_3prime": 41,
+   "frac_in_peak": 0.14515235457063713
+  },
+  {
+   "kmer": "CTAACA",
+   "diff": 0.034,
+   "rate_W3": 0.0415,
+   "rate_ctl": 0.007,
+   "peak_start_from_3prime": 41,
+   "frac_in_peak": 0.14054726368159204
+  },
+  {
+   "kmer": "ACTAAA",
+   "diff": 0.031,
+   "rate_W3": 0.051,
+   "rate_ctl": 0.0125,
+   "peak_start_from_3prime": 48,
+   "frac_in_peak": 0.13623188405797101
+  },
+  {
+   "kmer": "ACTAAT",
+   "diff": 0.0285,
+   "rate_W3": 0.048,
+   "rate_ctl": 0.012605042016806723,
+   "peak_start_from_3prime": 41,
+   "frac_in_peak": 0.13695652173913042
+  },
+  {
+   "kmer": "AACTAA",
+   "diff": 0.028455284552845527,
+   "rate_W3": 0.0425,
+   "rate_ctl": 0.0105,
+   "peak_start_from_3prime": 40,
+   "frac_in_peak": 0.13028169014084506
+  },
+  {
+   "kmer": "GCTAAT",
+   "diff": 0.028,
+   "rate_W3": 0.039,
+   "rate_ctl": 0.01,
+   "peak_start_from_3prime": 45,
+   "frac_in_peak": 0.14067055393586006
+  }
+ ],
+ "Microsporidia": [],
+ "Mortierellomycota": [
+  {
+   "kmer": "ACTAAC",
+   "diff": 0.061000000000000006,
+   "rate_W3": 0.0665,
+   "rate_ctl": 0.006,
+   "peak_start_from_3prime": 39,
+   "frac_in_peak": 0.2008675971331573
+  },
+  {
+   "kmer": "CTAACA",
+   "diff": 0.0545,
+   "rate_W3": 0.0585,
+   "rate_ctl": 0.006,
+   "peak_start_from_3prime": 39,
+   "frac_in_peak": 0.21116816431322208
+  },
+  {
+   "kmer": "CTAACC",
+   "diff": 0.0545,
+   "rate_W3": 0.0595,
+   "rate_ctl": 0.0045,
+   "peak_start_from_3prime": 38,
+   "frac_in_peak": 0.19689922480620156
+  },
+  {
+   "kmer": "TCTAAC",
+   "diff": 0.0485,
+   "rate_W3": 0.055,
+   "rate_ctl": 0.006,
+   "peak_start_from_3prime": 37,
+   "frac_in_peak": 0.1886112445939452
+  },
+  {
+   "kmer": "ACTGAC",
+   "diff": 0.045,
+   "rate_W3": 0.055,
+   "rate_ctl": 0.0085,
+   "peak_start_from_3prime": 39,
+   "frac_in_peak": 0.19555975436939066
+  },
+  {
+   "kmer": "TCTTCT",
+   "diff": 0.0355,
+   "rate_W3": 0.066,
+   "rate_ctl": 0.0315,
+   "peak_start_from_3prime": 23,
+   "frac_in_peak": 0.1489849377865095
+  },
+  {
+   "kmer": "ACTCAC",
+   "diff": 0.0345,
+   "rate_W3": 0.046,
+   "rate_ctl": 0.0105,
+   "peak_start_from_3prime": 41,
+   "frac_in_peak": 0.1881342701014832
+  },
+  {
+   "kmer": "GCTAAC",
+   "diff": 0.032,
+   "rate_W3": 0.038,
+   "rate_ctl": 0.0045,
+   "peak_start_from_3prime": 40,
+   "frac_in_peak": 0.20672268907563024
+  }
+ ],
+ "Mucoromycota": [
+  {
+   "kmer": "TACTAA",
+   "diff": 0.025319621067556215,
+   "rate_W3": 0.04324859634532076,
+   "rate_ctl": 0.01767230609986794,
+   "peak_start_from_3prime": 25,
+   "frac_in_peak": 0.17187035385072852
+  },
+  {
+   "kmer": "ACTAAT",
+   "diff": 0.024064327150817535,
+   "rate_W3": 0.040545791487326635,
+   "rate_ctl": 0.015743369434054848,
+   "peak_start_from_3prime": 24,
+   "frac_in_peak": 0.16407914764079148
+  },
+  {
+   "kmer": "ACTAAC",
+   "diff": 0.022495377146539937,
+   "rate_W3": 0.03170091195614483,
+   "rate_ctl": 0.011685678872292599,
+   "peak_start_from_3prime": 25,
+   "frac_in_peak": 0.18700787401574803
+  },
+  {
+   "kmer": "AACTAA",
+   "diff": 0.020601010101010103,
+   "rate_W3": 0.03975,
+   "rate_ctl": 0.017141975308641977,
+   "peak_start_from_3prime": 26,
+   "frac_in_peak": 0.16228646517739817
+  }
+ ]
+}

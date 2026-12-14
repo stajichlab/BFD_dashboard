@@ -1,0 +1,9 @@
+tips: pruned candidate 64, OrthoFinder 64
+unrooted bipartitions: candidate 61, OrthoFinder 61, shared 33
+Robinson-Foulds distance 56 of maximum 122 (normalised 0.459)
+root of pruned candidate tree, children:
+  {'Ascomycota': 29, 'Basidiomycota': 17, 'Basidiobolomycota': 1, 'Glomeromycota': 1, 'Calcarisporiellomycota': 1, 'Mucoromycota': 1, 'Mortierellomycota': 1, 'Zoopagomycota': 1, 'Entomophthoromycota': 1, 'Kickxellomycota': 3, 'Olpidiomycota': 1, 'Blastocladiomycota': 1, 'Chytridiomycota': 1, 'Neocallimastigomycota': 1, 'Monoblepharomycota': 1, 'Aphelidiomycota': 1}
+  {'Microsporidia': 1, 'Rozellomycota': 1}
+root of OrthoFinder tree, children:
+  {'Ascomycota': 29}
+  {'Microsporidia': 1, 'Kickxellomycota': 3, 'Entomophthoromycota': 1, 'Rozellomycota': 1, 'Zoopagomycota': 1, 'Olpidiomycota': 1, 'Aphelidiomycota': 1, 'Blastocladiomycota': 1, 'Chytridiomycota': 1, 'Neocallimastigomycota': 1, 'Monoblepharomycota': 1, 'Mortierellomycota': 1, 'Basidiobolomycota': 1, 'Mucoromycota': 1, 'Calcarisporiellomycota': 1, 'Glomeromycota': 1, 'Basidiomycota': 17}

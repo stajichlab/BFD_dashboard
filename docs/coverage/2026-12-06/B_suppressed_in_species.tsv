@@ -1,0 +1,104 @@
+LOCUSTAG	ASMID	SPECIES	reason	annotation_status	n_tables_with_data
+FD6BC69C	GCA_002571405.2_ASM257140v2	Saccharomyces cerevisiae	Saccharomyces cerevisiae CEN.PK113-7D -- skip both CEN.PK113-7D assemblies (user decision 2026-11-19); the two assemblies shared one results folder		1
+FF2B341B	GCA_055773995.1_ASM5577399v1	Malassezia globosa	MAG assembly (3300051444_70) from a non-human environment; not a Malassezia globosa isolate genome		1
+F8FB71BD	GCA_000256745.1_Saccharomyces_kudriavzevii_strain_FM1057_v1.0	Saccharomyces kudriavzevii	Too fragmented for GeneMark-ES self-training -- 969 contigs, N50 12.3kb, max contig 53.9kb, total 8.66Mb (vs ~11-12Mb expected for this species); 304 contigs clear GeneMark's own 10kb --min_contig cutoff but self-training still produced zero gene models (parse_set.pl div-by-zero, gmhmm.mod never produced). Preflight let it through (8.66M > old min-bp 8M gate, N50 12.3kb > old max-n50 10kb gate); confirmed 2026-09-17, preflight gates raised (9M bp / 15kb N50) in response.		0
+FD280BF4	GCA_000269885.1_ASM26988v1	Saccharomyces cerevisiae	Duplicate tag with GCA_002571405.2 (Saccharomyces cerevisiae CEN.PK113-7D) - 2012 draft superseded by 2020 complete-genome assembly already processed		0
+FBE1B2CA	GCA_000417025.1_ASM41702v1	Blumeria graminis	Blumeria graminis f. sp. tritici JIW2 -- too small, suppress (user decision 2026-10-05)		0
+F4D1A9C3	GCA_000417865.1_Bgt_94202_1	Blumeria graminis	Blumeria graminis f. sp. tritici 94202 -- too fragmented, suppress (user decision 2026-10-05)		0
+F6E743E5	GCA_000441875.1_Bgt_70_1	Blumeria graminis	Blumeria graminis f. sp. tritici Bgt-70 -- too fragmented, suppress (user decision 2026-10-05)		0
+FBF9C705	GCA_000469055.2_ASM46905v2	Austropuccinia psidii	Austropuccinia psidii MF-1 -- same EVM failure, revisit together.		0
+FC82CD55	GCA_000975855.3_Sc_YJM271_v1	Saccharomyces cerevisiae	S. cerevisiae YJM271 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F8FDFE08	GCA_000975885.2_Sc_YJM320_v1	Saccharomyces cerevisiae	S. cerevisiae YJM320 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F67E7E1D	GCA_000976185.3_Sc_YJM555_v1	Saccharomyces cerevisiae	S. cerevisiae YJM555 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F98CC132	GCA_000977775.3_Sc_YJM1419_v1	Saccharomyces cerevisiae	S. cerevisiae YJM1419 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F54DA2A6	GCA_000978045.2_Sc_YJM1463_v1	Saccharomyces cerevisiae	S. cerevisiae YJM1463 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+FF2C3394	GCA_001013415.1_ASM101341v1	Puccinia arachidis	Too small (5Mb)		0
+FCFA6F9D	GCA_001069125.1_ASM106912v1	Yarrowia lipolytica	preflight_small_fragmented		0
+FBD6922E	GCA_001443065.1_ASM144306v1	Austropuccinia psidii	Austropuccinia psidii Aus_3 -- same EVM failure, revisit together.		0
+F370419B	GCA_001578385.1_S.cerevisiae-6P-33G-D373-2.0	Saccharomyces cerevisiae	Saccharomyces cerevisiae 6P-33G-D373 -- problematic, suppress (user decision 2026-10-05)		0
+F2EDE5D5	GCA_001611835.1_ASM161183v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae Lalvin L2056 Lalvin L2056 -- problematic, suppress (user decision 2026-10-05)		0
+F7EA7815	GCA_002749545.1_ASM274954v1	Xylaria striata	Xylaria_striata_RK1-1 -- 15.2Mb assembly, 5293 contigs, N50 2832bp, zero contigs >=10kb; GeneMark-ES cannot build training.fna (needs --min_contig 10000). Preflight let it through (total_bp 15.2M > min-bp 8M gate so 'small' never trips); confirmed 2026-09-16.		0
+F2D6DAE5	GCA_002994555.1_CA11	Uromyces transversalis	Too small/fragmented - funannotate only 6 training models (needs 30)		0
+F63A685E	GCA_002994575.1_FL11_1	Uromyces transversalis	Too small/fragmented - funannotate only 4 training models (needs 30)		0
+FD53E2EA	GCA_002994595.1_FL11_2	Uromyces transversalis	Too small/fragmented - funannotate only 9 training models (needs 30)		0
+F09F2697	GCA_003272945.1_ASM327294v1	Saccharomyces cerevisiae	S. cerevisiae XJ7.3 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F114E9CC	GCA_003277255.1_ASM327725v1	Saccharomyces cerevisiae	S. cerevisiae HN1 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F65172E6	GCA_003724095.1_ASM372409v1	Austropuccinia psidii	Austropuccinia psidii Apsidii_AM -- same EVM failure as other A. psidii strains, revisit together.		0
+F852FC8F	GCA_004011275.1_ASM401127v1	Trichosporon inkin	Too small/fragmented - funannotate only 1 training model (needs 30)		0
+FB527798	GCA_004125335.1_ASM412533v1	Hemileia vastatrix	Temp suppress as it is too large		0
+F5CD90C7	GCA_006912095.1_Mplat_NP02_megahit	Massospora platypediae	Massospora platypediae		0
+F0335E68	GCA_009663155.1_ASM966315v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae YAF155 -- flagged low quality genome at NCBI (user decision 2026-10-05). funannotate predict failed 5x (Oct 4-5): funannotate-BUSCO2 found 0/1312 dikarya BUSCOs (Augustus predicted genes in 3 of 877 candidate regions), so no Augustus training set. Genome size/GC are yeast-like (11.66Mb, 18 contigs, 37.4% GC) so the cause is not established.		0
+FFCD9AFA	GCA_009663245.1_ASM966324v1	Saccharomyces cerevisiae	S. cerevisiae YAF153 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+FBA3B108	GCA_009664425.1_ASM966442v1	Saccharomyces cerevisiae	S. cerevisiae YAF156 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F503EFD9	GCA_009667455.1_ASM966745v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae yHQL694 -- problematic, suppress (user decision 2026-10-05)		0
+F53AA491	GCA_011393125.1_ASM1139312v1	Saccharomyces cerevisiae	S. cerevisiae Y9 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F44A3936	GCA_012275245.1_ASM1227524v1	Saccharomyces cerevisiae	S. cerevisiae FDAARGOS_613 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F2800DE7	GCA_013181185.1_ASM1318118v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae WLP500 -- problematic, suppress (user decision 2026-10-05)		0
+F2B139C7	GCA_013181225.1_ASM1318122v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AWRI1427 -- problematic, suppress (user decision 2026-10-05)		0
+F4836A96	GCA_013181245.1_ASM1318124v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AWRI1432 -- problematic, suppress (user decision 2026-10-05)		0
+F832490E	GCA_013181305.1_ASM1318130v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AWRI2911 -- problematic, suppress (user decision 2026-10-05)		0
+F84ED380	GCA_013183845.1_ASM1318384v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AWRI935 -- problematic, suppress (user decision 2026-10-05)		0
+F940FAA0	GCA_013183865.1_ASM1318386v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AWRI767 -- problematic, suppress (user decision 2026-10-05)		0
+F2F0C078	GCA_013183875.1_ASM1318387v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AWRI795 -- problematic, suppress (user decision 2026-10-05)		0
+FA95403C	GCA_013183905.1_ASM1318390v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AWRI1430 -- problematic, suppress (user decision 2026-10-05)		0
+F42D596D	GCA_013368685.1_ASM1336868v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae IL-01 IL-01 -- problematic, suppress (user decision 2026-10-05)		0
+F2944E44	GCA_017654775.1_ASM1765477v1	Tetracladium sp. T11_2_10C	Seems to be mix of Basidiomycete and Ascomycete genome FCS-GX purges so much it is too small of genome		0
+FB953FC1	GCA_018606675.1_ASM1860667v1	Malasseziomycetes sp.	Too small/fragmented - funannotate only 13 training models (needs 30)		0
+F8F44FA9	GCA_020975735.1_ASM2097573v1	Ophiocordyceps xuefengensis	Ophiocordyceps xuefengensis HCMA001 -- 23.97Mb assembly, 1986 contigs, N50 12314bp; genuinely 0/1312 dikarya BUSCOs found (tblastn: 0 hits for all 1312 queries, not just fragmented), diamond+exonerate protein evidence also near-empty (10 confirmed alignments from 36,282 input proteins). The few alignments found were 86-100% identity to real fungal proteins, so this is not contamination/misclassification -- assembly is too fragmented to recover intact conserved gene models. funannotate predict failed 5x (Sep 15-17), each retry reusing the same stale zero-hit BUSCO cache from the first Sep 15 run. Confirmed 2026-09-17.		0
+F96F1B1B	GCA_023105745.2_Au3_v3_hapA	Austropuccinia psidii	Austropuccinia psidii Au3-C622-A115012 -- same EVM failure, confirmed Sep 7.		0
+FCAB5F5E	GCA_023347045.1_ASM2334704v1	Chytridiomycetes sp.	preflight_small_fragmented		0
+FCAB5F5E	GCA_023347045.1_ASM2334704v1	Chytridiomycetes sp.	preflight_small_fragmented		0
+F99C5DA3	GCA_023375095.1_ASM2337509v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae DJJ01 -- problematic, suppress (user decision 2026-10-05)		0
+F67871D3	GCA_025383845.1_ASM2538384v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae F -- problematic, suppress (user decision 2026-10-05)		0
+FD6B2C3D	GCA_026108285.1_ASM2610828v1	Diplocarpon coronariae	Diplocarpon coronariae GW01-2013 -- this accession's own deposited assembly is genuinely tiny: 3 contigs, ~87-106kb total (matches ncbi_accessions.csv recorded stats: 106411 bp, N50 77909 -- not a bad download, the local copy is correct). Too small/incomplete to annotate; 0 valid BUSCO predictions, funannotate predict failed. Preflight let it through as 'ok' because it is small (<< 9M min-bp gate) but NOT fragmented (N50 77.9kb > 15kb gate, only 3 contigs << 1000 max-contigs gate) -- verdict requires BOTH gates to trip; no absolute min-bp floor independent of fragmentation exists. Confirmed 2026-09-17.		0
+F4ABBCDF	GCA_026225675.1_ASM2622567v1	Nakaseomyces glabratus	Nakaseomyces glabratus KCTC 13826BP -- flagged low quality at NCBI (user decision 2026-10-05)		0
+FF51C85C	GCA_027595885.1_ASM2759588v1	Globomyces sp. JEL0801	funannotate_too_few_models:19		0
+FF51C85C	GCA_027595885.1_ASM2759588v1	Globomyces sp. JEL0801	funannotate_too_few_models:19		0
+F91F9F0F	GCA_027596065.1_ASM2759606v1	Siphonaria sp. JEL0065	preflight_small_fragmented		0
+F91F9F0F	GCA_027596065.1_ASM2759606v1	Siphonaria sp. JEL0065	preflight_small_fragmented		0
+FEC3C109	GCA_028975445.1_ASM2897544v1	Saccharomyces cerevisiae	S. cerevisiae Y-567 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F7F96FAB	GCA_029267275.1_ASM2926727v1	Schizosaccharomyces sp. A1 LZ-2022	All contigs too small		0
+F30CE997	GCA_029290615.1_ASM2929061v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae CTeuk-1822 -- problematic, suppress (user decision 2026-10-05)		0
+F5C24C15	GCA_029293295.1_ASM2929329v1	Herpotrichiellaceae sp.	Herpotrichiellaceae sp. that is too frgmented -- this is a MAG from lichen		0
+FBE35F8D	GCA_029300775.1_ASM2930077v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae CTeuk-1829 -- problematic, suppress (user decision 2026-10-05)		0
+F0070829	GCA_029301735.1_ASM2930173v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae CTeuk-1741 -- problematic, suppress (user decision 2026-10-05)		0
+FD5F55C1	GCA_029403705.1_ASM2940370v1	Saccharomyces cerevisiae	S. cerevisiae XP -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F8EBF928	GCA_030267465.1_ASM3026746v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae NBRC 1346 -- problematic, suppress (user decision 2026-10-05)		0
+F3A5C26F	GCA_030267525.1_ASM3026752v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae NBRC 2044 -- problematic, suppress (user decision 2026-10-05)		0
+FB011B41	GCA_030267545.1_ASM3026754v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae NBRC 110416 -- problematic, suppress (user decision 2026-10-05)		0
+FEF2E0A9	GCA_030267605.1_ASM3026760v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae NBRC 2375 -- problematic, suppress (user decision 2026-10-05)		0
+FCEF8DFD	GCA_030267645.1_ASM3026764v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae NBRC 2043 -- problematic, suppress (user decision 2026-10-05)		0
+F7650DC2	GCA_038089135.1_TH11141-Guyana-eduloid	Boletus edulis	Too small (500kb)		0
+F0985C92	GCA_038093735.1_JMMU340	Boletus aff. violaceofuscus	Too small/fragmented - funannotate only 1 training model (needs 30)		0
+F3626623	GCA_039790455.1_ASM3979045v1	Saccharomyces cerevisiae	S. cerevisiae Y2805 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+FF892AFF	GCA_040807145.1_ASM4080714v1	Rhizopus stolonifer	preflight_small_fragmented		0
+FE4F29E9	GCA_041722395.1_DLT08-094	Lanmaoa sp. TRTC157169	Too small (114kb)		0
+FEAC34C7	GCA_041722615.1_BTNG35	cf. Tylopilus sp. TRTC175157	Too small/fragmented - funannotate only 3 training models (needs 30)		0
+F37796FF	GCA_047655275.1_ASM4765527v1	Saccharomyces cerevisiae	S. cerevisiae db146 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F8777DC3	GCA_050916155.1_ASM5091615v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae SMY63 -- problematic, suppress (user decision 2026-10-05)		0
+F714CA44	GCA_051107375.1_ASM5110737v1	Nakaseomyces glabratus	Nakaseomyces glabratus MRD-KRBAY -- flagged low quality at NCBI (user decision 2026-10-05)		0
+FDD898D9	GCA_053525345.1_ASM5352534v1	Saccharomyces cerevisiae	S. cerevisiae ASM5352534v1 -- flagged low quality at NCBI (user decision 2026-10-05)		0
+F728A095	GCA_054124115.1_ASM5412411v1	Saccharomyces cerevisiae	Saccharomyces cerevisiae AOP25_D2_surf_bin_9 -- problematic, suppress (user decision 2026-10-05)		0
+F08DEF8A	GCA_054125455.1_ASM5412545v1	Kluyveromyces lactis	preflight_small_fragmented		0
+F5B7DDE6	GCA_055473095.1_ASM5547309v1	Phakopsora pachyrhizi	Phakopsora pachyrhizi GA_Attapulgus_16 -- same rust-genome EVM failure as A. psidii, revisit together.		0
+FEFE9B8E	GCA_055473175.1_ASM5547317v1	Phakopsora pachyrhizi	funannotate_too_few_models:15		0
+F69C1DF6	GCA_055473195.1_ASM5547319v1	Phakopsora pachyrhizi	Phakopsora pachyrhizi GA_Attapulgus_14.4 -- same rust-genome EVM failure as A. psidii, revisit together.		0
+F20C03B1	GCA_055690705.1_ASM5569070v1	Omphalotus olearius	preflight_small_fragmented		0
+F8D3E6E9	GCA_059794315.1_ASM5979431v1	Bulbothrix sp. DP-2024a	Bulbothrix sp. DP-2024a -- 16Mb assembly,  1,189 contigs too framgmented no BUSCO hits. Too few long contigs		0
+F3E8F9AA	GCA_900018355.1_Em_KVL-14-118	Entomophthora muscae	Too small		0
+F09BBBDF	GCA_900178115.1_BB_Souche838_V1	Saccharomyces cerevisiae	Saccharomyces cerevisiae MCN1500_3B -- problematic, suppress (user decision 2026-10-05)		0
+FE35DC17	GCA_902702905.1_Austropuccinia_psidii	Austropuccinia psidii	"Rust genome EVM never completes -- ~65-91% repeat-masked ~1Gb assembly, 260-529K raw gene models overwhelm EVM (""Evidence modeler has failed""). Revisit with a repeat-aware/partitioned EVM strategy."		0
+F0C86779	GCA_910592245.1_Gigaspora_margarita_120-4_pot_B_10_14	Gigaspora margarita	Temp Supress as it too large		0
+F0B78F3F	GCA_943181505.1_UFV02.1	Phakopsora pachyrhizi	Too small (800kb)		0
+F3C41C08	GCA_947343375.1_NCYC1414	Saccharomyces cerevisiae	Saccharomyces cerevisiae NCYC1414 -- problematic, suppress (user decision 2026-10-05)		0
+F627DE0C	GCA_975850065.1_BH_BASALT_bin502_ASM_v1	Pichia awuae	Too Small MAG		0
+F70639FB	GCA_982397245.1_T46-F	Batrachochytrium dendrobatidis	Bad Bd genome - all bacteria		0
+FC15943B	GCA_986280865.1_DAH1008FM	Aspergillus versicolor	Too small should be removed		0
+F195C07F	GCA_986280875.1_DAH1010FM	Paecilomyces variotii	Too short		0
+F7F4E6D4	GCA_986280975.1_DAH1005FM	Lichtheimia ramosa	Too short		0
+F3DBBEFB	GCA_986280995.1_DAH1001FM	Nigrospora sphaerica	Too short		0
+FDD8632A	GCA_986281355.1_DAH1029FM	Aspergillus japonicus	Too short		0
+FCBBE42F	GCA_986281505.1_DAH1036FM	Fusarium keratoplasticum	Too short		0
+F59D580C	GCA_986281615.1_DAH1003FM	Aspergillus caesiellus	Too small should be removed		0
+F75FC3C7	GCA_986281625.1_DAH1041FM	Cladosporium halotolerans	Too short		0
+F6869D93	GCA_986281645.1_DAH1049FM	Talaromyces atroroseus	Too short		0

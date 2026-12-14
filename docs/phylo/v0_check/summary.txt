@@ -1,0 +1,7 @@
+tree: atlas_data/phylo/results/protein/buildtree/fungi_odb10/fasttree/protein-atlas_genus_reps-taxa_1654.fungi_odb10.fasttree.support.treefile
+tips: 1643
+tips not in species: 4
+phyla checked: 12; monophyletic: 9
+classes checked: 30; recall>=0.95: 30
+check4: {'n_target_tips': 3, 'smallest_split_size': 32, 'composition': {'Microsporidia': 29, 'Rozellomycota': 1, 'Aphelidiomycota': 2}}
+internal nodes with support: 1640; median 1.000; fraction >=0.9: 0.922

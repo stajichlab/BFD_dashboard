@@ -1,0 +1,8 @@
+category	hits	introns	genomes	median_span	median_frac_of_intron	frac_ge90
+rRNA	278	153	69	243.5	0.799	0.464
+snoRNA (family name)	246	243	115	98.0	0.453	0.0
+tRNA	238	215	124	74.0	0.075	0.0
+other Rfam ncRNA (Afu_*, ACEA_*, SRP, RNase)	40	40	38	100.0	0.477	0.0
+riboswitch (TPP)	37	37	36	134.0	0.356	0.0
+spliceosomal snRNA	9	9	8	135.0	0.166	0.0
+group I/II intron	8	8	3	284.0	0.389	0.0

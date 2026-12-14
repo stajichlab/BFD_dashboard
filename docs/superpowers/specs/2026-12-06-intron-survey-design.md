@@ -125,6 +125,29 @@ Each phase has a gate. A later phase starts only if the gate passes.
 - Introner survey across the full set: near-identical introns in non-homologous genes within a genome (the reframed Q6). Make no horizontal-transfer claim.
 - Conserved structure (Q5) only for the narrow set of introns that still align but have diverged, with R-scape or similar.
 
+## Phase 2 gate: fixed values (written 2026-12-11, before any classifier run)
+
+This section sets the numbers for Decision 6. The margins below are my choices. No data justify them over other values. Change them only by a new dated section, not by editing this one after results exist.
+
+**Data.** `Fungi_BFD_runs/analysis/intron_survey/2026-12-08/cut/introns_AB.parquet` (1,997 genomes with `status=ok`; Tier A is inside it; Tier B has 1,620 genomes). Use introns with `len >= 132`, at most 100 per genome, chosen by `hash(intron_id)`. A genome with fewer than 20 such introns is dropped from the gate.
+
+**Masking.** The feature window is the 60 nt at 0-based positions 12..71 of the intron. This leaves out the 5' splice region (positions 0..11) and the last 60 nt (3' splice site, polypyrimidine tract, branch-point window). A fixed window length keeps length equal in all classes.
+
+**Classes and nulls.** Real window = 1. Null window = 0, built from the same intron: (a) its reverse complement, (b) a dinucleotide-preserving shuffle (random Eulerian path, fixed first and last base, seed 1). Each real window and its null stay in the same fold. GC and length match by construction.
+
+**Negative control.** Non-intron genomic sequence from the same genomes: for each genome, as many 60-nt windows as there are introns in the gate set, taken from CDS segments of at least 60 nt (strand-corrected, random offset by `hash`), then passed through the same two nulls. I use CDS because intergenic sequence holds promoters, UTRs and repeats (review finding 2). Known limit: CDS carries a strong codon signal, so the control is demanding and may score above the introns. If so, the gate fails by this rule. That outcome would show that this k-mer test cannot separate intron-specific signal from generic genomic structure. It would not show that introns carry no signal.
+
+**Classifier.** Logistic regression (L2, C=1) on k-mer frequencies, k = 1 to 4 (340 features), standardised on the training fold. Evaluation by 5-fold cross-validation with folds grouped by genus. This holds out genus, family and gene at once. Score = AUROC on held-out folds, pooled out-of-fold.
+
+**Gate (all must hold, for both nulls).**
+1. Margin = AUROC(introns) - AUROC(negative control) >= 0.03, and the 2.5th percentile of the margin over 1,000 genus-level bootstrap resamples is above 0.
+2. Tier B agreement: AUROC(Tier B genomes only) - AUROC(all genomes), 95% genus-level bootstrap interval inside -0.03 to +0.03. Tier B is inside the full set, so the two are not independent. The report must say this.
+3. The negative control and the intron run use the same genomes, windows per genome and code.
+
+**If the gate fails:** the encoder is dropped (Decision 6). The report states which condition failed. No threshold is changed afterwards.
+
+**Reported but not gated:** AUROC per phylum (phyla with fewer than 10 genomes are listed as not conclusive), AUROC of the same classifier on masked windows with k = 1 to 2 only, and the weights of the top 20 k-mers.
+
 ## Non-goals
 - No claim about regulation from sequence alone. Regulatory elements (Q3) get motif enrichment at most.
 - No horizontal-transfer claim.
