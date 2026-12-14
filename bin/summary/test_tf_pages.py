@@ -38,7 +38,7 @@ def _read(name):
 
 def test_navbar_has_tf_pages_after_explore():
     cfg = yaml.safe_load(_read("_quarto.yml"))
-    items = cfg["website"]["navbar"]["left"]
+    items = [i for i in cfg["website"]["navbar"]["left"] if "href" in i]   # menus have no href of their own
     hrefs = [i["href"] for i in items]
     start = hrefs.index("12_explore.qmd")
     assert hrefs[start + 1:start + 5] == list(PAGES)

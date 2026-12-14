@@ -1,0 +1,42 @@
+---
+title: "Genome duplication: clades"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import single, flat_table, say
+```
+
+Each ridge or row is the **genome-weighted mean** of the per-genome histograms of a clade. Each genome counts once. The histogram has 70 log-spaced bins from dS 0.005 to 2.5. Here only the part below 1.5 is drawn, and each clade is scaled within that part. The share of nodes above 1.5 is in the composition figure on the [overview](18_wgd_overview.qmd).
+
+Genomes in the means: representatives of species, no hybrids, no sampled giant families, at least 200 histogram nodes. A clade needs at least 5 such genomes for a table row and at least 10 (class) or 15 (order) for a figure.
+
+Read the shape, not the height. A low, flat ridge means that few nodes lie in the readable range. A rise at the right edge is the start of the saturated range, where yn00 reads low. It is not a recent event.
+
+## Classes
+
+```{python}
+single("W01_ridgeline_class", "Node-dS distribution by class, dS 0.005 to 1.5.", "wgd", "85%")
+```
+
+## Orders
+
+```{python}
+single("W03_heatmap_order", "Node-dS distribution by order (heat map; rows sum to 1).", "wgd", "85%")
+```
+
+```{python}
+single("W02_ridgeline_order", "Node-dS distribution by order, dS 0.005 to 1.5.", "wgd", "85%")
+```
+
+## Tables
+
+```{python}
+say("### Class")
+flat_table("wgd_clade_summary_class", "wgd")
+say("### Order")
+flat_table("wgd_clade_summary_order", "wgd")
+```
+
+The per-bin means are in `tables/wgd/wgd_clade_hist_class.tsv` and `wgd_clade_hist_order.tsv`. The columns of the summary tables are mean shares per genome: `Z` is dS = 0 (identical copies and zero-dS nodes), `H` is 0 to 0.05, `Y` is 0.05 to 0.3, `MID` is 0.3 to 1.5, `OLD` is 1.5 to 2.5, `BEYOND` is no usable dS.

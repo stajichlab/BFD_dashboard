@@ -1,0 +1,15 @@
+---
+title: "Introns: ncRNA scan (Rfam)"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report, report_figure
+```
+
+The report from 2026-12-11, shown unchanged. A hit is a candidate only. The control is a dinucleotide-shuffled copy of each intron, which is a weak null. Rfam family links point to rfam.org.
+
+```{python}
+report("ncrna/ncrna_report", folder="intron_survey/2026-12-11")
+```

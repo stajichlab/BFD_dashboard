@@ -10,38 +10,80 @@ website:
     left:
       - href: index.qmd
         text: Overview
-      - href: 01_gene_content.qmd
-        text: Gene content
-      - href: 02_domains.qmd
-        text: Domains
-      - href: 03_localization.qmd
-        text: Localization
-      - href: 04_phylum_patterns.qmd
-        text: Phylum patterns
-      - href: 05_functional_domains.qmd
-        text: Functional areas
-      - href: 07_gene_structure.qmd
-        text: Gene structure
-      - href: 08_composition.qmd
-        text: Composition
-      - href: 09_comparisons.qmd
-        text: Comparisons
-      - href: 10_ordination.qmd
-        text: Ordination
-      - href: 11_gallery.qmd
-        text: Gallery
-      - href: 12_explore.qmd
-        text: Explore
-      - href: 13_tf_landscape.qmd
-        text: TF landscape
-      - href: 14_tf_contrasts.qmd
-        text: TF claims
-      - href: 15_tf_orthologs.qmd
-        text: TF orthologs
-      - href: 16_tf_expansions.qmd
-        text: TF expansions
+      - text: Genes and genomes
+        menu:
+          - href: 01_gene_content.qmd
+            text: Gene content
+          - href: 07_gene_structure.qmd
+            text: Gene structure
+          - href: 08_composition.qmd
+            text: Composition
+      - text: Protein function
+        menu:
+          - href: 02_domains.qmd
+            text: Domains
+          - href: 03_localization.qmd
+            text: Localization
+          - href: 05_functional_domains.qmd
+            text: Functional areas
+      - text: Clades
+        menu:
+          - href: 04_phylum_patterns.qmd
+            text: Phylum patterns
+          - href: 09_comparisons.qmd
+            text: Comparisons
+          - href: 10_ordination.qmd
+            text: Ordination
+      - text: Transcription factors
+        menu:
+          - href: 13_tf_landscape.qmd
+            text: TF landscape
+          - href: 14_tf_contrasts.qmd
+            text: TF claims
+          - href: 15_tf_orthologs.qmd
+            text: TF orthologs
+          - href: 16_tf_expansions.qmd
+            text: TF expansions
       - href: 17_ecology.qmd
         text: Ecology
+      - text: Browse
+        menu:
+          - href: 11_gallery.qmd
+            text: Gallery
+          - href: 12_explore.qmd
+            text: Explore
+      - text: Duplication
+        menu:
+          - href: 18_wgd_overview.qmd
+            text: Overview
+          - href: 19_wgd_clades.qmd
+            text: Clades
+          - href: 20_wgd_genome.qmd
+            text: Genome picker
+          - href: 21_wgd_paralogs.qmd
+            text: Paralogs
+          - href: 22_wgd_notes.qmd
+            text: Notes and limits
+      - text: Introns
+        menu:
+          - href: 23_intron_status.qmd
+            text: Status and plan
+          - href: 24_intron_composition.qmd
+            text: Composition
+          - href: 25_intron_signals.qmd
+            text: Splice sites and branch point
+          - href: 26_intron_introners.qmd
+            text: Introner candidates
+          - href: 27_intron_trends.qmd
+            text: Length and composition trends
+          - href: 28_intron_motifs_splicing.qmd
+            text: Motifs and splicing
+          - href: 29_intron_ncrna.qmd
+            text: ncRNA scan
+          - href: 30_intron_gate.qmd
+            text: Phase 2 gate
+          - href: 31_intron_orthology.qmd
+            text: Orthology and intronfate
       - href: 06_data_notes.qmd
         text: Data and methods
 format:

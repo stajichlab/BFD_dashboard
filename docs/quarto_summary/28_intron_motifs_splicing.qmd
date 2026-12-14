@@ -1,0 +1,23 @@
+---
+title: "Introns: motifs and splicing patterns"
+---
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+from _helpers import report, report_figure
+```
+
+Two reports from 2026-12-11, shown unchanged. The motif search is de novo (6-mers) and is tested against position and reverse-complement controls. Phyla with fewer than 10 genomes were not analysed.
+
+## De novo motif search
+
+```{python}
+report("motifs_report", folder="intron_survey/2026-12-11")
+```
+
+## Splice placement and length by position
+
+```{python}
+report("splicing_report", folder="intron_survey/2026-12-11")
+```

@@ -1,0 +1,49 @@
+---
+title: "Genome duplication: notes and limits"
+---
+
+## Data
+
+| Table | Rows | One row is |
+|---|---|---|
+| `wgd.ks` | 26,186,030 | a sampled gene pair |
+| `wgd.ks.nodes` | 29,123,914 | a node of a family tree (`tree` or `identical`) |
+| `wgd.ks.summary` | 7,389 | a genome |
+
+The tables are in `Fungi_BFD_runs/tables/`. They were built on 2026-11-21 and published on 2026-12-10. The dashboard reads them through the views `wgd_ks`, `wgd_ks_nodes` and `wgd_ks_summary` in the local `BFD.duckdb`. The method is in `docs/PARALOGOSCOPE_DNDS_ESTIMATOR.md` of the Fungi_BFD repository.
+
+## Method in short
+
+1. Gene families come from `wgd dmd`. Genes with a byte-identical coding sequence are collapsed.
+2. A neighbour-joining tree on protein identity gives the copy events (nodes).
+3. Each node has up to 5 sampled pairs (up to 20 draws). dS comes from yn00 (Yang and Nielsen 2000). The gates are dS at most 2.5 and at least 30 codons.
+4. The node value is the mean dS of its valid pairs.
+
+## Rules used on these pages
+
+- Nodes of giant families (`giant_family = 1`) are left out of every dS shape. Only *Jimgerdemannia lactiflua* OSC162217 has them (5 families). Their node dS reads 7 to 25% high in two tests. The genome shows a flag in the picker.
+- dS = 0 is not a histogram bin. Identical groups and tree nodes with a mean dS of 0 are counted apart. The two are joined as `Z` in the shares.
+- The histogram has 70 log-spaced bins from 0.005 to 2.5. Edges are `exp(linspace(ln 0.005, ln 2.5, 71))`. A node with dS below 0.005 is counted in `n_below_floor`, not in a bin. A node with dS of exactly 2.5 is in the last bin.
+- Clade means use representatives of species, no hybrids, no sampled giant families, and at least 200 histogram nodes. The cut of 200 comes from the exploration report, where it was the minimum for mixture fits. It was not tuned for this display. These choices are assumptions of this page, not results.
+- The dS range above 1.5 is shaded or left out of shape plots.
+- 97 genomes have fewer than 100 kept pairs, and 2 have fewer than 10. Their shapes are not reliable. They carry the flag `weak` in the picker.
+
+## Checks
+
+The build script writes `tables/wgd/wgd_checks.tsv`. It tests, for every genome, that the histogram counts, the nodes below the floor and the nodes above the ceiling add up to the nodes with dS above 0 in the summary counts, and that each node is counted once. The build stops if a check fails. The histograms were also compared with the precomputed pilot file `ds_hist.tsv.gz` for all genomes. They agree, once its clipping of values below 0.005 into the first bin is taken into account.
+
+## Build
+
+Run from the repository root on the HPCC. The script reads the local `db/BFD.duckdb`.
+
+```
+python3.12 bin/summary/build_wgd.py --out <summary figures dir>
+```
+
+It writes `figures/wgd/`, `tables/wgd/` (including `wgd_hist.json`, used by the picker) and nothing else. Package them with `workflows/release_site_assets.sh` as for the other pages. `workflows/summary_figures.sh` runs it after `make_figures.py`.
+
+## Not shown
+
+- Individual nodes and gene pairs. Values per node are noisy.
+- dS above 1.5 as a position.
+- Old whole-genome duplications. The data cannot detect them.
