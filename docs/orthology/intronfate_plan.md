@@ -56,3 +56,12 @@ Rules for the non-Ascomycota set, written before any result was viewed:
 - Aligner, intronfate methods (`-m dollo,mp,counts`), the 200-position rule per tip, and the tier rule (rho >= 0.8) are unchanged.
 - Reported: tips interpreted per subphylum, tier agreement, and the share of families with a member in each subphylum. If `make_families.py` takes its species set from the OrthoFinder results and not from the proteome folder, the family counts will show it, and I will state it.
 - Success is not assumed. If the early-diverging lineages still fall below 200 observable shared positions, that is the result.
+
+## Result of the non-Ascomycota run (2026-12-13, job 33009473, 6 min 42 s)
+Report: `intronfate_nonasco67_report.md`. The rules above were not changed after the results were viewed.
+- Families (MIN 17, 67 species): tier B 85 (1,746 sequences), tier C 374 (7,008 sequences). Tier A is empty. Positions: 2,848 (B) and 10,434 (C).
+- Tier agreement (rule rho >= 0.8): per-branch losses rho 0.826 over 133 branches (met). Terminal branches rho 0.800.
+- Interpreted tips (>= 200 observable shared positions): 41 of 65 in tier B, 38 of 66 in tier C. Newly interpreted lineages, against the 98-genome run: Glomeromycotina (4 tips), Mucoromycotina (4), Mortierellomycotina (4), Chytridiomycotina (4 in tier B only), Neocallimastigomycotina (3, tier B only), Basidiobolomycotina and Calcarisporiellomycotina (1 each), Zoopagomycotina (3, tier C).
+- Still not interpreted in either tier: Aphelidiomycotina, Entomophthoromycota, Microsporidia, Rozellomycota, Olpidiomycota, most Blastocladiomycota and Kickxellomycota, Monoblepharomycota (tier C).
+- Median retention of shared positions among interpreted tips: 0.389 (B), 0.449 (C). Glomeromycotina is highest (0.533 B, 0.764 C). Ustilaginomycotina (0.049 B, 0.084 C) and Kickxellomycotina (0.046 C) are lowest. Retention is lowered by missed introns, so it is not an intron-density estimate.
+- Not tested: the cause of the low Ustilaginomycotina value. The training class cannot be separated from lineage.
