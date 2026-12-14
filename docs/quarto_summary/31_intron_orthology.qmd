@@ -8,26 +8,33 @@ sys.path.insert(0, ".")
 from _helpers import report
 ```
 
-Intron gain and loss was scored on ortholog families with [intronfate](https://github.com/hyphaltip/intronfate) (Dollo, parsimony and counts). Orthology came from OrthoFinder 3.2, run in a public container (`ghcr.io/hyphaltip/orthofinder_container:3.2`). Two genome sets were used: a core of 64 genomes (one per class, from Tier A) and an extended core of 98 genomes (at least 4 genomes in each non-Ascomycota subphylum, plus two Antarctic Ascomycota genomes). The tree is the candidate genus tree pruned to each set. It is not a reference tree, and Dollo counts depend on the root.
+Intron gain and loss was scored on ortholog families with [intronfate](https://github.com/hyphaltip/intronfate) (Dollo, parsimony and counts). Orthology came from OrthoFinder 3.2, run in a public container (`ghcr.io/hyphaltip/orthofinder_container:3.2`). Three genome sets were used: a core of 64 genomes (one per class, from Tier A), an extended core of 98 genomes (at least 4 genomes in each non-Ascomycota subphylum, plus two Antarctic Ascomycota genomes), and the 67 non-Ascomycota genomes of the 98-genome set, analysed alone with families defined inside that subset. The tree is the candidate genus tree pruned to each set. It is not a reference tree, and Dollo counts depend on the root.
 
 ## Summary
 
-| | 64 genomes | 98 genomes |
-|---|---|---|
-| OrthoFinder run | 1 h 19 min | 3 h 3 min (whole chain, 16.4 GB peak) |
-| Tier B families (positions) | 342 (5,018) | 151 (3,230) |
-| Tier C families (positions) | 3,213 (39,363) | 1,973 (32,033) |
-| Tier agreement, per-branch losses (rule: rho ≥ 0.8) | 0.797, not met | 0.866, met |
-| Ascomycota share of sequences, tier B / C | 83.3% / 97.8% | 76.9% / 88.7% |
-| Tips with at least 200 observable shared positions, tier B / C | 54 of 64 / 46 of 64 | 48 of 97 / 52 of 79 |
+| | 64 genomes | 98 genomes | 67 non-Ascomycota |
+|---|---|---|---|
+| OrthoFinder run | 1 h 19 min | 3 h 3 min (whole chain, 16.4 GB peak) | none (98-genome orthogroups reused; 6 min 42 s) |
+| Tier B families (positions) | 342 (5,018) | 151 (3,230) | 85 (2,848) |
+| Tier C families (positions) | 3,213 (39,363) | 1,973 (32,033) | 374 (10,434) |
+| Tier agreement, per-branch losses (rule: rho ≥ 0.8) | 0.797, not met | 0.866, met | 0.826, met |
+| Ascomycota share of sequences, tier B / C | 83.3% / 97.8% | 76.9% / 88.7% | 0% |
+| Tips with at least 200 observable shared positions, tier B / C | 54 of 64 / 46 of 64 | 48 of 97 / 52 of 79 | 41 of 65 / 38 of 66 |
 
-The two sets use different family minimums (16 and 25 species), so family counts are not comparable. No family is single-copy in all species (tier A is empty in both runs).
+The sets use different family minimums (16, 25 and 17 species), so family counts are not comparable. No family is single-copy in all species (tier A is empty in both runs).
 
 - Most positions are singletons (63% to 73%). A singleton cannot be told apart from an annotation error or a lineage-specific gain.
 - The extension to 98 genomes did not give enough observable positions in the early-diverging lineages. Chytrid, Blastocladio-, Glomero-, Mucoro-, Mortierello-, Neocallimastigo- and Microsporidia tips stay below 200.
+- **Non-Ascomycota set.** Defining families inside the 67 non-Ascomycota genomes (minimum 17 species) makes more early-diverging tips interpretable: Glomeromycotina, Mucoromycotina and Mortierellomycotina (4 tips each, both tiers), Chytridiomycotina (tier B), Neocallimastigomycotina (tier B), Zoopagomycotina (tier C). Aphelidiomycotina, Entomophthoromycota, Microsporidia, Rozellomycota, Olpidiomycota and most Blastocladiomycota and Kickxellomycota stay below 200 observable positions. Retention is highest in Glomeromycotina and lowest in Ustilaginomycotina and Kickxellomycotina. The cause of the low values was not tested.
 - A missed intron looks like a loss. No per-intron junction support exists yet.
 - Training class and lineage are confounded (Kruskal p 0.12 to 0.24).
 - A correction: the first 64-genome report gave a per-tip tier correlation of 0.257. The script had paired tiers by row position. The value by tip is 0.828.
+
+## 67 non-Ascomycota genomes
+
+```{python}
+report("intronfate_nonasco67_report", folder="orthology")
+```
 
 ## 98 genomes
 
@@ -39,6 +46,14 @@ report("intronfate_core98_report", folder="orthology")
 
 ```{python}
 report("intronfate_core64_report", folder="orthology")
+```
+
+## Transcript support for introns (first stage)
+
+Transcript alignments from the annotation pipeline exist for only 12 of the 98 core genomes. The report states what the support share does and does not mean.
+
+```{python}
+report("junction_support_core98_report", folder="orthology")
 ```
 
 ## Plan, rules and addendum

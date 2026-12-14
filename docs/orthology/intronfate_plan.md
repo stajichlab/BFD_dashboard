@@ -45,3 +45,28 @@ Report: `intronfate_core98_report.md`. Rules were not changed after the results 
 
 ## Correction (2026-12-12)
 The 64-genome report gave "per-tip retention, tier B against tier C: rho 0.257". The script paired the two tiers by row position, not by tip. The tips had different order in each tier. With pairing by tip the value is rho 0.828 over 64 tips. `intronfate_summary.py` is fixed and `intronfate_core64_report.md` is regenerated. The other numbers did not change.
+
+## Addendum 2026-12-13: owner decisions and the non-Ascomycota family set
+Owner decisions (2026-12-13): (1) keep the candidate genus tree for now, as a provisional tree; (2) fix the root to Microsporidia + Rozellomycota (the pruned trees already have this root: the root splits Microsporidia and Rozellomycota, 5 tips in the 98-genome tree, from the other 93); (3) chase the lineages with too few observable positions; (4) build per-intron junction support; (5) run a 1,800-genome `--assign` test; (6) the Antarctic genome of interest is *Antarctolithica*, so *Antarctomyces pellizariae* (F4ABCCAB) is dropped from later sets (it stays in the finished 98-genome run); (7) supply the species tree to OrthoFinder (`-s`) in later runs when a rooted tree exists for the tips.
+
+Rules for the non-Ascomycota set, written before any result was viewed:
+- Set: the 67 non-Ascomycota genomes of `core_set_v2.tsv` (`core_set_nonasco.tsv`). No new OrthoFinder run. Orthogroups and HOGs come from the 98-genome run (`Results_core98`).
+- Families: `bin/orthology/make_families_subset.py` (the same rules as intronfate's `make_families.py`, applied after each orthogroup and HOG is restricted to the 67 species; the first job failed because `make_families.py` reads every species of the run, so it was not usable for a subset) with MIN 17 (a quarter of 67), tiers B and C. Tiers A and D are expected empty. Proteomes are the original files.
+- Tree: `nonasco67_candidate_pruned.nwk`, the candidate tree pruned to the 67 tips, same root.
+- Aligner, intronfate methods (`-m dollo,mp,counts`), the 200-position rule per tip, and the tier rule (rho >= 0.8) are unchanged.
+- Reported: tips interpreted per subphylum, tier agreement, and the share of families with a member in each subphylum. If `make_families.py` takes its species set from the OrthoFinder results and not from the proteome folder, the family counts will show it, and I will state it.
+- Success is not assumed. If the early-diverging lineages still fall below 200 observable shared positions, that is the result.
+
+## Result of the non-Ascomycota run (2026-12-13, job 33009473, 6 min 42 s)
+Report: `intronfate_nonasco67_report.md`. The rules above were not changed after the results were viewed.
+- Families (MIN 17, 67 species): tier B 85 (1,746 sequences), tier C 374 (7,008 sequences). Tier A is empty. Positions: 2,848 (B) and 10,434 (C).
+- Tier agreement (rule rho >= 0.8): per-branch losses rho 0.826 over 133 branches (met). Terminal branches rho 0.800.
+- Interpreted tips (>= 200 observable shared positions): 41 of 65 in tier B, 38 of 66 in tier C. Newly interpreted lineages, against the 98-genome run: Glomeromycotina (4 tips), Mucoromycotina (4), Mortierellomycotina (4), Chytridiomycotina (4 in tier B only), Neocallimastigomycotina (3, tier B only), Basidiobolomycotina and Calcarisporiellomycotina (1 each), Zoopagomycotina (3, tier C).
+- Still not interpreted in either tier: Aphelidiomycotina, Entomophthoromycota, Microsporidia, Rozellomycota, Olpidiomycota, most Blastocladiomycota and Kickxellomycota, Monoblepharomycota (tier C).
+- Median retention of shared positions among interpreted tips: 0.389 (B), 0.449 (C). Glomeromycotina is highest (0.533 B, 0.764 C). Ustilaginomycotina (0.049 B, 0.084 C) and Kickxellomycotina (0.046 C) are lowest. Retention is lowered by missed introns, so it is not an intron-density estimate.
+- Not tested: the cause of the low Ustilaginomycotina value. The training class cannot be separated from lineage.
+
+## Addendum 2026-12-13 (2): per-intron transcript support (Task 6, first stage)
+Written before the result was viewed. Evidence: the Trinity genome-guided transcript alignments (GMAP, `transcript.alignments.gff3`) kept in `genome_annotation_training/<out>/training/`. Rule: a coding intron of the final annotation is supported when a transcript junction has the same sequence, strand, start and end. Reported per genome: has evidence or not, share of introns supported, share of multi-exon genes with every intron supported, and the same for the proteins in tier B and C families of the 98-genome run. A genome with no evidence file is "no data". The transcripts were also given to the gene predictor, so support is agreement with the evidence and not an independent test. The second stage (intronfate rerun on supported introns only) is not done and needs its own rule.
+
+Result (job 33017250, 51 s): the alignment file exists for 12 of 98 core genomes (2 Ascomycota, 4 Basidiomycota, 2 Blastocladiomycota, 1 each of Chytridiomycota, Glomeromycota, Kickxellomycota, Mortierellomycota). Pooled, 124,026 of 385,742 coding introns (32.2%) match a transcript junction exactly; per genome 4.8% to 47.1%. Of the introns in tier B and C family proteins, 32.4% and 29.1% match. The other 86 genomes have no data. Report: `junction_support_core98_report.md`. A species-name match finds a Trinity file in `rnaseq_data/` for 89 of 98 genomes. Aligning those (minimap2 splice mode or GMAP) would extend coverage and is the proposed stage 2; it is not started.

@@ -28,8 +28,8 @@ This section reports the intron survey of the BFD genomes. The design is in `doc
 | 1 | Placement, phase and length by intron position | Done for Tier A | [Motifs and splicing](28_intron_motifs_splicing.qmd) |
 | 1 | Introner clustering, shuffled null and host-gene filter | Done for 40 Tier A genomes | [Introners](26_intron_introners.qmd) |
 | 1 | In-frame stop codons in short introns | Not done | |
-| 1 | Per-intron validation set (junction support) | Not started | |
-| 1 | intronfate: gain and loss | Done on 64 and 98 genomes (tiers B and C), candidate tree. Early-diverging lineages lack data. | [Orthology](31_intron_orthology.qmd) |
+| 1 | Per-intron validation set (junction support) | First stage done: transcript alignments exist for 12 of 98 core genomes; 32% of their coding introns match a transcript junction. Not independent of the annotation. | [Orthology](31_intron_orthology.qmd) |
+| 1 | intronfate: gain and loss | Done on 64 genomes, 98 genomes and 67 non-Ascomycota genomes (tiers B and C), candidate tree. Some early-diverging lineages still lack data. | [Orthology](31_intron_orthology.qmd) |
 | 2 | k-mer classifier and negative control (gate) | **Run. Gate failed.** | [Gate](30_intron_gate.qmd) |
 | 2 | Encoder or transformer model | **Dropped by the gate rule. Not built.** | [Gate](30_intron_gate.qmd) |
 | 3 | Known ncRNA families in introns (Infernal, Rfam 14.5) | Done for 219,472 Tier A introns | [ncRNA](29_intron_ncrna.qmd) |
@@ -45,7 +45,7 @@ Each statement is limited to the sample and is a screening result.
 - **Branch-point motif, de novo.** The 3' end gives CTAAC-type 6-mers in Ascomycota and CTGAC-type 6-mers in Basidiomycota. No 6-mer passes in Glomeromycota or Microsporidia. The 5' interior search finds no 6-mer in any phylum with 10 or more genomes.
 - **Splice placement.** Phase 0 is the most frequent phase in every phylum. First introns are not longer than later ones, except in Mortierellomycota.
 - **ncRNA.** 887 Rfam hits and 0 shuffled-control hits in 219,472 introns. Many rRNA hits cover most of the intron and look like gene-model artefacts. snoRNA and tRNA hits are candidates only. The shuffle is a weak null.
-- **Gain and loss (intronfate).** Tier B and C agree on per-branch losses at rho 0.866 on 98 genomes (0.797 on 64). Sequences are still 77% to 89% Ascomycota, and most non-Ascomycota, non-Basidiomycota tips have too few observable positions to interpret. See [Orthology](31_intron_orthology.qmd).
+- **Gain and loss (intronfate).** Tier B and C agree on per-branch losses at rho 0.866 on 98 genomes (0.797 on 64). Sequences are still 77% to 89% Ascomycota in the 98-genome set. A separate analysis of the 67 non-Ascomycota genomes (tier agreement rho 0.826) makes Glomeromycotina, Mucoromycotina, Mortierellomycotina and some other lineages interpretable. Microsporidia, Rozellomycota, Aphelidiomycotina and Entomophthoromycota still have too few observable positions. See [Orthology](31_intron_orthology.qmd).
 - **Introners.** Real introns form more candidate families than shuffled introns (about 4.3 and 7.8 times by share in families, two 20-genome sets). Shuffled introns also form families, and most host-diverse families fall within the null range. Mobility was not tested.
 
 ## Where the encoder idea stands
@@ -54,7 +54,7 @@ The Phase 2 gate was run on 2026-12-11. Both nulls failed condition 1: the k-mer
 
 ## Next steps, in order
 
-1. **Per-intron validation.** Build the junction-support set (Task 6) and repeat the Tier B comparison on supported introns.
+1. **Per-intron validation.** Align the cached Trinity transcripts of the other core genomes, then repeat the tier comparison on supported introns.
 2. **Choose the reference tree.** The intronfate and phylogenetic results use a candidate tree. They wait for a tree chosen by the owner.
 3. **Follow up candidate ncRNAs and host-unknown introner families.** Both are unresolved.
 
