@@ -165,3 +165,31 @@ This section sets the numbers for Decision 6. The margins below are my choices. 
 - Are UTR introns absent from `gene_introns`?
 - Does the paper need the encoder, or do Phases 1 and 3 answer the question?
 - The 7 genomes without gene models that the audit did not explain (3 no folder, 3 no predict results, 1 predicted but missing from tables).
+
+## Phase 2 gate follow-ups: fixed rules (written 2026-12-14, before any follow-up run)
+
+This section covers the five open items in the gate report (`docs/intron_survey/2026-12-11/phase2_gate_report.md`, "Not done / limits"). Nothing here reverses the Phase 2 result. The gate was fixed with the CDS control (section "Phase 2 gate: fixed values") and it failed. The encoder stays dropped. A new gate would need a new dated section and the owner's decision. All follow-up outputs are descriptive and labelled so. No threshold below is justified by data. Change a rule only by a new dated section.
+
+**Data.** The 1,984 genomes, the intron windows and the CDS windows of the gate (`gate_windows.parquet`, positions 12..71 of the intron). Same classifier (logistic regression, L2, C=1, k = 1 to 4, standardised), same 5-fold CV grouped by genus, same nulls (reverse complement; dinucleotide shuffle with seed 1), same genus-level bootstrap (1,000 resamples, seed 1). Code for the follow-ups is new (`bin/gate_followup_*.py`); gate scripts are not edited.
+
+**F5. The 13 dropped genomes.** List every genome of the 1,997 in `genomes_AB.tsv` that is not in the gate windows. For each, count its introns with `len >= 132`. Report the reason (fewer than 20 such introns, or other: state which).
+
+**F2. Strand asymmetry: uniform composition skew or localized tract.** Define S = ((C + T) - (G + A)) / 60 for each 60-nt window. Reverse complement flips the sign of S.
+- Report AUROC of S alone (intron against reverse complement), AUROC of the k = 1 model alone, and the same two for CDS windows.
+- Report mean S in six consecutive 10-nt blocks of the window, for introns and for CDS.
+- Reading rule: **uniform composition skew** if AUROC(S alone) explains at least 90% of the excess of the k = 1 model over 0.5, and the six block means have the same sign with max/min ratio below 2. **Localized** if the block means change sign or the ratio is 2 or more. Otherwise **mixed**. A window at 12..71 lies on the 5' side. The polypyrimidine tract lies in the masked 3' end. A localized signal inside this window would therefore not be that tract.
+
+**F3. Phyla at or below 0.5.** For Microsporidia, Glomeromycota, Mucoromycota and, as reference, Ascomycota (reverse complement null):
+- Report genomes, genera, windows, mean window GC, mean S, and the share of genomes with mean S above 0.
+- Train and test inside the phylum (5-fold CV grouped by genus, same classifier) and report AUROC with a genus-level bootstrap interval. A phylum with fewer than 5 genera is listed as not conclusive.
+- Reading rule: within-phylum AUROC with interval above 0.5 means the pooled model points the wrong way for this phylum, but a signal exists. An interval that contains 0.5 means no recoverable signal in these windows. Both outcomes are reported without a further claim about cause.
+
+**F4. Signals inside the masked regions (positive control, not a gate).** For the same intron identifiers as the gate windows, build two new windows: 5' window = positions 0..59 (includes the 5' splice site), 3' window = the last 60 nt (includes the branch-point window, the polypyrimidine tract and the 3' splice site). Run both nulls as in the gate. Report AUROC and the top 20 k-mer weights. Reading rule: the masked region carries signal that the interior lacks if AUROC(masked window) minus AUROC(interior window) has a bootstrap interval above 0. Expected result: yes, because splice sites are known signals. This control shows that the classifier can detect a known signal. It does not test a new one.
+
+**F1. Intergenic negative control (changes a stated non-goal).** The non-goal "No use of intergenic sequence as a null" is lifted for this follow-up only, because the gate report asks for an alternative control. The reason for the original exclusion stands: intergenic sequence holds promoters, UTRs and repeats, so it is a harder control for some questions and an easier one for others.
+- Windows: 60-nt windows that lie wholly in a gap between gene models (any strand; `gene_info` coordinates) and at least 200 nt from any gene on the same scaffold. Per genome, the number of windows equals the number of intron windows of that genome in the gate. Choose the gap and offset by `hash` of (genome, scaffold, window index). Assign the strand by `hash` (random), so the strand carries no information.
+- Consequence: the reverse-complement null is symmetric for these windows and the expected AUROC is 0.5 by construction. Report it as a check of the code, not as a result. The dinucleotide-shuffle null is the informative one.
+- Report AUROC (dinucleotide shuffle) for intergenic, CDS and intron windows, and the margin intron minus intergenic with its genus-level bootstrap interval. Label it "not a gate". A positive margin does not change the Phase 2 outcome.
+- Genomes without enough gaps are dropped from this control only. List them.
+
+**Outputs.** `docs/intron_survey/2026-12-14/gate_followup_report.md` and tables beside it. The report states every deviation from this section.
