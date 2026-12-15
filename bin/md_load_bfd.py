@@ -48,7 +48,7 @@ DEFAULT_COMMENTS = {
     "telomere_tracts": "One row per telomeric repeat tract: scaffold, end (5'/3'), strand, monomer, repeat count, length, coordinates, whether terminal, distance to scaffold end, sequence. Keys ASMID, LOCUSTAG.",
     "aa_freq": "Proteome amino-acid composition: one row per genome x amino acid, frequency = fraction of all residues. " + _G,
     "codon_freq": "Codon usage: one row per genome x codon, frequency = fraction of all codons in CDS. " + _G,
-    "wgd_ks_summary": "Paralog Ks summary per genome: pair/family/node counts, hybrid flag, identical-copy groups. " + _G,
+    "wgd_ks_summary": 'Paralogoscope summary per genome: pair/family/node counts, hybrid flag, identical-copy groups, and giant_sampled / n_giant_families / giant_pairs_aligned_share for genomes with sampled giant families. One genome (genetic code 26, Pachysolen tannophilus) has no row.' + _G,
     # gene models
     "gene_info": "One row per gene: coordinates (chrom, start, end, strand) and gene_type. LOCUSTAG joins species.",
     "gene_transcripts": "One row per transcript: gene_id, coordinates, partial flag, start/stop codon presence, CDS length, md5. " + _ID,
@@ -74,8 +74,8 @@ DEFAULT_COMMENTS = {
     "idp": "Intrinsically disordered regions: one row per region with start, end, length, mean disorder score. " + _G,
     "idp_summary": "Per-protein disorder summary: disordered residues, IDP_fraction, protein length. " + _G,
     # paralogs / WGD
-    "wgd_ks": "Paralog pair Ks estimates (wgd): family, genes, dN, dS, dN/dS, alignment stats. dS is the synonymous divergence used for WGD peaks. " + _G,
-    "wgd_ks_nodes": "wgd gene-family tree nodes: pair counts, pass/sample flags, mean/min/max dS, mean identity. " + _G,
+    "wgd_ks": 'Paralog pair dS from paralogoscope (wgd). One row is a sampled gene pair: at most 5 gated pairs per family-tree node. dS, dN and dN/dS are from yn00 (kaks tool) for every row; the optional codeml second pass was not used for these tables. Gates: dS <= 2.5 and >= 30 codons. Genes with identical CDS are collapsed (status identical, dS 0). giant_family = 1 marks pairs from families run with K random partners per gene; their dS reads 7 to 25% high, so leave them out of dS shape plots. yn00 reads low above dS about 0.5 and saturates near 2: do not read dS above about 1.5 as a position. A dS peak is not proof of a WGD.' + _G,
+    "wgd_ks_nodes": 'Paralogoscope gene-family tree nodes (kind = tree or identical): pair counts, n_valid, mean/min/max dS (yn00), mean identity. A node holds at most 5 sampled pairs, so single-node dS is noisy. giant_family = 1 nodes come from sampled giant families (dS reads high); filter giant_family = 0 for shape plots.' + _G,
     # SwissProt
     "swissprot_best": "Best SwissProt DIAMOND hit per protein, with subject annotation: accession, protein name, % identity/coverage x10 (divide by 10), bitscore, -log10 e-value. " + _G,
     "swissprot_hits": "All ranked SwissProt DIAMOND hits per protein (rk = rank). pident/qcov/scov stored x10. Join sp_id to swissprot_subject. " + _G,
