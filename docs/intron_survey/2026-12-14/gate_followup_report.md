@@ -31,7 +31,7 @@ Within-phylum model (trained and tested inside the phylum, reverse complement nu
 | Mucoromycota | 80 | 40 | 7,887 | 0.342 | -0.026 | 33% | 0.601 (0.578-0.625) | 0.510 |
 | Ascomycota (reference) | 1,146 | 361 | 113,108 | 0.467 | +0.098 | 83% | 0.747 (0.732-0.762) | 0.742 |
 
-Reading by the fixed rule: all three intervals are above 0.5. A signal exists inside each phylum. The pooled model points the wrong way, or not at all, because it learned its weights mostly from Ascomycota and Basidiomycota. Descriptive link: in Microsporidia and Mucoromycota the mean strand skew S is negative (purine-rich on the intron strand), the reverse of Ascomycota. This fits a below-0.5 pooled AUROC. Whether the skew has a biological cause, or follows GC content or annotation method, was not tested. The Microsporidia and Glomeromycota genomes have low window GC (0.27 to 0.28) compared with Ascomycota (0.47). The 13 excluded Microsporidia genomes (F5) are not in this table.
+Reading by the fixed rule: all three intervals are above 0.5. A signal exists inside each phylum. The pooled model points the wrong way, or not at all, for these phyla. Ascomycota supply 1,146 of the 1,984 genomes, so they dominate the pooled training data (the effect on the weights was not measured). Descriptive link: in Microsporidia and Mucoromycota the mean strand skew S is negative (purine-rich on the intron strand), the reverse of Ascomycota. This fits a below-0.5 pooled AUROC. Whether the skew has a biological cause, or follows GC content or annotation method, was not tested. The Microsporidia and Glomeromycota genomes have low window GC (0.27 to 0.28) compared with Ascomycota (0.47). The 13 excluded Microsporidia genomes (F5) are not in this table.
 
 ## F4. Signal in the masked regions (positive control)
 Same intron identifiers as the gate. 5' window = positions 0-59. 3' window = last 60 nt.
@@ -60,7 +60,7 @@ Top k-mers: 5' window GT (+6.6) and its complement AC (-6.6); 3' window AG (+7.3
 ## What changes, and what does not
 - No change to the gate result or to the decision to drop the encoder.
 - The strand asymmetry is a single-scalar pyrimidine-purine skew, positive in all parts of the window and larger at the 5' end of the window (F2).
-- The pooled model fails on Microsporidia, Glomeromycota and Mucoromycota because the skew differs there, not because those introns lack signal (F3). A phylum-specific model finds signal (0.59 to 0.64).
+- The pooled model scores Microsporidia, Glomeromycota and Mucoromycota poorly, and in these phyla the mean skew differs from Ascomycota. Those introns do carry signal inside their own phylum (F3). A phylum-specific model finds signal (0.59 to 0.64).
 - The 13 dropped genomes are all Microsporidia with short introns (F5).
 - Masked splice-site regions carry the known signal (F4).
 - Intergenic sequence is a weaker control than CDS for the shuffle null (F1).
