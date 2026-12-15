@@ -1,0 +1,100 @@
+{
+ "n_genomes_gate": 1984,
+ "boot": 1000,
+ "F5": {
+  "n_dropped": 13,
+  "by_reason": {
+   "fewer than 20 introns of len>=132": 13
+  }
+ },
+ "F2": {
+  "intron": {
+   "auc_S_alone": 0.6847642261463586,
+   "auc_k1_model": 0.6973431546961617,
+   "share_of_k1_excess_explained_by_S": 0.936258602082397,
+   "block_means_S": [
+    0.14957597842275233,
+    0.10271609234816342,
+    0.07648049296026942,
+    0.06290975531114534,
+    0.057301513375744025,
+    0.05537204886611973
+   ],
+   "same_sign": true,
+   "max_min_ratio": 2.701290298728187,
+   "verdict": "localized",
+   "mean_S": 0.08405931354736572
+  },
+  "cds": {
+   "auc_S_alone": 0.44075879018192626,
+   "auc_k1_model": 0.6503737911533235,
+   "share_of_k1_excess_explained_by_S": -0.3939596745131634,
+   "block_means_S": [
+    -0.008781005840855649,
+    -0.013820829856633543,
+    -0.017588308174669397,
+    -0.02344736908644972,
+    -0.025427697286909908,
+    -0.02944499228804774
+   ],
+   "same_sign": true,
+   "max_min_ratio": 3.3532596175996314,
+   "verdict": "localized",
+   "mean_S": -0.019751700422260994
+  }
+ },
+ "F3": [
+  {
+   "phylum": "Microsporidia",
+   "genomes": 20,
+   "genera": 19,
+   "windows": 1601,
+   "mean_GC": 0.2763793462419321,
+   "mean_S": -0.0646470955652717,
+   "share_genomes_S_gt0": 0.1,
+   "within_auc": 0.6403153712876986,
+   "within_lo": 0.5956512576854444,
+   "within_hi": 0.6883834242336415,
+   "conclusive": true
+  },
+  {
+   "phylum": "Glomeromycota",
+   "genomes": 22,
+   "genera": 15,
+   "windows": 2144,
+   "mean_GC": 0.273779539800995,
+   "mean_S": -0.0026585820895522385,
+   "share_genomes_S_gt0": 0.5909090909090909,
+   "within_auc": 0.591416605173758,
+   "within_lo": 0.5638318846997704,
+   "within_hi": 0.6217092953157102,
+   "conclusive": true
+  },
+  {
+   "phylum": "Mucoromycota",
+   "genomes": 80,
+   "genera": 40,
+   "windows": 7887,
+   "mean_GC": 0.34224673513376447,
+   "mean_S": -0.026034402603440265,
+   "share_genomes_S_gt0": 0.325,
+   "within_auc": 0.6011986154952202,
+   "within_lo": 0.5781297251871339,
+   "within_hi": 0.6251845587128779,
+   "conclusive": true
+  },
+  {
+   "phylum": "Ascomycota",
+   "genomes": 1146,
+   "genera": 361,
+   "windows": 113108,
+   "mean_GC": 0.46691156534757344,
+   "mean_S": 0.09780033242564629,
+   "share_genomes_S_gt0": 0.8342059336823735,
+   "within_auc": 0.7472667009745331,
+   "within_lo": 0.7318602396708797,
+   "within_hi": 0.7624468845353163,
+   "conclusive": true
+  }
+ ]
+}
