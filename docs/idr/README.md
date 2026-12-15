@@ -21,3 +21,7 @@ Earlier work (already in the repo): `docs/analyses/deeploc_idp/` (pre-registered
 1. Read `plan-idr-disorder.md` sections 3, 4, 10 and 8.
 2. Check whether the live run finished: `squeue -u $USER`, and the tail of `Fungi_BFD_runs/BFD_function_full/.nextflow.log`.
 3. Recount genomes without AIUPred files, then follow section 10.
+
+
+## Pre-registration (2026-12-14)
+`preregistration_organization_2026-12-14.md` fixes the rules for the organization analysis. No metric runs before its data freeze (section 1).
