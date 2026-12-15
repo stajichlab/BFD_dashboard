@@ -43,7 +43,7 @@ else:
 
 ## How many nodes have a usable dS
 
-In many clades most nodes have no usable dS. The gene pairs of those nodes lie beyond the identity window of the method. The share differs strongly between clades: the mean share of nodes with no usable dS is about 26% in Agaricomycetes and about 79% in Sordariomycetes (see the tables below).
+In many clades most nodes have no usable dS. The gene pairs of those nodes lie beyond the identity window of the method. The share differs strongly between clades: the mean share of nodes with no usable dS is about 26% in Agaricomycetes and about 80% in Sordariomycetes (see the tables below).
 
 ```{python}
 single("W07_usable_share_phylum", "Share of nodes with a usable dS per genome, by phylum.", "wgd", "80%")
