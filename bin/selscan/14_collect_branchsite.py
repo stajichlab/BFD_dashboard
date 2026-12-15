@@ -10,7 +10,7 @@ import numpy as np, pandas as pd
 from math import comb
 ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True, help="one or more analysis dirs, comma separated"); ap.add_argument("--res", required=True); ap.add_argument("--annot", default=None)
 a = ap.parse_args(); os.makedirs(a.res, exist_ok=True)
-fs = [f for dd in a.dir.split(",") for f in glob.glob(f"{dd}/codeml_res/[bc]*.tsv") if os.path.getsize(f) > 0]
+fs = [f for dd in a.dir.split(",") for f in glob.glob(f"{dd}/codeml_res/[bcde]*.tsv") if os.path.getsize(f) > 0]
 d = pd.concat([pd.read_csv(f, sep="\t") for f in fs]).drop_duplicates(["OG", "fg"], keep="last").reset_index(drop=True)
 for c in ("LRT", "p", "p2a", "p2b", "w2_fg", "n_codons"): d[c] = pd.to_numeric(d[c], errors="coerce")
 d["q"] = np.nan
@@ -51,9 +51,14 @@ if "AJE6" in set(S.fg):
         sp = wide.index[(wide.AJE6 == True) & ~wide[ctrl].fillna(False).astype(bool).any(axis=1)]
         L.append(f"AJE6 hits that are not hits in any control foreground: {len(sp)} of {int(wide.AJE6.sum())}")
 if "COCC1" in set(S.fg):
-    A = S[S.fg == "COCC1"].iloc[0]; T = S[S.fg.str.startswith("TERM_")]
+    A = S[S.fg == "COCC1"].iloc[0]; T = S[S.fg.isin(["TERM_UNC", "TERM_BYS", "TERM_CHR", "TERM_AMA"])]
     for _, C in T.iterrows():
         L.append(f"Fisher COCC1 vs {C.fg}, p<0.05 rate: {A['p<0.05']}/{A.ok} vs {C['p<0.05']}/{C.ok}, p = {fisher(int(A['p<0.05']), int(A.ok), int(C['p<0.05']), int(C.ok)):.3g}; hit rate: {A['hits(q<0.05,w2>1)']}/{A.ok} vs {C['hits(q<0.05,w2>1)']}/{C.ok}, p = {fisher(int(A['hits(q<0.05,w2>1)']), int(A.ok), int(C['hits(q<0.05,w2>1)']), int(C.ok)):.3g}")
+if "AJE6_STEM" in set(S.fg):
+    ctl = S[S.fg.isin(["TERM_UNC", "TERM_BYS", "TERM_CHR", "TERM_AMA"])]
+    for c in ("AJE6_STEM", "TERM_HIS", "TERM_BLA", "TERM_PAR"):
+        if c in set(S.fg):
+            C = S[S.fg == c].iloc[0]; L.append(f"{c}: ok {C.ok}, p<0.05 {C['p<0.05']} ({C['rate_p<0.05']}), hits {C['hits(q<0.05,w2>1)']}; non-dimorphic terminal controls p<0.05 rate range {ctl['rate_p<0.05'].min()}-{ctl['rate_p<0.05'].max()}, hits {ctl['hits(q<0.05,w2>1)'].min()}-{ctl['hits(q<0.05,w2>1)'].max()}")
 h = d[d.hit].copy()
 if a.annot and os.path.exists(a.annot):
     A_ = pd.read_csv(a.annot, sep="\t")[["OG", "sp_name", "pfam"]]; h = h.merge(A_, on="OG", how="left")

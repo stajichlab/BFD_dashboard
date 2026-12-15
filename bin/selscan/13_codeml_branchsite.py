@@ -3,7 +3,7 @@
 For each OG in --ogs: stage 1 = M0 on the trimmed alignment (branch lengths estimated, method = 1, as in 06). Then for every foreground in --fg
 (name, genera, mode): mark the foreground branches (#1), run model A with omega2 free (alt) and with omega2 = 1 (null), both with branch lengths
 fixed (fix_blength = 2). LRT = 2 (lnL_alt - lnL_null), 1 df, p = chi-square 1 df (conservative; the 50:50 mixture would halve it).
-Foreground modes: clade = stem branch of the clade plus every branch inside it (needs >= 3 foreground tips present and the tips monophyletic in
+Foreground modes: stem = only the stem branch of the clade (same tip requirements as clade); clade = stem branch of the clade plus every branch inside it (needs >= 3 foreground tips present and the tips monophyletic in
 the pruned gene tree); terminal = the terminal branch of the single genus.
 Output: one row per OG x foreground in <out>/codeml_res/<list name>.tsv; raw output gzipped in <out>/codeml_out/<OG>.bs.out.txt.gz.
 Usage: 13_codeml_branchsite.py --src <trimmed dir> --out <dir> --tree <species tree> --taxa <taxa_codeml.tsv> --fg <foregrounds.tsv> --ogs <list>
@@ -109,7 +109,7 @@ if __name__ == "__main__":
                     if len(want) < need: r["status"] = "too few foreground tips"
                     elif node is None: r["status"] = "foreground not monophyletic in pruned tree"
                     else:
-                        open(f"{tmp}/tree.nwk", "w").write(write_marked(t, subtree_ids(node)) + ";\n")
+                        open(f"{tmp}/tree.nwk", "w").write(write_marked(t, {id(node)} if f["mode"] == "stem" else subtree_ids(node)) + ";\n")
                         t0 = time.time(); alt = run(tmp, f"alt_{f['name']}", 0, 1.5, TB); nul = run(tmp, f"nul_{f['name']}", 1, 1, TB)
                         r["seconds"] = round(time.time() - t0)
                         raw.append(f"##{f['name']} ALT\n{alt or ''}\n##{f['name']} NULL\n{nul or ''}\n")

@@ -152,3 +152,84 @@ Findings:
 4. Ajellomycetaceae clade (AJE6): 0 hits, 10 genes with p < 0.05 (0.4%). Control clade GYMNO6 (same size): 0 hits, 11 genes. DERM4: 13 hits, 6 flagged segment-like. The test has unknown power at clade level; no branch-site simulation was run. The data do not support a pervasive branch-site signal on the Ajellomycetaceae stem and clade in these 2,409 genes, and they do not exclude one.
 5. Relation to Drk1: the Drk1 Coccidioides terminal-branch signal (C-8d) is the same kind of test as COCC1 here, and the same inflation applies to terminal-branch tests in general.
 Limits: (a) 30 taxa, one genome per genus, 2,410 single-copy genes with strong conservation; (b) Drk1 and other multi-copy families are not in the screen; (c) stem-only foregrounds and the other dimorphic genera as separate terminal branches were not run; (d) HyPhy (aBSREL, BUSTED) was not run because no hyphy module was found (design doc).
+
+## Step 16. Phase 3: selection and virulence (2026-12-15; scripts 16-21, workflows selscan_16 to selscan_21)
+Question (user): which genes are under selection in these species, if not linked to dimorphism, and can any be related to virulence?
+Why a new screen: the phase 1 genes are strict single-copy orthologs. Only 73 of 2,450 (3.0%) have a SignalP-positive majority of members, so phase 1 has almost no coverage of secreted proteins. Secreted proteins are often multi-copy.
+Resources: BFD function tables (`BFD_function_full/tables`: SignalP, DeepLoc, MEROPS, CAZy, Pfam, Swiss-Prot) and PHI-base (current release from GitHub, downloaded 2026-12-14; 10,011 sequences; `$ONY/phibase/`).
+
+### 16a. Annotation of all proteins in the 30 taxa (`16_secretome_ogs.py`)
+247,257 proteins in 18,511 OGs. SignalP 12,947 (5.2%); DeepLoc "Extracellular" 16,091; MEROPS hit (e <= 1e-10) 7,223; CAZy 7,309.
+### 16b. PHI-base search (`selscan_17_phibase.sh`; diamond 2.1.24, --sensitive, e <= 1e-10; kept pident >= 30 and subject coverage >= 50%)
+256,346 query proteins; 65,247 (25.5%) have a PHI-base hit. "PHI-virulence" = best hit with phenotype reduced_virulence, loss_of_pathogenicity or increased_virulence. PHI-base is biased toward well-studied conserved genes, so a PHI hit is weak evidence of virulence relevance for a conserved housekeeping gene.
+### 16c. Do phase 1 hits relate to virulence? (`19_virulence_annotate.py`; `$ONY/virulence/selection_virulence_enrichment.txt`)
+| Group | n | PHI-virulence OG | p (one-sided Fisher) |
+|---|---|---|---|
+| all 2,450 screened genes | 2,450 | 514 (21.0%) | - |
+| M7-M8 q < 0.05 | 111 | 24 (21.6%) | 0.47 |
+| positive candidates | 28 | 5 (17.9%) | 0.73 |
+| survives re-test | 71 | 14 (19.7%) | 0.65 |
+| edge-dependent | 34 | 9 (26.5%) | 0.27 |
+No enrichment of PHI-virulence homologs among the selection hits in conserved single-copy genes. Secreted OGs: 1 of 111 hits (0.9%) vs 3.0% in the screen (p = 0.97 for over-representation).
+### 16d. Secretome screen (multi-copy allowed; gene trees)
+Selection of OGs (`03b_extract_og_list.py`): SignalP-positive fraction of members >= 0.5, present in >= 8 of the 30 taxa, <= 3 copies per taxon, not already in phase 1. 457 OGs, 8,965 sequences, all matched their CDS. Alignment (`04_codon_align.py` with SEL_MIN_SEQ = 10, otherwise the phase 1 filters): 334 OGs aligned, 123 failed (65 fewer than 10 sequences with CDS, 26 too few columns after the gap filter, 28 fewer than 10 sequences after masking, 4 fewer than 150 codons). Tree: FastTree (-lg) per OG on the protein alignment, unrooted (`18_codeml_genetree.py`). codeml: same two-stage M0 then M1a/M2a/M7/M8 as phase 1 (`06_codeml_sites.py` functions), gene tree instead of species tree.
+Result for the 333 OGs that finished (1 more OG timed out in stage 2 and is excluded; the final run has no unfinished OGs): median whole-gene omega 0.131 (5-95%: 0.076-0.255), higher than the single-copy set (0.103). M7-M8: p < 0.05 uncorrected 38 (11.5%), q < 0.05 12, q < 0.01 7. M1a-M2a: q < 0.05 2. M7-M8 q < 0.05 genes with BEB sites: 7. No edge re-test was done for this set; BEB distance to the alignment ends is reported instead.
+The null calibration of phase 1 (0 of 123 simulated genes at p < 0.05) was done for the species-tree set only. It was not repeated with gene trees.
+### 16e. The 12 secreted-OG hits (`$ONY/secretome/results/secretome_hits_annotated.tsv`; `21_secretome_hits.py`)
+| OG | Members | LRT | q | omega_s | BEB sites (near end) | Annotation |
+|---|---|---|---|---|---|---|
+| OG0006241 | 11 | 105.2 | 5e-21 | 2.65 | 18 (0 near an end) | Pect-lyase_RHGA_epim + Peptidase S8 (subtilisin-like) in one ~2,100-aa protein; GH55 family call; best Swiss-Prot hit: Arthroderma benhamiae exo-1,3-beta-glucanase |
+| OG0010138 | 10 | 16.1 | 0.013 | 11.6 | 1 (0) | DUF4360, all members have a signal peptide; 0.13% of sites in the omega_s class |
+| OG0005932 | 23 | 13.6 | 0.036 | 1.89 | 2 (1) | CLU5D |
+| OG0008700 | 12 | 13.4 | 0.036 | 1.51 | none | feruloyl esterase (CE1), Peptidase S9 |
+| OG0005997 | 30 | 14.1 | 0.031 | 1.45 | none | DUF3455 |
+| OG0005631 | 23 | 21.7 | 1.3e-3 | 1.23 | none | serine carboxypeptidase (Peptidase S10) |
+| OG0000089 | 30 | 18.4 | 4.7e-3 | 1.22 | 1 (0) | Kelch domain protein |
+| OG0005983 | 29 | 22.4 | 1.3e-3 | 1.15 | 1 (0) | BiP/HSP70 (ER chaperone) |
+| OG0001128 | 29 | 13.1 | 0.039 | 1.10 | none | GH31 alpha-glucosidase (PHI-virulence homologs: 30) |
+| OG0004239 | 29 | 22.7 | 1.3e-3 | 1.08 | 1 (0) | no annotation |
+| OG0005080 | 29 | 21.0 | 1.5e-3 | 1.03 | 1 (1) | alkaline phosphatase / sulfatase |
+| OG0001107 | 29 | 22.1 | 1.3e-3 | 1.00 | none | subtilisin (S8 with I9 inhibitor domain; SUB8-like); PHI-virulence homologs: 30 |
+Reading:
+1. OG0006241 is the strongest candidate. 17 of its 18 BEB sites lie in alignment columns 1356-1618, a block of about 260 columns, which corresponds to the region around the C-terminal S8 domain (Pfam S8 at residues ~1480-1775 in the members). The architecture (N-terminal Pect-lyase_RHGA_epim domain, C-terminal subtilisin domain, about 2,050-2,170 aa) is found in 9 genomes with similar lengths, so it is probably not a single-genome gene-fusion error. Two members (1,102 and 1,183 aa) lack the C-terminal region. This is a reading of annotation and domain coordinates; I did not align or inspect the gene models in a browser, and I did not test whether the S8 region alone shows the signal.
+2. OG0010138 has a very high omega_s from a very small site class (0.13%) in a small secreted DUF protein; this pattern is typical of one or a few variable sites and carries little weight.
+3. For 9 of the 12 hits the omega_s is between 1.00 and 1.5 (sites at or near neutral). These look like relaxed or neutral sites like the neutral-class hits in phase 1, not clear positive selection. The subtilisin OG0001107 has omega_s = 1.00: it is a PHI-base virulence-linked family, but this test finds a neutral site class, not positive selection.
+4. No hit was tested for gene-model errors by looking at sequences or by a trimmed re-test.
+### What this does and does not show
+- In both screens the hit rate at M7-M8 p < 0.05 is about 11% (single-copy 11.3%, secreted 11.5%), and neither screen has a calibration that explains it (phase 1 simulation gave 0%).
+- No enrichment of PHI-base virulence homologs among conserved selection hits. No test of secreted-OG hits for PHI enrichment is possible with 12 genes (two have PHI-virulence homologs).
+- Everything above is a candidate list. The link to virulence rests on family-level annotation (subtilisin, glucanase, carboxypeptidase, esterase, ER chaperone) and PHI-base homology, not on any phenotype in these species.
+
+## Step 17. Stem-only and per-genus dimorphic foregrounds; the branch-site test is not calibrated (2026-12-16)
+Run: `data/foregrounds_stem_dimorphic.tsv` (job 33081264, `$ONY/ony30bs3/`): AJE6_STEM (stem branch of the Ajellomycetaceae clade only) and terminal branches of Histoplasma (TERM_HIS), Blastomyces (TERM_BLA), Paracoccidioides (TERM_PAR). Same pipeline, trimmed alignments, 2,410 genes.
+| Foreground | Genes ok | p < 0.05 | Hits (q < 0.05, omega2 > 1) |
+|---|---|---|---|
+| AJE6_STEM | 2,409 | 1,479 (61.4%) | 1,326 |
+| TERM_HIS | 2,389 | 221 (9.3%) | 7 |
+| TERM_BLA | 2,362 | 226 (9.6%) | 30 |
+| TERM_PAR | 2,370 | 460 (19.4%) | 132 |
+Non-dimorphic terminal controls (step 15): p < 0.05 8.1-16.9%, hits 13-77. So Histoplasma and Blastomyces are inside the control range. Paracoccidioides (19.4%, 132 hits) is above it, but Uncinocarpus (16.9%, 77 hits) is also high.
+**The stem-only result is not interpretable.** 61% of genes at p < 0.05 cannot reflect 1,326 genes under selection. Median foreground omega2 is 14.6 on a median 1.9% of sites. I ran the same stem-only test on the stems of the two control clades, on the first 300 genes (`data/foregrounds_stem_controls.tsv`, job 33107131, `$ONY/ony30bs4/`):
+| Stem-only foreground (300 genes) | p < 0.05 | LRT > 10 | Median LRT |
+|---|---|---|---|
+| AJE6_STEM (dimorphic) | 61.3% | 35.0% | 5.85 |
+| GYMNO6_STEM (control) | 68.9% | 39.1% | 7.11 |
+| DERM4_STEM (control) | 34.6% | 11.7% | 1.52 |
+The control stems are as inflated as the dimorphic stem. The elevated rate is a property of this test setup applied to a single internal branch, not of dimorphism. Branch lengths do not explain it: the AJE6 stem has a median length of 0.48 substitutions per codon (400 genes), similar to many terminal branches (`23_branch_lengths.py`). I did not find the cause. Candidates I have not tested: arbitrary rooting of the unrooted species tree next to the stem, topology error at the stem (the species tree has known problems in this region, README step 5), branch lengths fixed from a one-ratio fit, and codon-model misfit on deep branches.
+Summary of the three foreground types in this screen: clade foregrounds (6 tips) are conservative (0.4-0.5% p < 0.05), single terminal branches are inflated (8-19%), single stem branches are strongly inflated (35-69%). No branch-site result from this screen can be read as evidence for or against selection on dimorphic lineages until the test is calibrated. A calibration run on null-simulated alignments (123 genes from step 10) was submitted as job 33108934 (`$ONY/ony30sim_bs/`); its result is in step 18.
+
+## Step 18. Branch-site calibration on null-simulated alignments (2026-12-16; job 33108934, `$ONY/ony30sim_bs/summary.txt`, `24_simcal_summary.py`)
+The 123 alignments simulated under M7 without positive selection and with a homogeneous process (step 10) were run through the same branch-site pipeline (`data/foregrounds_calibration.tsv`: AJE6 clade, AJE6 stem, GYMNO6 stem, COCC1, TERM_UNC, TERM_PAR).
+| Foreground | Genes ok | p < 0.05 | Rate | p < 0.01 | LRT > 10 |
+|---|---|---|---|---|---|
+| AJE6 (clade) | 123 | 0 | 0.0% | 0 | 0 |
+| AJE6_STEM | 123 | 1 | 0.8% | 0 | 0 |
+| GYMNO6_STEM | 123 | 5 | 4.1% | 2 | 0 |
+| COCC1 | 120 | 2 | 1.7% | 0 | 0 |
+| TERM_UNC | 121 | 2 | 1.7% | 1 | 0 |
+| TERM_PAR | 123 | 0 | 0.0% | 0 | 0 |
+Reading:
+1. Under a null without positive selection and without lineage-specific variation, the test gives 0-4% at p < 0.05, so it is not inflated by the setup itself (tree marking, fixed branch lengths, 1-df chi-square). This corrects the wording in step 17, where I listed "the test setup" as a possible cause: the simulation rules out an intrinsic false-positive problem of the test as run.
+2. The real-data rates are much higher: stems 35-69%, terminal branches 8-19%. The difference comes from properties of the real data that the simulation lacks. I did not test which one. Candidates: lineage-specific shifts in omega affecting many genes (for example relaxed constraint on a branch), gene-model and alignment errors, tree error near the stem, and saturation. A genome-wide shift would raise the rate in the same direction for every gene; this fits the pattern that the control stems are as elevated as the dimorphic stem.
+3. The simulation also does not give a power estimate: it has no foreground with omega > 1, so I cannot say how many true cases the tests would detect. At clade size (0.4-0.5% in real data, 0% in simulation) the test has no demonstrated power.
+Consequence for the dimorphism question: none of the branch-site results (Ajellomycetaceae clade 0 hits; Coccidioides, Histoplasma, Blastomyces similar to non-dimorphic terminal controls; Paracoccidioides above them; the stem result uninterpretable) shows selection specific to dimorphic lineages. The Paracoccidioides excess (19.4% at p < 0.05, 132 hits) was not followed up.

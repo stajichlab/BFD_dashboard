@@ -20,7 +20,8 @@ from collections import Counter
 
 CODON = dict(zip([a + b + c for a in "TCAG" for b in "TCAG" for c in "TCAG"],
                  "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"))
-MAXGAP, W, PRIV_FRAC, MIN_SEQ, MIN_COD = 0.5, 15, 0.4, 20, 150
+MAXGAP, W, PRIV_FRAC, MIN_COD = 0.5, 15, 0.4, 150
+MIN_SEQ = int(os.environ.get("SEL_MIN_SEQ", "20"))   # phase 1 default 20; the secretome screen uses 10 (multi-copy groups with fewer taxa)
 ID_MIN = float(os.environ.get("SEL_ID_MIN", "0.30"))
 
 

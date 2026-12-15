@@ -1,0 +1,7 @@
+name	genera	mode	role
+AJE6	Blastomyces,Histoplasma,Emergomyces,Paracoccidioides,Helicocarpus,Emmonsiellopsis	clade	calibration on null-simulated alignments
+AJE6_STEM	Blastomyces,Histoplasma,Emergomyces,Paracoccidioides,Helicocarpus,Emmonsiellopsis	stem	calibration on null-simulated alignments
+GYMNO6_STEM	Arachniotus,Ophidiomyces,Gymnascella,Sporendonema,Malbranchea,Verweija	stem	calibration on null-simulated alignments
+COCC1	Coccidioides	terminal	calibration on null-simulated alignments
+TERM_UNC	Uncinocarpus	terminal	calibration on null-simulated alignments
+TERM_PAR	Paracoccidioides	terminal	calibration on null-simulated alignments
