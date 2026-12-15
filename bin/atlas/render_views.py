@@ -200,15 +200,16 @@ def v01(ctx):
              'tf_inventory': ('species_prefix', 'tf_inventory.parquet'), 'cazy.overview': ('species_prefix', 'cazy.overview.parquet'),
              'cazy.cazymes_hmm': ('species_prefix', 'cazy.cazymes_hmm.parquet'),
              'signalp.signal_peptide': ('species_prefix', 'signalp.signal_peptide.parquet'),
-             'targetP': ('species_prefix', 'targetP.parquet'), 'infernal_rfam': ('species_prefix', 'infernal_rfam.parquet'),
+             'targetP': ('species_prefix', 'targetP.parquet'), 'infernal_rfam': ('genome_out', 'infernal_rfam.parquet'),
              'wgd.ks.summary': ('species_prefix', 'wgd.ks.summary.parquet')}
     for t, (k, f) in small.items():
         n, r = ctx.con.execute(f"SELECT count(DISTINCT {k}), count(*) FROM '{T}/{f}'").fetchone()
         rows.append({'table': t, 'key': k, 'n_genomes': n, 'n_rows': r, 'source': 'measured at render'})
     n, r = ctx.con.execute(f"SELECT count(DISTINCT split_part(gene_id,'_',1)), count(*) FROM '{T}/gene_trnas.parquet'").fetchone()
     rows.append({'table': 'gene_trnas', 'key': 'split_part(gene_id)', 'n_genomes': n, 'n_rows': r, 'source': 'measured at render'})
-    rows.append({'table': 'wgd.ks', 'key': 'species_prefix', 'n_genomes': 7384, 'n_rows': 25831001, 'source': 'tables/_manifest/wgd.ks.json'})
-    rows.append({'table': 'wgd.ks.nodes', 'key': 'species_prefix', 'n_genomes': 7384, 'n_rows': 28982469, 'source': 'tables/_manifest/wgd.ks.nodes.json'})
+    for t in ('wgd.ks', 'wgd.ks.nodes'):
+        man = json.load(open(f'{T}/_manifest/{t}.json'))
+        rows.append({'table': t, 'key': 'species_prefix', 'n_genomes': man['genomes'], 'n_rows': man['row_count'], 'source': f'tables/_manifest/{t}.json'})
     cov_dir = f'{A}/coverage'
     if os.path.isdir(cov_dir):
         for f in sorted(os.listdir(cov_dir)):
