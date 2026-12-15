@@ -233,3 +233,27 @@ Reading:
 2. The real-data rates are much higher: stems 35-69%, terminal branches 8-19%. The difference comes from properties of the real data that the simulation lacks. I did not test which one. Candidates: lineage-specific shifts in omega affecting many genes (for example relaxed constraint on a branch), gene-model and alignment errors, tree error near the stem, and saturation. A genome-wide shift would raise the rate in the same direction for every gene; this fits the pattern that the control stems are as elevated as the dimorphic stem.
 3. The simulation also does not give a power estimate: it has no foreground with omega > 1, so I cannot say how many true cases the tests would detect. At clade size (0.4-0.5% in real data, 0% in simulation) the test has no demonstrated power.
 Consequence for the dimorphism question: none of the branch-site results (Ajellomycetaceae clade 0 hits; Coccidioides, Histoplasma, Blastomyces similar to non-dimorphic terminal controls; Paracoccidioides above them; the stem result uninterpretable) shows selection specific to dimorphic lineages. The Paracoccidioides excess (19.4% at p < 0.05, 132 hits) was not followed up.
+
+## Step 19. OG0006241 follow-up (Pect-lyase + subtilisin S8 group; 2026-12-16)
+Data: `$ONY/og6241/` (alignments, codeml output), scripts `bin/selscan/25_og6241_region.py`, `26_og6241_variants.py`, `27_og6241_domains.py`, job `workflows/selscan_26_og6241.sh`.
+Question: is the M7-M8 signal (LRT 105, 17 of 18 BEB sites in codons 1356-1618) an artefact of short or gappy members, of mixed paralogs, or of one region?
+Checks:
+1. Domain architecture (Pfam): all 9 long members (1,808-2,166 aa) carry Pect-lyase_RHGA_epim (PF12708) and Peptidase_S8 (PF00082). Two short members (F0DD1005_005416, 1,102 aa; FC452C90_004042, 1,183 aa) have 221 and 228 gap codons inside the BEB block. Their gene models may be truncated; I did not inspect the genome.
+2. Block conservation: mean major-allele frequency per column is 0.88 (codons 1-1000), 0.80 (1000-1355), 0.65 (1356-1618), 0.70 (after). The whole block is variable, not only the BEB sites.
+3. Paralogs: Paracoccidioides has 3 copies and Histoplasma 2 in the alignment, and the gene tree does not group them by genus.
+Re-runs of the same two-stage codeml scheme (M0, then M1a/M2a/M7/M8; FastTree gene tree each time):
+| Variant | Seqs | Codons | LRT M7-M8 | p | ω_s (M8) | Site class | BEB sites | LRT M1a-M2a |
+|---|---|---|---|---|---|---|---|---|
+| Original (step 16) | 11 | 1,923 | 105.2 | 1.5e-23 | 2.65 | 2.0% | 18 | 59.2 |
+| Drop 2 short members | 9 | 1,923 | 105.4 | 1.3e-23 | 3.12 | 1.8% | 17 | 70.9 |
+| One Paracoccidioides copy (s004) | 7 | 1,923 | 57.5 | 3.3e-13 | 2.98 | 1.8% | 14 | 0.0 |
+| One Paracoccidioides copy (s006) | 7 | 1,923 | 110.6 | 9.8e-25 | 2.80 | 3.1% | 16 | 0.0 |
+| Codons 1-1355 only | 9 | 1,355 | 12.3 | 0.002 | 4.39 | 0.3% | 1 | 0.0 |
+| Codons 1356-1618 only | 9 | 263 | 31.0 | 1.9e-7 | 2.42 | 6.6% | 4 | 20.8 |
+| Codons 1356-1618, one copy (s004) | 7 | 263 | 20.2 | 4.1e-5 | 2.23 | 7.0% | 1 | 6.5 |
+Reading:
+1. The M7-M8 signal does not depend on the two short members or on paralog choice. It is present with one Paracoccidioides copy (either one), with p < 1e-12 in all full-length variants.
+2. The signal comes from the C-terminal block. The N-terminal 1,355 codons give a weak result (p = 0.002, 0.3% of sites).
+3. M1a-M2a is 0 in the one-copy full-length runs although M7-M8 is significant. M7-M8 here may reflect a skewed distribution of ω in a fast-evolving region more than a distinct class with ω > 1. The data do not separate these.
+4. With 7-11 sequences the power of the test is low and the gene tree is not the species tree. I did not run a null simulation for this gene. Other genes in this screen had the same tests with no null calibration (step 16).
+5. Not tested: alignment quality of the variable block by independent aligner, gene-model correctness in the genome, lineage-specific selection, and which residues are exposed. I have no data for a functional interpretation. The group is secreted and carries a subtilisin domain, which is a known virulence-associated class in fungi, but this study has no data linking these sites to virulence or dimorphism.
