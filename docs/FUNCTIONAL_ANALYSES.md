@@ -4,9 +4,9 @@ Started: 2026-11-10. This page tracks the exploratory analyses run against the f
 
 ## Data access and conventions
 
-- **Source:** MotherDuck database `bfd` (36 tables, all of `Fungi_BFD_runs/tables` except `swissprot_hits`). Loaded by `bin/md_load_bfd.py` / `workflows/md_load_bfd.sh`. Every table has a comment giving its genome key and caveats.
-- **MotherDuck is being phased out (2026-11-15):** the reference is the local `BFD.duckdb` in the `db/` folder (built from the same `Fungi_BFD_runs/tables` parquet by `workflows/build_bfd_db.sh`). The MotherDuck copy predates the start/stop-codon case fix and has a different snapshot, so new work should use the local database; the numbers in this page that were computed on MotherDuck are historical until rebuilt (J12 rebuilds Analysis E).
-- **Scratch:** intermediate tables go in the MotherDuck database `bfd_scratch`, never in `bfd`. Prefix by analysis:
+- **Source of the numbers below:** the former hosted database `bfd` (36 tables, all of `Fungi_BFD_runs/tables` except `swissprot_hits`). Its loader (`bin/md_load_bfd.py`) has been removed. The table descriptions are now `COMMENT ON VIEW` lines in `sql/bfd_compat_views.sql`.
+- **The hosted database is retired:** the reference is the local `BFD.duckdb` in the `db/` folder (built from the same `Fungi_BFD_runs/tables` parquet by `workflows/build_bfd_db.sh`). The hosted copy predated the start/stop-codon case fix and has a different snapshot, so new work should use the local database; the numbers in this page that were computed on the hosted copy are historical until rebuilt (J12 rebuilds Analysis E).
+- **Scratch:** intermediate tables go in the local `bfd_scratch` database (`bin/bfd_scratch.py`), never in `bfd`. Prefix by analysis:
 
   | Prefix | Analysis |
   |---|---|

@@ -2,7 +2,7 @@
 #SBATCH -p epyc -c 16 --mem 64G --time 6:00:00 -J build_bfd_db
 #SBATCH -o build_bfd_db.%j.log
 # Rebuild the local BFD DuckDB (VIEWs over Fungi_BFD_runs/tables/*.parquet).
-# This replaces the MotherDuck copy (workflows/md_load_bfd.sh) as the query database.
+# This replaced the former hosted copy of the tables as the query database.
 #
 # This job wraps the pipeline's own builder, Fungi_BFD/nextflow/bin/build_BFD_duckDB.sh,
 # so the view set, the SwissProt macros and the duplicate-key checks stay identical
@@ -57,8 +57,8 @@ echo "Build start $(date -Is) tables=$TABLES stage=$STAGE"
 TABLES="$TABLES" DBDIR="$STAGE" BIN_DIR="$BIN_DIR" SCHEMA="$SCHEMA" \
   CHECK_UNIQUE="${CHECK_UNIQUE:-1}" bash "$BUILDER"
 
-# ---- MotherDuck-compatibility and helper views ------------------------------
-# sql/bfd_compat_views.sql: MotherDuck table names that the pipeline builder lacks, plus comments.
+# ---- Former-name aliases and helper views ------------------------------
+# sql/bfd_compat_views.sql: former table names that the pipeline builder lacks, plus comments.
 # sql/bfd_traits.sql      : ref_fungaltraits, ref_growth_form_override, ref_class_subphylum (small tables copied into
 #                           the database from $REF_DIR) and v_genome_traits; must run before bfd_extra_views.sql.
 # sql/bfd_extra_views.sql : helper views and the in_genome() macro (see docs/BFD_VIEW_REVIEW.md).
@@ -101,17 +101,17 @@ for view, pq in [("species", "species.parquet"), ("asm_stats", "asm_stats.parque
     if nv != npq:
         problems.append(f"{view}: view {nv} != parquet {npq}")
 
-# every name the MotherDuck database had must resolve (LIMIT 0 binds the view without scanning it)
-MD_NAMES = """aa_freq asm_stats busco_genome cazy_cazymes_hmm cazy_overview codon_freq gene_CDS gene_exons
+# every name the former hosted database had must resolve (LIMIT 0 binds the view without scanning it)
+FORMER_NAMES = """aa_freq asm_stats busco_genome cazy_cazymes_hmm cazy_overview codon_freq gene_CDS gene_exons
 gene_info gene_intergenic_distances gene_introns gene_proteins gene_transcripts gene_trnas idp idp_summary
 infernal_rfam merops pfam predgpi samples signalp_signal_peptide species swissprot_annot swissprot_best
 swissprot_subject swissprot_subject_summary targetP telomere_summary telomere_tracts tf_inventory tmhmm
 wgd_ks wgd_ks_nodes wgd_ks_summary wolfpsort""".split()
-for name in MD_NAMES:
+for name in FORMER_NAMES:
     try:
         con.sql(f'SELECT * FROM "{name}" LIMIT 0')
     except Exception as e:
-        problems.append(f"MotherDuck name {name} does not resolve: {str(e)[:120]}")
+        problems.append(f"former name {name} does not resolve: {str(e)[:120]}")
 for name in ["v_genome_labels", "v_genome_secretome", "v_genome_traits"]:
     if name not in views:
         problems.append(f"helper view {name} missing")

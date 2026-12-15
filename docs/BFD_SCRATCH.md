@@ -52,7 +52,7 @@ con.execute("CREATE TABLE bfd_scratch.kw_rep_genomes AS SELECT LOCUSTAG FROM spe
   the parquet stems `cazy_overview`, `signalp_signal_peptide`, `targetP`, `aa_freq`. Compare
   `duckdb_views()` in the new `BFD.duckdb` with the table names used in
   `docs/analyses/*/README.md` after the first build. This has not been checked yet.
-- MotherDuck `bfd` held `COMMENT ON TABLE` descriptions (`bin/md_load_bfd.py`,
-  `DEFAULT_COMMENTS`). The pipeline views have none.
+- The former hosted `bfd` database held `COMMENT ON TABLE` descriptions. They are now
+  `COMMENT ON VIEW` lines in `sql/bfd_compat_views.sql`.
 - Existing `bfd_scratch` tables on MotherDuck are not copied. Rebuild them from the SQL in
   the READMEs, or export them with `COPY ... TO 'x.parquet'` while the account is open.
