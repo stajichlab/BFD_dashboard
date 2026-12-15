@@ -9,6 +9,7 @@ reaches a stable 1.0, minor version bumps mean "something was added or changed".
 ## [Unreleased]
 
 ### Changed
+- Retire the MotherDuck loader. `bin/md_load_bfd.py` and `workflows/md_load_bfd.sh` are removed. `sql/bfd_compat_views.sql` now says "former name" where it said "MotherDuck name", and its three paralog (`wgd_ks*`) comments are synced with the pipeline copy (yn00, gates, node sampling, `giant_family`). The copy in this repo had kept the old texts. Historical analysis docs under `docs/analyses/` are unchanged.
 - Switch to the pipeline database (2026-11-21). `lib/bfd_connect.py` now defaults to `Fungi_BFD_runs/BFD_function/db/BFD.duckdb` and, when that default is used and `db/BFD_labels.duckdb` exists, attaches the labels file automatically (`BFD_LABELS_DB=""` turns it off). `workflows/build_labels_db.sh` defaults to the pipeline copy. Checked against the rebuilt pipeline database (job 32361527, 57 views, species 24,363): the labels file (24,363 rows) equals the old dashboard `v_genome_labels` in every column except SUBPHYLUM for 173 genomes: 165 Microsporidia to Microsporidiomycotina (PR #32) and 8 Antarctolithica to Antarctolithicomycotina (PR #31). `workflows/build_bfd_db.sh` and `db/BFD.duckdb` are legacy and are not deleted.
 - `bin/summary/summary_ecology.py` and `workflows/summary_ecology.sh` take `--labels` / `LABELS` (default `db/BFD_labels.duckdb`) and read `v_genome_labels` from it; the database default is the pipeline copy, which has no `v_genome_labels`.
 
