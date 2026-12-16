@@ -11,15 +11,12 @@ Branches: `intron-analysis` (code, plans, reports; main checkout `/bigdata/staji
 | Site pages | `docs/quarto_summary/23_` to `31_intron_*.qmd` (on `main`) |
 
 ## Open items (none started unless noted)
-Gate follow-ups named in the gate report (limits section):
-1. A different negative control (intergenic sequence, or introns from a clade without the signal). Needs a new dated section in the spec before it runs.
-2. Pyrimidine tract or composition skew behind the strand asymmetry (C and T high, G and A low).
-3. Why per-phylum AUROC is below 0.5 in Microsporidia (0.367) and near 0.5 in Glomeromycota and Mucoromycota.
-4. Signals inside the masked splice-site and 60-nt regions.
-5. The 13 genomes dropped from the 1,997-genome cut set (not listed).
+Gate follow-ups (done 2026-12-14; rules in the spec section "Phase 2 gate follow-ups", report `docs/intron_survey/2026-12-14/gate_followup_report.md`, PR #47 and #50). The Phase 2 gate result did not change.
+- Done: different negative control (intergenic), strand asymmetry (one pyrimidine-purine skew score, falls about 2.7-fold across the window), phyla at or below 0.5 (phylum-specific models score 0.59 to 0.64), masked regions (positive control, splice sites), the 13 dropped genomes (all Microsporidia, under 20 long introns).
+- Still open from these results (not tested): why the skew declines across the window; why the skew sign differs in Microsporidia and Mucoromycota; what the intergenic signal against the shuffle null contains. Any new gate needs a new dated spec section and the owner's decision.
 
 Orthology and intronfate:
-6. Choose a reference tree (the candidate tree is provisional; root fixed to Microsporidia + Rozellomycota).
+6. (Owner) Choose a reference tree (the candidate tree is provisional; root fixed to Microsporidia + Rozellomycota).
 7. Align the cached Trinity transcripts of the other core genomes for junction support (12 of 98 have alignments), then rerun intronfate on supported introns.
 8. `--assign` scaling tests (about 500 and about 1,800 genomes), with a supplied species tree.
 9. Drop *Antarctomyces pellizariae* (F4ABCCAB) from later sets (owner decision 2026-12-13); it stays in the finished 98-genome run.
