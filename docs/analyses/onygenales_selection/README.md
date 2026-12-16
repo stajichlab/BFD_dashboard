@@ -257,3 +257,23 @@ Reading:
 3. M1a-M2a is 0 in the one-copy full-length runs although M7-M8 is significant. M7-M8 here may reflect a skewed distribution of ω in a fast-evolving region more than a distinct class with ω > 1. The data do not separate these.
 4. With 7-11 sequences the power of the test is low and the gene tree is not the species tree. I did not run a null simulation for this gene. Other genes in this screen had the same tests with no null calibration (step 16).
 5. Not tested: alignment quality of the variable block by independent aligner, gene-model correctness in the genome, lineage-specific selection, and which residues are exposed. I have no data for a functional interpretation. The group is secreted and carries a subtilisin domain, which is a known virulence-associated class in fungi, but this study has no data linking these sites to virulence or dimorphism.
+
+## Step 20. Alignment-sensitivity check of the 12 secretome hits (2026-12-16)
+Data: `$ONY/secretome_alt_linsi_identical/` and `$ONY/secretome_alt2/`; jobs `workflows/selscan_27_secretome_realign.sh`, `selscan_28_secretome_realign_fft.sh`; `04_codon_align.py` now reads `SEL_MAFFT_ARGS` (default `--auto`).
+1. First attempt, MAFFT L-INS-i: all 12 codon alignments were byte-identical to the originals. `--auto` had already selected L-INS-i. This was not an independent check.
+2. Second attempt, MAFFT FFT-NS-2 (`--retree 2 --maxiterate 0`), then the same codeml scheme (M7-M8 LRT, nominal p; no BH re-correction):
+| OG | LRT original | LRT FFT-NS-2 | p (FFT-NS-2) | ω_s original / new | BEB sites original / new |
+|---|---|---|---|---|---|
+| OG0006241 | 105.2 | 102.9 | 4.4e-23 | 2.65 / 2.89 | 18 / 23 |
+| OG0001107 | 22.1 | 18.7 | 8.8e-5 | 1.00 / 1.00 | 0 / 0 |
+| OG0005983 | 22.4 | 26.3 | 2e-6 | 1.15 / 1.36 | 1 / 2 |
+| OG0004239 | 22.7 | 31.1 | 1.8e-7 | 1.08 / 1.12 | 1 / 5 |
+| OG0005631 | 21.7 | 19.1 | 7e-5 | 1.23 / 1.15 | 0 / 0 |
+| OG0005080 | 21.0 | 23.4 | 8.5e-6 | 1.03 / 1.09 | 1 / 1 |
+| OG0000089 | 18.4 | 16.3 | 3e-4 | 1.22 / 1.30 | 1 / 1 |
+| OG0010138 | 16.1 | 16.5 | 2.7e-4 | 11.6 / 10.2 | 1 / 1 |
+| OG0005997 | 14.1 | 13.7 | 0.0011 | 1.45 / 1.54 | 0 / 0 |
+| OG0005932 | 13.6 | 2.7 | 0.26 | 1.89 / 3.45 | 2 / 0 |
+| OG0008700 | 13.4 | 11.7 | 0.0029 | 1.51 / 1.59 | 0 / 0 |
+| OG0001128 | 13.1 | 10.7 | 0.0047 | 1.10 / 1.00 | 0 / 0 |
+Reading: 11 of 12 keep nominal p < 0.05 under a different alignment algorithm. OG0005932 loses the signal (p = 0.26), so its original hit depends on the alignment. OG0006241 is stable (LRT 103 vs 105). OG0001128 ends with ω_s = 1.00, so the signal there is a neutral class. FFT-NS-2 is one alternative aligner. I did not test trimmed alignments or other tools for this set, so a stable result here does not exclude alignment error.

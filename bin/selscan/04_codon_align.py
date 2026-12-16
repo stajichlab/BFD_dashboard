@@ -22,6 +22,7 @@ CODON = dict(zip([a + b + c for a in "TCAG" for b in "TCAG" for c in "TCAG"],
                  "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"))
 MAXGAP, W, PRIV_FRAC, MIN_COD = 0.5, 15, 0.4, 150
 MIN_SEQ = int(os.environ.get("SEL_MIN_SEQ", "20"))   # phase 1 default 20; the secretome screen uses 10 (multi-copy groups with fewer taxa)
+MAFFT_ARGS = os.environ.get("SEL_MAFFT_ARGS", "--auto").split()   # alternative aligner settings, e.g. "--localpair --maxiterate 1000" (L-INS-i)
 ID_MIN = float(os.environ.get("SEL_ID_MIN", "0.30"))
 
 
@@ -37,7 +38,7 @@ def mafft(prot, tmp):
     fa = f"{tmp}/in.fa"
     with open(fa, "w") as f:
         for k, v in prot.items(): f.write(f">{k}\n{v}\n")
-    r = subprocess.run(["mafft", "--auto", "--thread", "1", "--quiet", fa], capture_output=True, text=True)
+    r = subprocess.run(["mafft"] + MAFFT_ARGS + ["--thread", "1", "--quiet", fa], capture_output=True, text=True)
     if r.returncode: raise RuntimeError(r.stderr[:200])
     d, n = {}, None
     for l in r.stdout.split("\n"):
