@@ -1,0 +1,28 @@
+{
+ "n_genomes_gate": 1984,
+ "boot": 1000,
+ "F1": {
+  "n_inter": 196886,
+  "n_genomes": 1984,
+  "rc": {
+   "auc_intron": 0.7220197451927649,
+   "auc_cds": 0.7900826002922259,
+   "auc_intergenic": 0.4958769658037825,
+   "margin_intron_minus_intergenic": 0.22614277938898242,
+   "margin_ci": [
+    0.21353369711629658,
+    0.23829847367697146
+   ]
+  },
+  "dshuf": {
+   "auc_intron": 0.639629166214265,
+   "auc_cds": 0.7547006777632118,
+   "auc_intergenic": 0.6148180661723983,
+   "margin_intron_minus_intergenic": 0.024811100041866707,
+   "margin_ci": [
+    0.021721346358667067,
+    0.027955792652381108
+   ]
+  }
+ }
+}
