@@ -170,3 +170,27 @@ Decision (2026-12-14): wait for the live run. Then:
 3. Run the merge (`run_BFD_merge.sh`, MERGE_IDP) so `idp.parquet` and `idp_summary.parquet` cover all genomes; write a manifest (none exists for the IDP tables).
 4. Check: every protein-coding genome has rows, or a documented empty output. A genome with an empty summary (no 30-aa run) is valid and is not "not run".
 5. Then D2: recompute the IDR figures and tables and replace them in place.
+
+## 11. Earlier IDR landscape work on branch `idp-domains` (found 2026-12-20; read by me, not re-run)
+
+Where: GitHub branch `idp-domains` (commits `40615dd`, `8c20267`, `e9d04f9`), worktree `BFD_dashboard/.claude/worktrees/idp-domains`, folder `docs/analyses/idp_domains/`. It was made on 2026-12-12 in another session. It was not merged and had no remote copy until 2026-12-17 (pushed as a backup).
+
+What it holds:
+- Landscape (scripts 01-07, "not pre-registered", first pass): IDR abundance, Pfam by IDR-fraction bin, segment placement, composition, phylogenetic signal on the candidate tree. Three Quarto pages `23_idr_abundance.qmd`, `24_idr_pfam.qmd`, `25_idr_placement_evolution.qmd`, **not rendered**. **Page numbers 23 to 25 are already used by the intron pages on `main`** (`23_intron_status.qmd` and others). They must be renumbered before any merge.
+- Follow-up checks A to E, with rules written before the run (`CHECKS_DESIGN.md`): A artifact audit (complete versus incomplete gene models; SignalP/DeepLoc targeting), B introns relative to IDRs, C paralog divergence of IDR content, D low complexity and homorepeats, E TF-family IDR excess against family size (phylogenetic contrasts, candidate tree).
+- Results committed in `results/checks/`: audit (A), paralog class summary (C), TF contrasts (E). Results for B and D exist as parquet in `Fungi_BFD_runs/analysis/idp_domains/` (`introns_idr_genome.parquet`, `lowcomplexity_genome.parquet`, dated 2026-12-12). I did not read B or D.
+
+Numbers I read from the files (not re-run; not checked against its decision rules except where stated):
+- A1: only 22 genomes qualified; median incomplete-minus-complete difference -0.022 (C-terminal) and -0.029 (N-terminal). Both are below its 0.03 rule.
+- A2: proteins with a SignalP call have **fewer** N-terminal IDRs than proteins without one (median rate ratio 0.36 over 1,677 genomes; C-terminal 0.72). Its rule tested for excess (ratio inside 0.9-1.1 = no excess). The result is a deficit.
+- C: per-class median partial rho between paralog IDR difference and dS ranges from -0.056 to +0.129 (24 classes listed in the first rows I read). I did not apply its rule.
+- E: 19 TF families tested; the log reports 12 with a link (q < 0.05 and |r| >= 0.15). Most contrasts are negative (for example Fungal_trans_2 r = -0.50). Tip-level and contrast signs differ for some families (Forkhead: tip rho +0.02, contrast r -0.21).
+
+Problems that carry over (same as section 3):
+- The README says the predictor and settings are "not recorded" and "no row = 0 (not confirmed)". Section 2 now records them (AIUPred 2.1, 0.5, 30 aa; no row means no run of 30 aa or more). The "no row = 0" rule is valid only inside processed genomes.
+- Genus representatives were taken as `is_genus_rep` with no processed-genome filter. 70 of 1,696 representatives had no `idp_summary` rows on the old table.
+
+Decisions to add (proposed; owner to confirm):
+1. D2 scope: after the data freeze, rerun `idp_domains` scripts 01-13 on processed genomes and replace the committed results and figures. Do not merge pages 23-25 as they are.
+2. Merge the idp_domains pages into the planned Disorder menu (section 5) instead of building a second set. Renumber.
+3. Overlaps with the pre-registration: A2 gives data for OC5 (targeting peptides) and A1 for OC4 (gene-model quality). E names TF families (`tf_inventory`), which can fix the TF set for OC2 in the pre-registration addendum. B and C are not in the organization pre-registration and stay as their own pre-registered checks.
