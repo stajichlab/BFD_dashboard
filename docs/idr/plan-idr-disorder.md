@@ -178,7 +178,7 @@ Where: GitHub branch `idp-domains` (commits `40615dd`, `8c20267`, `e9d04f9`), wo
 What it holds:
 - Landscape (scripts 01-07, "not pre-registered", first pass): IDR abundance, Pfam by IDR-fraction bin, segment placement, composition, phylogenetic signal on the candidate tree. Three Quarto pages `23_idr_abundance.qmd`, `24_idr_pfam.qmd`, `25_idr_placement_evolution.qmd`, **not rendered**. **Page numbers 23 to 25 are already used by the intron pages on `main`** (`23_intron_status.qmd` and others). They must be renumbered before any merge.
 - Follow-up checks A to E, with rules written before the run (`CHECKS_DESIGN.md`): A artifact audit (complete versus incomplete gene models; SignalP/DeepLoc targeting), B introns relative to IDRs, C paralog divergence of IDR content, D low complexity and homorepeats, E TF-family IDR excess against family size (phylogenetic contrasts, candidate tree).
-- Results committed in `results/checks/`: audit (A), paralog class summary (C), TF contrasts (E). Results for B and D exist as parquet in `Fungi_BFD_runs/analysis/idp_domains/` (`introns_idr_genome.parquet`, `lowcomplexity_genome.parquet`, dated 2026-12-12). I did not read B or D.
+- Results committed in `results/checks/`: audit (A), paralog class summary (C), TF contrasts (E). Results for B and D were parquet files in `Fungi_BFD_runs/analysis/idp_domains/` (dated 2026-12-12). They were summarised on 2026-12-20 (see below).
 
 Numbers I read from the files (not re-run; not checked against its decision rules except where stated):
 - A1: only 22 genomes qualified; median incomplete-minus-complete difference -0.022 (C-terminal) and -0.029 (N-terminal). Both are below its 0.03 rule.
@@ -194,3 +194,9 @@ Decisions to add (proposed; owner to confirm):
 1. D2 scope: after the data freeze, rerun `idp_domains` scripts 01-13 on processed genomes and replace the committed results and figures. Do not merge pages 23-25 as they are.
 2. Merge the idp_domains pages into the planned Disorder menu (section 5) instead of building a second set. Renumber.
 3. Overlaps with the pre-registration: A2 gives data for OC5 (targeting peptides) and A1 for OC4 (gene-model quality). E names TF families (`tf_inventory`), which can fix the TF set for OC2 in the pre-registration addendum. B and C are not in the organization pre-registration and stay as their own pre-registered checks.
+
+### 11a. Checks B and D, summarised 2026-12-20 (branch `idp-domains`, `CHECKS_RESULTS_B_D.md`)
+Rules applied as written. Read from the result parquet by `14_summarize_B_D.py`; not re-run by another method.
+- **B (introns and IDRs), 1,609 genomes:** median share of introns inside IDR segments 16.2%; median observed/expected 0.71 (matched null) and 0.73 (uniform null); 96.1% of genomes below 1. The rule counts 37 of 39 classes as associated (a depletion). The exceptions are Saccharomycetes (0.96) and Pichiomycetes (0.97). Caveats: 9 of 39 classes have fewer than 5 evaluable genomes (6 have one); `codon_position` base not checked.
+- **D (low complexity and homorepeats), 1,626 genomes:** SEG masks 20.8% of IDR residues against 3.9% in proteins without an IDR (expected by construction). The homorepeat rule (shuffle p below 0.01) cannot be met with 20 shuffles (smallest p 0.0476). Observed/expected ratios are unstable (near-zero expectation). Rerun with at least 1,000 shuffles and a stronger null before any claim.
+- **For the plan:** B is a candidate result for the Disorder pages after a rerun on the data freeze, with its own dated rule for the class-size floor. D needs a rerun. Neither enters the organization pre-registration.
