@@ -25,3 +25,11 @@ One point per genome (not per species). Data: `Fungi_BFD_runs/tables/gene_protei
 - Gene density uses the protein count, not the gene count. Genes with several proteins count more than once. Assembly length includes gaps (N bases). Assembly length is the whole assembly, so unannotated contigs lower the density.
 - Over all 24,243 plotted genomes, Spearman rho is +0.25 (mean length vs gene density) and -0.31 (mean length vs median intergenic distance). The sign differs between subphyla (see the summary table), so the pooled values mix taxon effects.
 - The fraction of gene pairs with negative distance (overlap) is about 1.6e-7 on average, so the distances are non-negative in practice.
+
+## Per-panel statistics on the facet plots (added)
+- Each panel shows Spearman rho, n, and q. `rho_helper.R` computes them with `cor.test(method = "spearman", exact = FALSE)`. The asymptotic p-value is used because the data have ties.
+- q is the Benjamini-Hochberg adjusted p-value. The family is the 13 panels of one figure, so each of the three figures is adjusted separately. The three figures are not adjusted together.
+- q is shown instead of p because 13 subphyla are tested per figure. The tables have both p and q (`subphylum_summary.tsv`: `p`, `q`; `subphylum_density_summary.tsv`: `p_*`, `q_*`).
+- For Pezizomycotina (protein count vs mean length), p underflows to 0 in double precision. The plot shows `q = <1e-300`. The table value is 0.
+- With n in the thousands, q is very small even for small rho (for example rho = 0.04, n = 13,492, q = 1.7e-05 for intergenic distance). Use rho for effect size, not q.
+- The tests treat each genome as independent. Genomes from the same genus or species share ancestry and are not independent. The q-values are therefore too small. No phylogenetic correction was applied.
