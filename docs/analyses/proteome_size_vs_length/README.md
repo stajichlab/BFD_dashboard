@@ -15,3 +15,13 @@ One point per genome (not per species). Data: `Fungi_BFD_runs/tables/gene_protei
 - `proteins_vs_meanlen_facet.png/.pdf`: faceted plot.
 - `proteins_vs_meanlen_colour.png`: single panel, coloured by subphylum.
 - `subphylum_summary.tsv`, `genome_protein_stats.tsv`: tables.
+
+## Gene density and intergenic distance (added)
+- `03_aggregate_density.py` computes per-genome assembly length (`asm_stats.total_length_bp`) and intergenic distance stats (count, mean, median, fraction of negative distances) from `gene_intergenic_distances.parquet` (242M rows). It writes `genome_density_stats.tsv`.
+- `04_plot_density.R` merges that table with `genome_protein_stats.tsv` and makes two faceted plots (loess line):
+  - `meanlen_vs_gene_density_facet.png/.pdf`: gene density = proteins per Mb of assembly (log x axis).
+  - `meanlen_vs_intergenic_facet.png/.pdf`: median distance between adjacent genes in bp (log x axis).
+- `subphylum_density_summary.tsv` has Spearman correlations per subphylum.
+- Gene density uses the protein count, not the gene count. Genes with several proteins count more than once. Assembly length includes gaps (N bases). Assembly length is the whole assembly, so unannotated contigs lower the density.
+- Over all 24,243 plotted genomes, Spearman rho is +0.25 (mean length vs gene density) and -0.31 (mean length vs median intergenic distance). The sign differs between subphyla (see the summary table), so the pooled values mix taxon effects.
+- The fraction of gene pairs with negative distance (overlap) is about 1.6e-7 on average, so the distances are non-negative in practice.
