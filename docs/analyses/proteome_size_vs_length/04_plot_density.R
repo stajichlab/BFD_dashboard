@@ -19,7 +19,7 @@ mk <- function(xv, xl, ttl, logx, f) {
     geom_label(data = ps, aes(x = Inf, y = Inf, label = txt), hjust = 1, vjust = 1, size = 2.8, lineheight = .9, fill = "white", alpha = .75, linewidth = 0, inherit.aes = FALSE) +
     facet_wrap(~lab, scales = "free_x") +
     labs(x = xl, y = "Mean protein length (aa)", title = ttl,
-         subtitle = paste0("One point per genome; subphyla with >= 50 genomes (", nrow(y), " genomes); Spearman rho; q = BH-adjusted p across panels; red = loess")) + th
+         subtitle = paste0("One point per genome; subphyla with >= 50 genomes (", nrow(y), " genomes); Spearman rho per panel; red = loess")) + th
   if (logx) p <- p + scale_x_log10(labels = scales::label_number(scale_cut = scales::cut_short_scale()))
   ggsave(file.path(od, paste0(f, ".png")), p, width = 12, height = 9, dpi = 200)
   ggsave(file.path(od, paste0(f, ".pdf")), p, width = 12, height = 9)

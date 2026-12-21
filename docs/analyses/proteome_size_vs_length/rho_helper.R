@@ -7,6 +7,6 @@ panel_stats <- function(d, xv, yv) {
   }, by = lab]
   s[, q := p.adjust(p, method = "BH")]
   fq <- function(v) ifelse(v < 1e-300, "<1e-300", ifelse(v < 1e-3, sprintf("%.1e", v), sprintf("%.3f", v)))
-  s[, txt := sprintf("rho = %.2f\nn = %s\nq = %s", rho, formatC(n, big.mark = ",", format = "d"), fq(q))]
+  s[, txt := sprintf("rho = %.2f\nn = %s", rho, formatC(n, big.mark = ",", format = "d"))]
   s
 }

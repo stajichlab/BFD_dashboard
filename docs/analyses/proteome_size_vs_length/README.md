@@ -27,9 +27,8 @@ One point per genome (not per species). Data: `Fungi_BFD_runs/tables/gene_protei
 - The fraction of gene pairs with negative distance (overlap) is about 1.6e-7 on average, so the distances are non-negative in practice.
 
 ## Per-panel statistics on the facet plots (added)
-- Each panel shows Spearman rho, n, and q. `rho_helper.R` computes them with `cor.test(method = "spearman", exact = FALSE)`. The asymptotic p-value is used because the data have ties.
-- q is the Benjamini-Hochberg adjusted p-value. The family is the 13 panels of one figure, so each of the three figures is adjusted separately. The three figures are not adjusted together.
-- q is shown instead of p because 13 subphyla are tested per figure. The tables have both p and q (`subphylum_summary.tsv`: `p`, `q`; `subphylum_density_summary.tsv`: `p_*`, `q_*`).
-- For Pezizomycotina (protein count vs mean length), p underflows to 0 in double precision. The plot shows `q = <1e-300`. The table value is 0.
-- With n in the thousands, q is very small even for small rho (for example rho = 0.04, n = 13,492, q = 1.7e-05 for intergenic distance). Use rho for effect size, not q.
-- The tests treat each genome as independent. Genomes from the same genus or species share ancestry and are not independent. The q-values are therefore too small. No phylogenetic correction was applied.
+- Each panel shows Spearman rho and n. `rho_helper.R` computes them with `cor.test(method = "spearman", exact = FALSE)`. The asymptotic p-value is used because the data have ties.
+- p and q are not printed on the plots. They are in the tables (`subphylum_summary.tsv`: `p`, `q`; `subphylum_density_summary.tsv`: `p_*`, `q_*`). q is the Benjamini-Hochberg adjusted p-value over the 13 panels of one figure. Each figure is adjusted separately.
+- Reason for leaving them off the plots: with n in the thousands, q is very small even for small rho (for example rho = 0.04, n = 13,492, q = 1.7e-05 for intergenic distance). Use rho for effect size.
+- For Pezizomycotina (protein count vs mean length), p underflows to 0 in double precision. The table value is 0.
+- The tests treat each genome as independent. Genomes from the same genus or species share ancestry and are not independent. The p and q values are therefore too small. No phylogenetic correction was applied.

@@ -18,7 +18,7 @@ p <- ggplot(y, aes(n_proteins, mean_len)) +
   scale_x_continuous(labels = scales::label_number(scale_cut = scales::cut_short_scale())) +
   labs(x = "Number of predicted proteins per genome", y = "Mean protein length (aa)",
        title = "Proteome size vs mean protein length, by subphylum",
-       subtitle = paste0("One point per genome; subphyla with >= 50 genomes (", nrow(y), " of ", nrow(x), " genomes)\nSpearman rho; q = Benjamini-Hochberg adjusted p across the panels; red = linear fit")) +
+       subtitle = paste0("One point per genome; subphyla with >= 50 genomes (", nrow(y), " of ", nrow(x), " genomes)\nSpearman rho per panel; red = linear fit")) +
   theme_bw(base_size = 11) + theme(strip.background = element_blank(), strip.text = element_text(face = "bold"))
 ggsave(file.path(od, "proteins_vs_meanlen_facet.png"), p, width = 12, height = 9, dpi = 200)
 ggsave(file.path(od, "proteins_vs_meanlen_facet.pdf"), p, width = 12, height = 9)
