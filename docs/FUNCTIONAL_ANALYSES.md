@@ -43,7 +43,7 @@ Started: 2026-11-10. This page tracks the exploratory analyses run against the f
   | `pfam` | 23,410 genomes; 42 genomes with proteins have no Pfam rows |
   | BUSCO (`fungi_odb12`) | About 75–80% in budding yeasts, from real gene loss |
   | `SUBPHYLUM` | Mostly empty; use CLASS and ORDER |
-  | `gene_introns.codon_position`, `codon_frame` | **Fixed 2026-11-11.** The table was off by one exon until `gene_introns.parquet` of 2026-11-08 (Fungi_BFD commit `34c8d14`). Since the 2026-11-11 rebuild the columns are correct: query `gene_introns` directly. For 5'-partial models (`has_start_codon = 'FALSE'`) the phase depends on the first CDS frame and was not independently checked |
+  | `gene_introns.codon_position`, `codon_frame` | **Fixed 2026-11-11.** The table was off by one exon until `gene_introns.parquet` of 2026-11-08 (Fungi_BFD commit `34c8d14`). Since the 2026-11-11 rebuild the columns are correct: query `gene_introns` directly. For 5'-partial models (`has_start_codon = 'FALSE'`) the phase follows the first CDS frame. All introns checked 2026-12-22: [report](intron_survey/2026-12-22/codon_position_check.md) |
 
 - **Reporting standard (every analysis):**
   - Include figures (PNG, embedded in the report) and tables.

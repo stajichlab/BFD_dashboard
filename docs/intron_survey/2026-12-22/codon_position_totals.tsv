@@ -1,0 +1,11 @@
+genomes	24343
+introns	528731067
+coding	528731067
+position_ok	528648022
+frame_ok	528551663
+both_ok	528551663
+coding_null	0
+equals_next_exon	0
+short_by_1_or_2	179404
+no_gap	0
+no_gap_with_value	0
