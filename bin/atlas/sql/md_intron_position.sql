@@ -10,7 +10,8 @@
 --   follows the intron (so the last intron of every transcript reports the
 --   full CDS length and phase 0). Fixed in Fungi_BFD
 --   nextflow/bin/build_genestats_table.py; until gene_introns is rebuilt,
---   positions are recomputed here from gene_CDS:
+--   positions are recomputed here from gene_CDS (rebuilt table checked 2026-12-22:
+--   correct, see docs/intron_survey/2026-12-22/codon_position_check.md):
 --     cum      = coding bases 5' of the intron (running sum of CDS segment lengths)
 --     phase    = cum % 3            (0 between codons, 1 after base 1, 2 after base 2)
 --     rel_pos  = cum / CDS_length   (0 = start codon, 1 = stop codon)

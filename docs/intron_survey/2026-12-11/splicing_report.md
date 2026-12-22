@@ -5,6 +5,8 @@ Script: `bin/intron_placement.py`. Input: `gene_CDS` for the 468 Tier A genomes 
 ## Check of the stored phase column
 The stored `codon_frame` equals the recomputed phase for 99.968% of the 14,200,648 introns tested (`placement_check.txt`). The view comment in `bfd_compat_views.sql` says the column is off by one exon. That does not hold for the current table in Tier A. I did not test genomes outside Tier A.
 
+Update 2026-12-22: `codon_position` and `codon_frame` were tested for all 528,731,067 introns in 24,343 genomes. Both are correct. The small remainder (0.034%) is short by 1 or 2 nt because the table skips an incomplete first codon. See `../2026-12-22/codon_position_check.md`.
+
 ## Per phylum (medians over genomes; phase = fraction of introns in each phase)
 Relative position = CDS length before the intron / total CDS length. "First 20%" = fraction of introns with relative position <= 0.2. "Single" = median relative position of the one intron in genes that have exactly one intron. First intron nt = median distance from CDS start to the first intron.
 

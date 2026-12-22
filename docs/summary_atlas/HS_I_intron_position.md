@@ -8,6 +8,8 @@ Status: **pilot**, run 2026-11-09 on the MotherDuck copy of BFD (`md:bfd`, snaps
 
 `codon_position` and `codon_frame` hold the CDS offset at the end of the exon *after* the intron, so the last intron of every transcript reports the full CDS length and phase 0 (stored phase 0 share: 60.7 % of 508.6 M introns). In *S. cerevisiae* F0200A73, 0 of 392 introns match the position recomputed from `gene_CDS` (query I0). Fixed in `Fungi_BFD/nextflow/bin/build_genestats_table.py` with a fixture test (`nextflow/tests/test_genestats_intron_position.py`); `gene_introns` needs a rebuild. Everything below recomputes position from `gene_CDS` and does not use the stored columns.
 
+Update 2026-12-22: the rebuilt table (2026-12-03) is correct for all introns. See [the check](../intron_survey/2026-12-22/codon_position_check.md).
+
 ## Hypotheses
 
 | ID | Hypothesis | Supports | Falsifies |

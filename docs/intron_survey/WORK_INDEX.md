@@ -8,6 +8,7 @@ Branches: `intron-analysis` (code, plans, reports; main checkout `/bigdata/staji
 | Reports (trends, motifs, placement, ncRNA, introner null, gate) | `docs/intron_survey/2026-12-11/` (start with `intron_analysis_report.md`) |
 | Phase 2 gate | `docs/intron_survey/2026-12-11/phase2_gate_report.md`. Failed condition 1 for both nulls. Encoder dropped by the spec rule. |
 | Orthology and intronfate (64, 98 and 67 non-Ascomycota genomes, junction support) | `docs/orthology/` (plan with addenda and results: `intronfate_plan.md`) |
+| `codon_position` / `codon_frame` check, all introns (2026-12-22) | `docs/intron_survey/2026-12-22/codon_position_check.md`. Both columns are correct. |
 | Site pages | `docs/quarto_summary/23_` to `31_intron_*.qmd` (on `main`) |
 
 ## Open items (none started unless noted)
