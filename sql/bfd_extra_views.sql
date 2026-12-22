@@ -305,3 +305,26 @@ COMMENT ON VIEW v_genome_truncation IS 'One row per genome: n_transcripts, n_par
 -- v_gene_introns_phase was removed on 2026-11-17: gene_introns.parquet was rebuilt on 2026-11-11 with Fungi_BFD
 -- commit 34c8d14, so codon_position and codon_frame are correct in the table. Query gene_introns directly
 -- (docs/BFD_VIEW_REVIEW.md section 4.3).
+
+-- ---------------------------------------------------------------------------
+-- v_infernal_rfam_tagged: infernal_rfam with the standard genome key
+-- ---------------------------------------------------------------------------
+-- Pattern/trap (2026-12-22): infernal_rfam is the only genome-keyed BFD table without
+-- species_prefix. It keys genomes by genome_out, the genome_annotation <out> name
+-- ('Schizosaccharomyces_japonicus_CBS5679'), so a join on species_prefix or on
+-- split_part(transcript_id,'_',1) returns zero rows and looks like a clean negative result.
+-- The <out> name is sanitise(SPECIES || '_' || STRAIN): every character outside [A-Za-z0-9_.-]
+-- becomes '_', and runs of '_' collapse. Rebuilding it from species maps 4,590 of the 4,745
+-- scanned genomes (96.7%), with no genome_out mapping to two LOCUSTAGs (checked 2026-12-22).
+-- Clan-competition losers are dropped here, as in v_infernal_hits; use infernal_rfam for all rows.
+-- The proper fix is to write species_prefix at merge time (Fungi_BFD MERGE_INFERNAL); an earlier
+-- build had the column. Until then, join through this view.
+CREATE OR REPLACE VIEW v_infernal_rfam_tagged AS
+SELECT s.LOCUSTAG AS species_prefix, h.*
+FROM infernal_rfam h
+JOIN (SELECT LOCUSTAG,
+             regexp_replace(regexp_replace(SPECIES || '_' || STRAIN, '[^A-Za-z0-9_.-]', '_', 'g'),
+                            '_+', '_', 'g') AS genome_out
+      FROM species WHERE SPECIES IS NOT NULL AND STRAIN IS NOT NULL) s USING (genome_out)
+WHERE h.olp IN ('*', '^');
+COMMENT ON VIEW v_infernal_rfam_tagged IS 'infernal_rfam with species_prefix (= species.LOCUSTAG) added, clan-competition losers dropped (olp in ''*'',''^''). infernal_rfam itself keys genomes by genome_out, the genome_annotation <out> name, not by LOCUSTAG, so joins to any other table must go through this view. Covers 4,590 of 4,745 scanned genomes; the other 155 <out> names are not reconstructible from species. Rfam coverage is partial: 4,589 of 24,343 genomes have any scan. Intron labelling built on this view: docs/intron_survey/2026-12-22/rfam_intron_join.md.';
