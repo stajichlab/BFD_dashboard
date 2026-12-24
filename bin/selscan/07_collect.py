@@ -29,7 +29,7 @@ om = ok.omega_M0.describe(percentiles=[.05, .25, .5, .75, .95])
 om.to_csv(f"{a.out}/omega_distribution.tsv", sep="\t", header=["omega_M0"])
 L = [f"genes in result files: {n_all}; status ok: {len(ok)}; other: {n_all - len(ok)} ({d[d.status != 'ok'].status.value_counts().to_dict()})",
      f"LRT below -{NEG_TOL} (optimizer failure, set to non-significant): {neg}; genes flagged: {int(ok.optimizer_failure.sum())}; smaller negative values are clipped to 0 as numerical noise",
-     f"omega_M0 (whole-gene, 30 Onygenales): median {om['50%']:.4f}, 5-95% {om['5%']:.4f}-{om['95%']:.4f}",
+     f"omega_M0 (whole-gene, {int(ok.n_taxa.median())} taxa median): median {om['50%']:.4f}, 5-95% {om['5%']:.4f}-{om['95%']:.4f}",
      f"tree_length_dS: median {ok.tree_length_dS.median():.1f}; genes with dS tree length > 50: {(ok.tree_length_dS > 50).sum()}"]
 for t in ("M7_M8", "M1a_M2a"):
     for qq in (0.05, 0.01):

@@ -1,6 +1,6 @@
 # Onygenales positive-selection screen, phase 1 (site-model screen)
 
-Status: DRAFT, not yet approved. Date: 2026-12-12. Nothing built from this document yet.
+Status: BUILT. Date: 2026-12-12. Phases 1-3 were run from this document; the running log, including every departure from the design, is `docs/analyses/onygenales_selection/README.md`. Departures worth knowing before reading this design: the Eurotiales and Chaetothyriales outgroups were dropped from the codeml taxon set (dS saturation and a species-tree placement problem; README steps 5-6), the "non-goals" of phase 2 (branch-site tests) were run after all, and a third phase on secreted multi-copy orthogroups was added.
 
 ## Intent
 The Drk1 analysis (docs/analyses/hhk_drk1) asked whether dimorphic Onygenales carry a protein-level change. One gene cannot be interpreted without a genome-wide reference. This screen gives that reference and finds genes under positive selection in the Onygenales in general.
