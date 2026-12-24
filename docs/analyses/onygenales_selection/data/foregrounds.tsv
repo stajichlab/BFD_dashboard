@@ -1,0 +1,5 @@
+name	genera	mode	role
+AJE6	Blastomyces,Histoplasma,Emergomyces,Paracoccidioides,Helicocarpus,Emmonsiellopsis	clade	dimorphic (Ajellomycetaceae; stem branch plus all branches inside the clade)
+COCC1	Coccidioides	terminal	dimorphic (independent origin; one genus, terminal branch only; secondary, see Drk1 C-8d)
+DERM4	Epidermophyton,Nannizzia,Trichophyton,Microsporum	clade	control, non-dimorphic dermatophytes (stem plus inside)
+GYMNO6	Arachniotus,Ophidiomyces,Gymnascella,Sporendonema,Malbranchea,Verweija	clade	control, non-dimorphic, size-matched to AJE6 (stem plus inside)

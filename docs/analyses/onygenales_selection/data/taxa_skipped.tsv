@@ -1,0 +1,67 @@
+LOCUSTAG	SPECIES	ord	skip
+F1B3E81C	Arthroderma sp. PD_2	Onygenales	busco<90
+FA9E2146	Ascosphaera acerosa	Onygenales	busco<90
+FD2F0C02	Ascosphaera aggregata	Onygenales	busco<90
+F6722287	Ascosphaera apis	Onygenales	busco<90
+F85F86CD	Ascosphaera atra	Onygenales	busco<90
+F5111BC2	Ascosphaera pollenicola	Onygenales	busco<90
+F40BB82B	Aspergillaceae sp.	Eurotiales	busco<90
+FA655CEF	Aspergillus croceus	Eurotiales	busco<90
+F52C3C6C	Aspergillus flavus	Eurotiales	busco<90
+F2B0D8FF	Aspergillus flavus	Eurotiales	busco<90
+F805643B	Aspergillus flavus	Eurotiales	busco<90
+FAEA157D	Aspergillus fumigatus	Eurotiales	busco<90
+F2446433	Aspergillus niger	Eurotiales	busco<90
+FBD74D3C	Aspergillus parasiticus	Eurotiales	busco<90
+F866FB1A	Aspergillus sp.	Eurotiales	busco<90
+F9D90F9D	Aspergillus sp. DX121-18F	Eurotiales	busco<90
+F6B43774	Aspergillus sp. R109-04A	Eurotiales	busco<90
+FAC22076	Aspergillus terreus	Eurotiales	busco<90
+F681E50E	Aspergillus terreus	Eurotiales	busco<90
+F03A1EB4	Aspergillus tubingensis	Eurotiales	busco<90
+F4759A4B	Blastomyces percursus	Onygenales	busco<90
+F933012B	Blastomyces silverae	Onygenales	busco<90
+F877AA06	Exophiala dermatitidis	Chaetothyriales	busco<90
+F8922867	Exophiala dermatitidis	Chaetothyriales	busco<90
+F80068E2	Exophiala dermatitidis	Chaetothyriales	busco<90
+F02983D3	Exophiala dermatitidis	Chaetothyriales	busco<90
+FDB21F4C	Exophiala sp.	Chaetothyriales	busco<90
+FD58A09B	Exophiala sp. BO6	Chaetothyriales	busco<90
+FC520184	Exophiala xenobiotica	Chaetothyriales	busco<90
+FE29603C	Microsporum canis	Onygenales	busco<90
+FB6ACE43	Microsporum canis	Onygenales	busco<90
+FAD219BA	Neophaeococcomyces mojaviensis	Chaetothyriales	busco<90
+F0661153	Paecilomyces variotii	Eurotiales	busco<90
+FC3CA7AA	Paracoccidioides brasiliensis	Onygenales	excluded
+FF034B44	Penicillium arizonense	Eurotiales	busco<90
+F8D94EA9	Penicillium cf. chrysogenum	Eurotiales	busco<90
+F9C7733F	Penicillium roqueforti	Eurotiales	busco<90
+F75CE3CA	Penicillium roqueforti	Eurotiales	busco<90
+FA91BDA9	Penicillium roqueforti	Eurotiales	busco<90
+FA584771	Penicillium rubens	Eurotiales	busco<90
+F69CD7EB	Penicillium salamii	Eurotiales	busco<90
+F71FF310	Penicillium sclerotiorum	Eurotiales	busco<90
+FCE8A7C3	Penicillium sp.	Eurotiales	busco<90
+FD209798	Penicillium sp. B98-03	Eurotiales	busco<90
+F93596FF	Penicillium sp. M121-12C	Eurotiales	busco<90
+F0BF4707	Sporendonema sp.	Onygenales	busco<90
+F0913B83	Talaromyces marneffei	Eurotiales	busco<90
+F18F5C40	Trichophyton mentagrophytes	Onygenales	busco<90
+F6C88D81	uncultured Arthrodermataceae	Onygenales	busco<90
+F4952D19	Chaetothyriales sp.	Chaetothyriales	busco<90
+F02F98C7	Coccidioides immitis	Onygenales	busco<90
+F5137AA2	Coccidioides posadasii	Onygenales	busco<90
+F6862F87	Coccidioides posadasii	Onygenales	busco<90
+FF12F13B	Coccidioides posadasii	Onygenales	busco<90
+F0194F85	Coccidioides posadasii	Onygenales	busco<90
+F59AC2D1	Coccidioides posadasii	Onygenales	busco<90
+F1556209	Cyphellophora europaea	Chaetothyriales	busco<90
+FD87E216	Cyphellophora europaea	Chaetothyriales	busco<90
+F3A48AEF	Cyphellophora europaea	Chaetothyriales	busco<90
+F8825BED	Cyphellophora europaea	Chaetothyriales	busco<90
+F0043229	Herpotrichiellaceae sp.	Chaetothyriales	busco<90
+F983EB93	Herpotrichiellaceae sp.	Chaetothyriales	busco<90
+F93C8A29	Herpotrichiellaceae sp.	Chaetothyriales	busco<90
+FD722CC6	Herpotrichiellaceae sp.	Chaetothyriales	busco<90
+F70E3386	Histoplasma capsulatum	Onygenales	busco<90
+F7F57E82	Histoplasma mississippiense	Onygenales	busco<90

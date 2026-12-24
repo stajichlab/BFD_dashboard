@@ -1,0 +1,5 @@
+name	genera	mode	role
+AJE6_STEM	Blastomyces,Histoplasma,Emergomyces,Paracoccidioides,Helicocarpus,Emmonsiellopsis	stem	dimorphic: stem branch of the Ajellomycetaceae clade only
+TERM_HIS	Histoplasma	terminal	dimorphic genus, terminal branch
+TERM_BLA	Blastomyces	terminal	dimorphic genus, terminal branch
+TERM_PAR	Paracoccidioides	terminal	dimorphic genus, terminal branch
