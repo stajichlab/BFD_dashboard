@@ -3,10 +3,10 @@
 # secreted orthogroups, using each gene's own fitted gene tree, kappa, codon frequencies and beta classes.
 # Run after the secretome screen has been collected (workflows/selscan_20_collect_secretome.sh).
 #SBATCH --job-name=sel29
-#SBATCH -p short
+#SBATCH -p epyc
 #SBATCH -c 1
 #SBATCH --mem=8G
-#SBATCH -t 04:00:00
+#SBATCH -t 08:00:00
 #SBATCH -o /bigdata/stajichlab/shared/projects/BFD/BFD_dashboard/logs/selscan_29_%j.log
 set -euo pipefail
 module load paml/4.10.10
