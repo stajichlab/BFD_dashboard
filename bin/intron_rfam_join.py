@@ -7,13 +7,16 @@ WHY A JOIN AND NOT A NEW cmscan RUN
   covered genome for the cost of a query. The 2026-12-11 pilot instead scanned 500 sampled introns
   per genome (219,472 introns, 468 genomes); this join covers all introns of 4,590 genomes.
 
-THE GENOME KEY IS THE TRAP
-  Every other BFD table keys genomes by LOCUSTAG (species_prefix, or split_part(transcript_id,'_',1)).
-  infernal_rfam keys them by genome_out, the genome_annotation <out> name, e.g.
-  'Schizosaccharomyces_japonicus_CBS5679'. There is no stored mapping. This script rebuilds it from
-  samples.csv as sanitise(SPECIES + '_' + STRAIN) and CHECKS it, instead of trusting it:
-    - a genome_out that maps to no LOCUSTAG, or to more than one, is reported and dropped;
-    - the match rate is printed, so a change in the <out> naming rule shows up as a fall in coverage.
+THE GENOME KEY (fixed upstream 2026-12-24)
+  infernal_rfam now carries species_prefix = LOCUSTAG, like every other genome-level BFD table,
+  so this joins directly and rebuilds no mapping.
+
+  Until Fungi_BFD #150 it keyed genomes by genome_out, the genome_annotation <out> name
+  ('Schizosaccharomyces_japonicus_CBS5679'), with no stored mapping. This script reconstructed it
+  from samples.csv as sanitise(SPECIES + '_' + STRAIN). That reconstruction could only ever be
+  partial: it required STRAIN to be non-null, so it dropped 155 of the 4,745 scanned genomes.
+  RUN_INFERNAL now names its output by LOCUSTAG and the merge reads the key off the file name, so
+  the reconstruction, its ambiguity check and its coverage print are all gone.
 
 CLAN COMPETITION
   infernal_rfam keeps clan-competition losers. Counting them inflates a locus into several hits.
@@ -30,7 +33,10 @@ Needs duckdb. Run in a SLURM job."""
 import argparse, glob, os, duckdb
 
 p = argparse.ArgumentParser()
-p.add_argument("--tables"); p.add_argument("--samples"); p.add_argument("--prefixes")
+p.add_argument("--tables"); p.add_argument("--prefixes")
+# --samples is now optional, and only cross-checks that every scanned genome is still
+# in samples.csv. The join itself no longer needs it.
+p.add_argument("--samples")
 p.add_argument("--combine"); p.add_argument("--out", required=True); p.add_argument("--families")
 p.add_argument("--all-olp", action="store_true")
 a = p.parse_args()
@@ -50,27 +56,29 @@ if a.combine:
         print(k, int(v or 0), sep="\t")
     raise SystemExit
 
-# --- mapping, with checks -------------------------------------------------
-c.execute(f"""create table m as select LOCUSTAG,
-    regexp_replace(regexp_replace(SPECIES || '_' || STRAIN, '[^A-Za-z0-9_.-]', '_', 'g'), '_+', '_', 'g') genome_out
-  from read_csv('{a.samples}', header=true, all_varchar=true)
-  where LOCUSTAG is not null and SPECIES is not null and STRAIN is not null""")
-dup = c.execute("select count(*) from (select genome_out from m group by 1 having count(distinct LOCUSTAG) > 1)").fetchone()[0]
-c.execute("delete from m where genome_out in (select genome_out from m group by 1 having count(distinct LOCUSTAG) > 1)")
-c.execute(f"""create table cov as select distinct m.LOCUSTAG from m
-  join (select distinct genome_out from read_parquet('{a.tables}/infernal_rfam.parquet')) r using (genome_out)""")
-tot, mapped = c.execute(f"""select (select count(distinct genome_out) from read_parquet('{a.tables}/infernal_rfam.parquet')),
-   (select count(*) from (select distinct genome_out from read_parquet('{a.tables}/infernal_rfam.parquet')) r join m using (genome_out))""").fetchone()
-print(f"rfam genomes {tot}; mapped to LOCUSTAG {mapped}; ambiguous genome_out dropped {dup}", flush=True)
+# --- which genomes have a scan at all -------------------------------------
+# species_prefix IS the LOCUSTAG, so this is the whole mapping step now.
+c.execute(f"""create table cov as
+  select distinct species_prefix as LOCUSTAG from read_parquet('{a.tables}/infernal_rfam.parquet')""")
+tot = c.execute("select count(*) from cov").fetchone()[0]
+print(f"rfam genomes {tot} (keyed by species_prefix = LOCUSTAG)", flush=True)
+# A scanned genome missing from samples.csv means the store and samples.csv disagree. Say so
+# instead of dropping it quietly -- the failure the old <out> reconstruction used to hide.
+if a.samples:
+    orphan = c.execute(f"""select count(*) from cov where LOCUSTAG not in
+      (select LOCUSTAG from read_csv('{a.samples}', header=true, all_varchar=true)
+       where LOCUSTAG is not null)""").fetchone()[0]
+    if orphan:
+        print(f"WARNING: {orphan} scanned genomes are not in samples.csv", flush=True)
 
 olp = "" if a.all_olp else "and olp in ('*','^')"
 first = True
 for pre in a.prefixes.split(","):
     w = f"transcript_id >= '{pre}' and transcript_id < '{pre}~'"
     c.execute(f"""create or replace temp table r as
-      select m.LOCUSTAG tag, h.contig, least(h.seq_from, h.seq_to) s, greatest(h.seq_from, h.seq_to) e, h.target_name
-      from read_parquet('{a.tables}/infernal_rfam.parquet') h join m using (genome_out)
-      where m.LOCUSTAG >= '{pre}' and m.LOCUSTAG < '{pre}~' {olp}""")
+      select h.species_prefix tag, h.contig, least(h.seq_from, h.seq_to) s, greatest(h.seq_from, h.seq_to) e, h.target_name
+      from read_parquet('{a.tables}/infernal_rfam.parquet') h
+      where h.species_prefix >= '{pre}' and h.species_prefix < '{pre}~' {olp}""")
     c.execute(f"""create or replace temp table i as select intron_id, split_part(transcript_id,'_',1) tag, chrom,
       start, "end", "end"-start+1 len from read_parquet('{a.tables}/gene_introns.parquet') where {w}""")
     # one row per intron x hit; an intron can meet several models

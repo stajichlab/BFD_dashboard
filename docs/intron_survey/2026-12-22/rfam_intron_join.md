@@ -23,6 +23,17 @@ It then checks the mapping instead of trusting it:
 Result: 4,590 of 4,745 `genome_out` values map (96.7%). The 155 that do not are not in `samples.csv`
 under that name; the cause was not investigated.
 
+> **Update 2026-12-24 — the cause, and the fix.** The 155 were not missing from `samples.csv`. They
+> had **no strain**. `v_infernal_rfam_tagged` required `STRAIN IS NOT NULL`, so a genome with an
+> empty strain could not be reconstructed and was dropped with no error. Measured over the 4,733
+> genomes now in the Infernal store: **152 have an empty STRAIN, 0 are absent from `samples.csv`**.
+>
+> This is fixed at the source. Fungi_BFD #150 makes `RUN_INFERNAL` write
+> `<LOCUSTAG>.rfam.tblout.gz`, and the merge reads the key off the file name, so `infernal_rfam`
+> now carries `species_prefix` like every other genome-level table. `genome_out` is gone, the
+> reconstruction in `bin/intron_rfam_join.py` is gone, and `v_infernal_rfam_tagged` was removed.
+> Re-running this join after the next merge should cover all scanned genomes, not 96.7% of them.
+
 ## Two correctness points
 
 **Clan competition.** `infernal_rfam` keeps clan-competition losers. Counting them turns one locus
@@ -83,3 +94,6 @@ records this, and an earlier build did have the column. Adding `species_prefix =
 merge time, in the Fungi_BFD `MERGE_INFERNAL` step, would remove the reconstruction above and make
 the table join like every other one. Until then `v_infernal_rfam_tagged` (in `sql/bfd_extra_views.sql`)
 supplies the key. It exposes 1,196,031 winner hits in 4,590 genomes (of 1,395,965 rows in all).
+
+> **Done 2026-12-24.** `MERGE_INFERNAL` writes `species_prefix` (Fungi_BFD #150) and the view was
+> removed. Join `infernal_rfam` directly, adding `WHERE olp IN ('*','^')` for winners only.
