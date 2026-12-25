@@ -1,0 +1,16 @@
+trait_a	trait_b	pic_r	n_contrasts	tip_pearson_r
+pct_ge30	mean_f_all0	0.9795	1660	0.9953
+pct_ge30	pct_no_pfam	0.0657	1660	0.1799
+pct_ge30	log_n_prot	-0.2780	1660	-0.0314
+pct_ge30	gc_pct	0.0838	1660	0.4942
+pct_ge30	log_median_len	0.0868	1660	0.2389
+mean_f_all0	pct_no_pfam	-0.0066	1660	0.1646
+mean_f_all0	log_n_prot	-0.2581	1660	-0.0113
+mean_f_all0	gc_pct	0.1273	1660	0.5115
+mean_f_all0	log_median_len	0.1237	1660	0.2433
+pct_no_pfam	log_n_prot	0.4686	1660	0.7282
+pct_no_pfam	gc_pct	-0.2988	1660	-0.0515
+pct_no_pfam	log_median_len	-0.8030	1660	-0.7104
+log_n_prot	gc_pct	-0.0332	1660	0.0308
+log_n_prot	log_median_len	-0.2840	1660	-0.5140
+gc_pct	log_median_len	0.2482	1660	0.3150
