@@ -200,8 +200,17 @@ def v01(ctx):
              'tf_inventory': ('species_prefix', 'tf_inventory.parquet'), 'cazy.overview': ('species_prefix', 'cazy.overview.parquet'),
              'cazy.cazymes_hmm': ('species_prefix', 'cazy.cazymes_hmm.parquet'),
              'signalp.signal_peptide': ('species_prefix', 'signalp.signal_peptide.parquet'),
-             'targetP': ('species_prefix', 'targetP.parquet'), 'infernal_rfam': ('genome_out', 'infernal_rfam.parquet'),
+             'targetP': ('species_prefix', 'targetP.parquet'),
              'wgd.ks.summary': ('species_prefix', 'wgd.ks.summary.parquet')}
+    # infernal_rfam changed key: it used genome_out (the genome_annotation <out> name) until
+    # Fungi_BFD #150 made RUN_INFERNAL name its output by LOCUSTAG, after which the merge writes
+    # species_prefix and drops genome_out. Read whichever the file on disk actually has, so this
+    # renders both before and after the next MERGE_INFERNAL rather than depending on the order.
+    inf = f'{T}/infernal_rfam.parquet'
+    if os.path.exists(inf):
+        cols = {r[0] for r in ctx.con.execute(f"DESCRIBE SELECT * FROM '{inf}'").fetchall()}
+        small['infernal_rfam'] = ('species_prefix' if 'species_prefix' in cols else 'genome_out',
+                                  'infernal_rfam.parquet')
     for t, (k, f) in small.items():
         n, r = ctx.con.execute(f"SELECT count(DISTINCT {k}), count(*) FROM '{T}/{f}'").fetchone()
         rows.append({'table': t, 'key': k, 'n_genomes': n, 'n_rows': r, 'source': 'measured at render'})

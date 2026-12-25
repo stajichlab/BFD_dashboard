@@ -307,24 +307,22 @@ COMMENT ON VIEW v_genome_truncation IS 'One row per genome: n_transcripts, n_par
 -- (docs/BFD_VIEW_REVIEW.md section 4.3).
 
 -- ---------------------------------------------------------------------------
--- v_infernal_rfam_tagged: infernal_rfam with the standard genome key
+-- v_infernal_rfam_tagged: REMOVED 2026-12-24
 -- ---------------------------------------------------------------------------
--- Pattern/trap (2026-12-22): infernal_rfam is the only genome-keyed BFD table without
--- species_prefix. It keys genomes by genome_out, the genome_annotation <out> name
--- ('Schizosaccharomyces_japonicus_CBS5679'), so a join on species_prefix or on
--- split_part(transcript_id,'_',1) returns zero rows and looks like a clean negative result.
--- The <out> name is sanitise(SPECIES || '_' || STRAIN): every character outside [A-Za-z0-9_.-]
--- becomes '_', and runs of '_' collapse. Rebuilding it from species maps 4,590 of the 4,745
--- scanned genomes (96.7%), with no genome_out mapping to two LOCUSTAGs (checked 2026-12-22).
--- Clan-competition losers are dropped here, as in v_infernal_hits; use infernal_rfam for all rows.
--- The proper fix is to write species_prefix at merge time (Fungi_BFD MERGE_INFERNAL); an earlier
--- build had the column. Until then, join through this view.
-CREATE OR REPLACE VIEW v_infernal_rfam_tagged AS
-SELECT s.LOCUSTAG AS species_prefix, h.*
-FROM infernal_rfam h
-JOIN (SELECT LOCUSTAG,
-             regexp_replace(regexp_replace(SPECIES || '_' || STRAIN, '[^A-Za-z0-9_.-]', '_', 'g'),
-                            '_+', '_', 'g') AS genome_out
-      FROM species WHERE SPECIES IS NOT NULL AND STRAIN IS NOT NULL) s USING (genome_out)
-WHERE h.olp IN ('*', '^');
-COMMENT ON VIEW v_infernal_rfam_tagged IS 'infernal_rfam with species_prefix (= species.LOCUSTAG) added, clan-competition losers dropped (olp in ''*'',''^''). infernal_rfam itself keys genomes by genome_out, the genome_annotation <out> name, not by LOCUSTAG, so joins to any other table must go through this view. Covers 4,590 of 4,745 scanned genomes; the other 155 <out> names are not reconstructible from species. Rfam coverage is partial: 4,589 of 24,343 genomes have any scan. Intron labelling built on this view: docs/intron_survey/2026-12-22/rfam_intron_join.md.';
+-- It existed only because infernal_rfam keyed genomes by genome_out, the
+-- genome_annotation <out> name, so no join to any other table worked. It
+-- rebuilt the key from species as sanitise(SPECIES || '_' || STRAIN).
+-- That could never be complete: the join required STRAIN IS NOT NULL, so every
+-- genome with no strain was dropped without an error. Measured 2026-12-24 over
+-- the 4,733 genomes in the Infernal store: 152 have an empty STRAIN, and 0 are
+-- absent from samples.csv. (An earlier note in
+-- docs/intron_survey/2026-12-22/rfam_intron_join.md said the unmapped genomes
+-- were missing from samples.csv. They were not; they had no strain.)
+-- Examples: Agaricus_langei F5C4F1FC, Buellia_spuria F1D1C5D7,
+-- Cladonia_squamosa FA62100E, Sporothrix_epigloea FCAE92E2.
+-- Fungi_BFD #150 fixed this at the source: RUN_INFERNAL names its output
+-- <LOCUSTAG>.rfam.tblout.gz and the merge reads the key off the file name, so
+-- infernal_rfam now carries species_prefix like every other genome-level
+-- table. genome_out is gone from the table, which would make this view invalid
+-- rather than merely redundant.
+-- Join infernal_rfam directly. For winners only, add: WHERE olp IN ('*','^').
