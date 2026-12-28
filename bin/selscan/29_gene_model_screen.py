@@ -157,11 +157,11 @@ def main():
         for r in csv.DictReader(f, delimiter="\t"): site_field[r["OG"]] = r["BEB_sites_M8"]
     for c in cand: c["sites"] = site_field.get(c["OG"], "")
 
-    seen = {c["OG"] for c in cand}
+    bs_sites = {(r["OG"], r["fg"]): r.get("BEB_fg_sites", "") for r in rd(f"{a.ony}/ony30bs/results/branchsite_hits.tsv")}
     for r in rd(f"{a.ony}/ony30bs/results/branchsite_hits_reviewed.tsv"):
         if r["fg"] == "COCC1" and str(r["suspect"]).lower() in ("false", "0"):
             cand.append(dict(OG=r["OG"], set="C_branchsite", aln=f"{a.ony}/ony30trim/aln", og=f"{a.ony}/screen/og",
-                             sites=r.get("BEB_fg_sites", ""), fg="FCEA440F"))
+                             sites=bs_sites.get((r["OG"], r["fg"]), ""), fg="FCEA440F"))
     for r in rd(f"{a.ony}/secretome/results/secretome_hits_annotated.tsv"):
         cand.append(dict(OG=r["OG"], set="D_secretome", aln=f"{a.ony}/secretome/aln", og=f"{a.ony}/secretome/og",
                          sites=r.get("BEB_sites_M8", ""), fg=""))
