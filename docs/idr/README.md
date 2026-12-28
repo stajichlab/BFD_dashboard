@@ -12,6 +12,13 @@ Branch: `idr-analysis` (worktree `/bigdata/stajichlab/shared/projects/BFD/BFD_da
 
 Earlier work (already in the repo): `docs/analyses/deeploc_idp/` (pre-registered DeepLoc and IDR report, 2026-11-16, post hoc 2026-11-21).
 
+## State on 2026-12-28
+- **The data freeze is met.** All 24,354 protein-coding genomes have AIUPred output and 24,353 are in
+  the merged tables (rebuilt 2026-12-21); the single exclusion, `FC3CA7AA`, is on the curation
+  suppress list. Counts, table versions and the manifest: `freeze_2026-12-28.md`. The
+  pre-registered O1-O4 metrics and decision D2 may now run.
+- The lists `data/idr_297_files_not_merged.txt` and `data/idr_686_never_run.txt` are superseded.
+
 ## State on 2026-12-14
 - Owner decisions: (D1) run AIUPred on the unprocessed genomes through the BFD Nextflow pipelines; (D2) recompute the old IDR figures and tables in place, after D1.
 - A live pipeline run (`Fungi_BFD_runs/BFD_function_full`, started 2026-12-12, `run_idp: true`, `skip_merge: true`) is producing IDP output. Do not start a second Nextflow run on the same `results/` folder while it is active. See section 10 of the plan.
