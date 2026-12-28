@@ -14,9 +14,12 @@ Checks per member (each returns coordinates and a flag, never a verdict):
   G3 site at a junction : a BEB site whose codon lies within 2 codons of an exon-exon junction in that member
   G4 outlier structure  : CDS length or exon count more than 20% from the orthogroup median, or the member masked by 04_codon_align
   G5 split or fused     : another member of the same orthogroup on the same contig within 5 kb (informative only where an OG has paralogs)
-Decision (spec), with one refinement fixed here before any result was seen: a site counts as flagged when at least two members flag it
-for a site-model candidate (a pervasive signal needs more than one sequence), or when the foreground member flags it for a branch-site
-candidate. drop = at least half the sites flagged; stands = none flagged and no G1/G4 member flag touches the signal region; doubtful = the rest.
+Decision (spec). A site is flagged when an exon-exon junction sits within 2 codons of it in at least two members (the foreground member,
+for a branch-site candidate), or when at least two members (the foreground member) have an incomplete model and the site is within 20
+codons of their terminus, or when at least 30% of members have no residue in that column. The first run of this screen also treated any
+member-level G4 flag as flagging every site in that member; that contradicts the spec, which flags a member's masked or gapped SEGMENT
+where it covers the signal region, and it made G4 the reason for 93% of flagged sites. Corrected here after seeing that; both sets of
+numbers are reported in the log. Member-level G1, G4 and G5 flags are still reported and still decide stands vs doubtful. drop = at least half the sites flagged; stands = none flagged and no G1/G4 member flag touches the signal region; doubtful = the rest.
 A candidate with no mappable site cannot be called from sites and is reported as 'no sites' with its member flags.
 
 Usage: 29_gene_model_screen.py --ony <ony53 dir> --genomes <genome_annotation dir> --out <dir>
@@ -33,6 +36,7 @@ JUNCTION = 2         # codons
 OUTLIER = 0.20
 NEIGHBOUR = 5000     # bp
 UPSTREAM = 300       # bp scanned upstream for G2
+GAP_FRAC = 0.30      # a column this gappy is not evidence about any one gene model
 
 
 def rc(s): return s.translate(COMP)[::-1]
@@ -222,27 +226,27 @@ def main():
         n_mem = len([m for m in members if "cds_len" in m])
         flagged = 0
         for col, pp in sites:
-            hits, mapped = [], 0
+            junc, g1end, mapped, gap = [], [], 0, 0
             for m in members:
                 if "cds_len" not in m: continue
+                row = rows[m["row"]]; codons = [row[i:i + 3] for i in range(0, len(row), 3)]
+                if col - 1 < len(codons) and codons[col - 1] == "---": gap += 1
                 g = gen[taxa[m["taxon"]]]
-                codons = [rows[m["row"]][i:i + 3] for i in range(0, len(rows[m["row"]]), 3)]
                 ri = map_site(codons, prot.get(f"{m['taxon']}|{m['prot']}", ""), col)
                 if ri is None: continue
                 mapped += 1
-                j = g.junctions(m["prot"]); off = ri * 3
-                near_j = any(abs(off - x) <= JUNCTION * 3 for x in j)
-                why = []
-                if near_j: why.append("G3_junction")
-                if m.get("g4"): why.append("G4")
-                if m.get("g1") and (ri < MASK_FLANK or ri > m["cds_len"] // 3 - MASK_FLANK): why.append("G1_end")
-                if why: hits.append(f"{m['taxon']}:{'+'.join(why)}")
-            need_fg = c["fg"]
-            if need_fg: is_flag = any(h.startswith(need_fg) for h in hits)
-            else: is_flag = len(hits) >= 2
+                off = ri * 3
+                if any(abs(off - x) <= JUNCTION * 3 for x in g.junctions(m["prot"])): junc.append(m["taxon"])
+                if m.get("g1") and (ri < MASK_FLANK or ri > m["cds_len"] // 3 - MASK_FLANK): g1end.append(m["taxon"])
+            gap_frac = gap / max(1, n_mem)
+            fg = c["fg"]
+            if fg: is_flag = (fg in junc) or (fg in g1end) or gap_frac >= GAP_FRAC
+            else: is_flag = len(junc) >= 2 or len(g1end) >= 2 or gap_frac >= GAP_FRAC
+            why = ([f"junction:{'+'.join(junc)}"] if junc else []) + ([f"incomplete_end:{'+'.join(g1end)}"] if g1end else []) \
+                + ([f"gap_frac:{gap_frac:.2f}"] if gap_frac >= GAP_FRAC else [])
             flagged += bool(is_flag)
-            site_out.append(dict(OG=og, set=c["set"], column=col, P=pp, members_mapped=mapped,
-                                 n_members_flagging=len(hits), flagged=int(is_flag), detail=";".join(hits[:8])))
+            site_out.append(dict(OG=og, set=c["set"], column=col, P=pp, members_mapped=mapped, gap_frac=round(gap_frac, 3),
+                                 n_junction=len(junc), n_incomplete_end=len(g1end), flagged=int(is_flag), detail=";".join(why)))
         member_flag = sum(1 for m in members if m.get("g1") or m.get("g4"))
         if not sites: call, why = "no sites", f"{member_flag}/{n_mem} members carry a G1 or G4 flag"
         elif flagged >= (len(sites) + 1) // 2: call, why = "drop", f"{flagged}/{len(sites)} sites flagged"
