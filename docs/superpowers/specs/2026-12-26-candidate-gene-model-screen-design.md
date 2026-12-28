@@ -1,6 +1,6 @@
 # Gene-model screen of the Onygenales selection candidates
 
-Status: RULES FIXED, NOT RUN. Date: 2026-12-26. Written before any gene model was looked at, because every artefact call in `docs/analyses/onygenales_selection/README.md` so far (RAD50, the five end-site genes, the segment-flagged branch-site hits, the two short OG0006241 members) was a reading of alignment columns, and the log says each time that no gene model was inspected. This document fixes what counts as evidence before the data are seen, as step 21 did for the secretome calibration.
+Status: RUN 2026-12-28; result in `docs/analyses/onygenales_selection/README.md` step 23, which also records the two corrections made during the run. Date: 2026-12-26. Written before any gene model was looked at, because every artefact call in `docs/analyses/onygenales_selection/README.md` so far (RAD50, the five end-site genes, the segment-flagged branch-site hits, the two short OG0006241 members) was a reading of alignment columns, and the log says each time that no gene model was inspected. This document fixes what counts as evidence before the data are seen, as step 21 did for the secretome calibration.
 
 ## Intent
 For every selection candidate, decide whether the signal can come from the gene model rather than from selection. The output is one call per candidate — **stands**, **doubtful**, or **drop** — with the evidence that produced it, and an explicit statement where the available data cannot settle it.
