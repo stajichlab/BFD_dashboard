@@ -26,6 +26,12 @@ website:
             text: Localization
           - href: 05_functional_domains.qmd
             text: Functional areas
+          - href: 23_idr_abundance.qmd
+            text: IDR abundance
+          - href: 24_idr_pfam.qmd
+            text: IDR and Pfam
+          - href: 25_idr_placement_evolution.qmd
+            text: IDR placement and evolution
       - text: Clades
         menu:
           - href: 04_phylum_patterns.qmd

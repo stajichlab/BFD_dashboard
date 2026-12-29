@@ -1,0 +1,7 @@
+trait	label	n	blomberg_K	K_perm_p	pagel_lambda	lambda_LR_vs_0
+pct_ge30	% proteins IDR fraction >= 0.3	1661	0.49469	0.001	0.99999	1940.6
+mean_f_all0	mean IDR fraction	1661	0.54098	0.001	0.99999	1962.4
+pct_no_pfam	% proteins without Pfam	1661	0.33678	0.001	0.99051	2295.2
+log_n_prot	log10 proteins	1661	0.31647	0.001	0.98371	2090.1
+gc_pct	genome GC %	1661	0.28466	0.001	0.99002	2112.6
+log_median_len	log10 median protein length	1661	0.18076	0.001	0.97504	1639.2

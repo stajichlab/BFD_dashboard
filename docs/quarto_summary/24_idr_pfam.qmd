@@ -1,0 +1,95 @@
+---
+title: "Pfam domains and IDR content"
+---
+
+Question: which Pfam families go with proteins of a given IDR fraction? Proteins are placed in bins of IDR fraction (a bin per 0.1 step; "no IDR row" is its own bin). For each family and bin, the observed count of proteins is compared with the count expected from the family's protein-length mix (the share of each fraction bin inside each length bin, over all proteins). The ratio is shown as log2(observed/expected). Each protein counts once per family. Data: genus representatives (1,696 genomes, 18.8 million proteins); families with at least 1,000 proteins. This is an association; it does not say that the domain causes the disorder.
+
+## Sweep through IDR fraction bins
+
+![Families most enriched in six IDR fraction bins (up to six per bin, observed at least 30 times, q below 0.01). Brown: more proteins than expected for their length; green: fewer. The colour scale is clipped at plus or minus 3.](figures/idr/D1_pfam_by_fraction_bin.png){width=80%}
+
+| IDR fraction bin | Top families (log2 obs/exp) |
+|---|---|
+| no IDR row | [PF19302](https://www.ebi.ac.uk/interpro/entry/pfam/PF19302/) DUF5915 (2.6); [PF23731](https://www.ebi.ac.uk/interpro/entry/pfam/PF23731/) ARM_ECM29_C (2.5); [PF12460](https://www.ebi.ac.uk/interpro/entry/pfam/PF12460/) MMS19_C (2.5); [PF23243](https://www.ebi.ac.uk/interpro/entry/pfam/PF23243/) HEAT_HEATR1 (2.5) |
+| 0.0-0.1 | [PF00343](https://www.ebi.ac.uk/interpro/entry/pfam/PF00343/) Phosphorylase (4.4); [PF16381](https://www.ebi.ac.uk/interpro/entry/pfam/PF16381/) Coatomer_g_Cpla (4.0); [PF01502](https://www.ebi.ac.uk/interpro/entry/pfam/PF01502/) PRA-CH (4.0); [PF01503](https://www.ebi.ac.uk/interpro/entry/pfam/PF01503/) PRA-PH (4.0) |
+| 0.1-0.2 | [PF08079](https://www.ebi.ac.uk/interpro/entry/pfam/PF08079/) Ribosomal_L30_N (3.3); [PF00327](https://www.ebi.ac.uk/interpro/entry/pfam/PF00327/) Ribosomal_L30 (2.9); [PF05019](https://www.ebi.ac.uk/interpro/entry/pfam/PF05019/) Coq4 (2.8); [PF13862](https://www.ebi.ac.uk/interpro/entry/pfam/PF13862/) BCCIP (2.7) |
+| 0.2-0.3 | [PF00189](https://www.ebi.ac.uk/interpro/entry/pfam/PF00189/) Ribosomal_S3_C (3.5); [PF07650](https://www.ebi.ac.uk/interpro/entry/pfam/PF07650/) KH_2 (3.3); [PF27657](https://www.ebi.ac.uk/interpro/entry/pfam/PF27657/) RRT15 (3.2); [PF21902](https://www.ebi.ac.uk/interpro/entry/pfam/PF21902/) PTM1-like_N (2.6) |
+| 0.3-0.4 | [PF17135](https://www.ebi.ac.uk/interpro/entry/pfam/PF17135/) Ribosomal_L18 (3.0); [PF26569](https://www.ebi.ac.uk/interpro/entry/pfam/PF26569/) EIF3CL_C (2.9); [PF05470](https://www.ebi.ac.uk/interpro/entry/pfam/PF05470/) eIF-3c_N (2.8); [PF11916](https://www.ebi.ac.uk/interpro/entry/pfam/PF11916/) Vac14_Fig4_bd (2.7) |
+| 0.4-0.5 | [PF21638](https://www.ebi.ac.uk/interpro/entry/pfam/PF21638/) SDA1_C (3.3); [PF05285](https://www.ebi.ac.uk/interpro/entry/pfam/PF05285/) SDA1_dom (3.3); [PF08158](https://www.ebi.ac.uk/interpro/entry/pfam/PF08158/) SDA1_HEAT (3.3); [PF14578](https://www.ebi.ac.uk/interpro/entry/pfam/PF14578/) GTP_EFTU_D4 (3.1) |
+| 0.5-0.6 | [PF24565](https://www.ebi.ac.uk/interpro/entry/pfam/PF24565/) Ned1_M (3.5); [PF01192](https://www.ebi.ac.uk/interpro/entry/pfam/PF01192/) RNA_pol_Rpb6 (3.5); [PF10567](https://www.ebi.ac.uk/interpro/entry/pfam/PF10567/) Nab6_mRNP_bdg (3.4); [PF06682](https://www.ebi.ac.uk/interpro/entry/pfam/PF06682/) SARAF (3.3) |
+| 0.6-0.7 | [PF04147](https://www.ebi.ac.uk/interpro/entry/pfam/PF04147/) Nop14 (3.9); [PF08690](https://www.ebi.ac.uk/interpro/entry/pfam/PF08690/) GET2 (3.9); [PF21380](https://www.ebi.ac.uk/interpro/entry/pfam/PF21380/) Nrd1-Seb1_dom2 (3.9); [PF21356](https://www.ebi.ac.uk/interpro/entry/pfam/PF21356/) Vps27_GAT-like (3.7) |
+| 0.7-0.8 | [PF12353](https://www.ebi.ac.uk/interpro/entry/pfam/PF12353/) eIF3g (4.0); [PF08597](https://www.ebi.ac.uk/interpro/entry/pfam/PF08597/) eIF3_subunit (3.9); [PF04098](https://www.ebi.ac.uk/interpro/entry/pfam/PF04098/) Rad52_Rad22 (3.8); [PF03126](https://www.ebi.ac.uk/interpro/entry/pfam/PF03126/) Plus-3 (3.8) |
+| 0.8-0.9 | [PF15624](https://www.ebi.ac.uk/interpro/entry/pfam/PF15624/) Mif2_N (4.5); [PF11699](https://www.ebi.ac.uk/interpro/entry/pfam/PF11699/) CENP-C_C (4.4); [PF09368](https://www.ebi.ac.uk/interpro/entry/pfam/PF09368/) Sas10 (4.4); [PF25479](https://www.ebi.ac.uk/interpro/entry/pfam/PF25479/) Vts1 (4.3) |
+| 0.9-1.0 | [PF11489](https://www.ebi.ac.uk/interpro/entry/pfam/PF11489/) Aim21 (4.3); [PF08243](https://www.ebi.ac.uk/interpro/entry/pfam/PF08243/) SPT2 (4.3); [PF09405](https://www.ebi.ac.uk/interpro/entry/pfam/PF09405/) Btz (4.3); [PF03343](https://www.ebi.ac.uk/interpro/entry/pfam/PF03343/) SART-1 (4.3) |
+
+Full table: `figures/idr/pfam_enrichment_by_fbin.tsv` (all families and bins, with z-scores). The q-value is a Benjamini-Hochberg rank adjustment over all family-bin tests and is used for ranking; it was not checked against a permutation null.
+
+## Proteins without a Pfam domain
+
+![Share of proteins with no Pfam domain, by protein IDR-fraction bin.](figures/idr/D2_no_pfam_by_fraction_bin.png){width=60%}
+
+| IDR fraction bin | Proteins with no Pfam | Expected (length-matched) | log2 obs/exp |
+|---|---|---|---|
+| no IDR row | 2,639,159 | 3,032,100 | -0.2 |
+| 0.0-0.1 | 47,051 | 102,600 | -1.12 |
+| 0.1-0.2 | 284,636 | 455,020 | -0.68 |
+| 0.2-0.3 | 402,273 | 493,710 | -0.3 |
+| 0.3-0.4 | 421,081 | 440,560 | -0.07 |
+| 0.4-0.5 | 409,601 | 378,420 | 0.11 |
+| 0.5-0.6 | 379,224 | 313,890 | 0.27 |
+| 0.6-0.7 | 346,107 | 258,890 | 0.42 |
+| 0.7-0.8 | 317,095 | 217,970 | 0.54 |
+| 0.8-0.9 | 289,945 | 181,210 | 0.68 |
+| 0.9-1.0 | 885,196 | 546,950 | 0.69 |
+
+## Families whose proteins are the most and least disordered
+
+![Pfam families with the highest and lowest excess of IDR fraction. Excess is the mean protein IDR fraction minus the average for proteins of the same length bin.](figures/idr/F4_pfam_disorder_excess.png){width=90%}
+
+Most disordered:
+
+| Family | Proteins | Genomes | IDR fraction excess | Domain residues inside an IDR (share) |
+|---|---|---|---|---|
+| [PF09649](https://www.ebi.ac.uk/interpro/entry/pfam/PF09649/) CHZ | 1,777 | 1,475 | +0.700 | 0.97 |
+| [PF28225](https://www.ebi.ac.uk/interpro/entry/pfam/PF28225/) LOC1_helical | 1,075 | 1,048 | +0.695 | 0.95 |
+| [PF03879](https://www.ebi.ac.uk/interpro/entry/pfam/PF03879/) Cgr1 | 1,598 | 1,536 | +0.690 | 0.96 |
+| [PF10685](https://www.ebi.ac.uk/interpro/entry/pfam/PF10685/) KGG | 788 | 601 | +0.689 | 0.96 |
+| [PF10295](https://www.ebi.ac.uk/interpro/entry/pfam/PF10295/) DUF2406 | 1,112 | 1,045 | +0.689 | 0.95 |
+| [PF15377](https://www.ebi.ac.uk/interpro/entry/pfam/PF15377/) DUF4604 | 1,483 | 1,405 | +0.687 | 0.96 |
+| [PF15811](https://www.ebi.ac.uk/interpro/entry/pfam/PF15811/) SVIP | 771 | 735 | +0.686 | 0.96 |
+| [PF12223](https://www.ebi.ac.uk/interpro/entry/pfam/PF12223/) DUF3602 | 3,567 | 1,413 | +0.686 | 0.96 |
+| [PF30865](https://www.ebi.ac.uk/interpro/entry/pfam/PF30865/) C16C6_04 | 884 | 869 | +0.686 | 0.96 |
+| [PF05532](https://www.ebi.ac.uk/interpro/entry/pfam/PF05532/) CsbD | 657 | 438 | +0.685 | 0.96 |
+| [PF09282](https://www.ebi.ac.uk/interpro/entry/pfam/PF09282/) Mago-bind | 1,526 | 1,442 | +0.683 | 0.96 |
+| [PF12572](https://www.ebi.ac.uk/interpro/entry/pfam/PF12572/) DUF3752 | 1,513 | 1,440 | +0.683 | 0.96 |
+| [PF06658](https://www.ebi.ac.uk/interpro/entry/pfam/PF06658/) DUF1168 | 1,543 | 1,473 | +0.683 | 0.96 |
+| [PF04979](https://www.ebi.ac.uk/interpro/entry/pfam/PF04979/) IPP-2 | 1,707 | 1,602 | +0.682 | 0.96 |
+| [PF08243](https://www.ebi.ac.uk/interpro/entry/pfam/PF08243/) SPT2 | 1,462 | 1,378 | +0.682 | 0.96 |
+
+Least disordered:
+
+| Family | Proteins | Genomes | IDR fraction excess | Domain residues inside an IDR (share) |
+|---|---|---|---|---|
+| [PF19302](https://www.ebi.ac.uk/interpro/entry/pfam/PF19302/) DUF5915 | 1,383 | 1,295 | -0.330 | 0.00 |
+| [PF12397](https://www.ebi.ac.uk/interpro/entry/pfam/PF12397/) U3snoRNP10 | 1,543 | 1,479 | -0.330 | 0.00 |
+| [PF23243](https://www.ebi.ac.uk/interpro/entry/pfam/PF23243/) HEAT_HEATR1 | 1,494 | 1,422 | -0.329 | 0.00 |
+| [PF08146](https://www.ebi.ac.uk/interpro/entry/pfam/PF08146/) BP28CT | 1,690 | 1,597 | -0.328 | 0.00 |
+| [PF13001](https://www.ebi.ac.uk/interpro/entry/pfam/PF13001/) ECM29_N | 1,248 | 1,185 | -0.327 | 0.00 |
+| [PF23731](https://www.ebi.ac.uk/interpro/entry/pfam/PF23731/) ARM_ECM29_C | 1,120 | 1,082 | -0.327 | 0.02 |
+| [PF23280](https://www.ebi.ac.uk/interpro/entry/pfam/PF23280/) TPR_26 | 558 | 551 | -0.327 | 0.00 |
+| [PF18816](https://www.ebi.ac.uk/interpro/entry/pfam/PF18816/) Importin_rep_5 | 1,150 | 1,112 | -0.326 | 0.00 |
+| [PF24492](https://www.ebi.ac.uk/interpro/entry/pfam/PF24492/) HEAT_ECM29 | 1,338 | 1,213 | -0.326 | 0.00 |
+| [PF24714](https://www.ebi.ac.uk/interpro/entry/pfam/PF24714/) TOR1L1_N | 748 | 606 | -0.326 | 0.00 |
+| [PF00275](https://www.ebi.ac.uk/interpro/entry/pfam/PF00275/) EPSP_synthase | 1,854 | 1,622 | -0.323 | 0.00 |
+| [PF12460](https://www.ebi.ac.uk/interpro/entry/pfam/PF12460/) MMS19_C | 2,366 | 1,574 | -0.322 | 0.00 |
+| [PF14500](https://www.ebi.ac.uk/interpro/entry/pfam/PF14500/) MMS19_N | 1,741 | 1,605 | -0.321 | 0.00 |
+| [PF26523](https://www.ebi.ac.uk/interpro/entry/pfam/PF26523/) Trm732_C | 991 | 971 | -0.320 | 0.01 |
+| [PF25150](https://www.ebi.ac.uk/interpro/entry/pfam/PF25150/) TPR_Trm732 | 1,287 | 1,230 | -0.320 | 0.01 |
+
+![Family abundance against IDR fraction excess.](figures/idr/F5_pfam_abundance_vs_excess.png){width=55%}
+
+## How domains sit next to IDRs
+
+![Left: share of domain copies with an IDR segment within 30 aa upstream or downstream. Right: mean relative position of the domain in the protein against the share of domains that overlap an IDR segment. One point per family with at least 500 domains.](figures/idr/D3_domain_context.png){width=90%}
+
+Table: `figures/idr/domain_context_ranked.tsv`. A family far above the diagonal on the left is flanked on one side only. This describes position in the predicted structure and does not test function.

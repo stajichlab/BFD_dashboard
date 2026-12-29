@@ -1,0 +1,5 @@
+	n_genomes	median_diff	median_ratio
+A1 C-terminal IDR	22.0000	-0.0220	0.9079
+A1 N-terminal IDR	22.0000	-0.0285	0.8835
+A2 signal vs none, C-terminal IDR	1677.0000	-0.0845	0.7225
+A2 signal vs none, N-terminal IDR	1677.0000	-0.2177	0.3633

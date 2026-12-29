@@ -1,0 +1,20 @@
+tf_family	n_tips	median_family_size	mean_idr_excess	tip_spearman	pic_r	n_contrasts	p	q	link
+Fungal-specific transcription factor domain 2 (Fungal_trans_2)	1157	27	-0.039588	-0.56412	-0.50395	1156	1.5319e-75	2.9105e-74	True
+C2H2 zinc finger variant	1191	4	0.446	-0.2605	-0.35351	1190	2.2144e-36	2.1037e-35	True
+GATA zinc finger	1480	7	0.5175	-0.30429	-0.30089	1479	2.387e-32	1.5118e-31	True
+Homeodomain	1445	7	0.50019	-0.43592	-0.30315	1444	4.2682e-32	2.0274e-31	True
+Zn(II)2Cys6 zinc cluster	1485	70	0.11781	-0.58478	-0.29491	1484	3.4873e-31	1.3252e-30	True
+High mobility group box	1486	8	0.45633	-0.17827	-0.2845	1485	4.5725e-29	1.448e-28	True
+Fungal-specific transcription factor domain (C-terminal to Zn_clus)	1482	57	0.049247	-0.35334	-0.26882	1481	5.9907e-26	1.626e-25	True
+C2H2 zinc finger	1490	24	0.40627	-0.35418	-0.26527	1489	2.0482e-25	4.8644e-25	True
+Heat shock factor DNA-binding domain	1423	3	0.46038	-0.30244	-0.2257	1422	6.8064e-18	1.4369e-17	True
+Forkhead / winged-helix domain	1451	4	0.49647	0.018979	-0.21422	1450	1.5982e-16	3.0365e-16	True
+CBFD_NFYB_HMF	1490	10	0.2062	-0.38293	-0.21017	1489	2.4536e-16	4.238e-16	True
+Homeobox KN domain	837	4	0.3428	-0.42129	-0.2334	836	8.0853e-12	1.2802e-11	True
+Basic helix-loop-helix	1487	10	0.55444	-0.1956	-0.13797	1486	9.2269e-08	1.3485e-07	False
+Basic leucine zipper variant	1464	6	0.53596	-0.18955	-0.13439	1463	2.4565e-07	3.3339e-07	False
+Basic leucine zipper	1485	8	0.51985	0.0056811	-0.091886	1484	0.000392	0.00049654	False
+CCCH zinc finger	1486	8	0.30592	-0.14248	-0.033104	1485	0.20217	0.24008	False
+Myb-like DNA-binding domain	1490	12	0.39468	-0.20975	0.027181	1489	0.2944	0.32904	False
+APSES-type DNA-binding domain (KilA-N)	1083	3	0.34135	-0.16566	0.028712	1082	0.34517	0.36435	False
+Myb-like DNA-binding domain variant	1490	10	0.38761	0.031036	-0.017743	1489	0.49373	0.49373	False

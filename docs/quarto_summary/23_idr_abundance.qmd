@@ -1,0 +1,39 @@
+---
+title: "IDR abundance across taxa"
+---
+
+Intrinsically disordered regions (IDRs) are taken from the `idp_summary` and `idp` tables of the BFD database. The predictor and its threshold are not recorded in this analysis, so all values are predictions of one tool. A protein without a row counts as fraction 0 (the audit in `docs/analyses/deeploc_idp/` found rows for 59.8% of proteins and a steep rise with protein length; the rule for a missing row was not confirmed). The unit is one genome per genus (`is_genus_rep`, annotated). Values in the tables are medians over those genomes. Pfam hits use a domain i-evalue of 1e-5 or lower.
+
+## Share of proteins with IDRs, by phylum
+
+![Per-genome share of proteins with an IDR fraction of at least 0.3, by phylum. Boxes: quartiles with 5th and 95th percentile whiskers; points: genomes.](figures/idr/F1_pct_idr_by_phylum.png){width=90%}
+
+| Phylum | Genomes | % proteins with an IDR | % with fraction >= 0.3 | % with fraction >= 0.5 | Mean fraction | % without Pfam | % disordered (>= 0.5) and no Pfam | IDR segments per protein | Mean segment length (aa) |
+|---|---|---|---|---|---|---|---|---|---|
+| Mortierellomycota | 14 | 65.1 | 44.0 | 28.2 | 0.315 | 33.4 | 13.2 | 1.21 | 146 |
+| Chytridiomycota | 36 | 63.0 | 40.4 | 24.0 | 0.286 | 31.8 | 11.1 | 1.10 | 125 |
+| Blastocladiomycota | 6 | 64.8 | 40.1 | 23.1 | 0.282 | 33.2 | 11.3 | 1.16 | 125 |
+| Ascomycota | 1063 | 63.4 | 39.8 | 24.7 | 0.292 | 25.8 | 10.7 | 1.03 | 129 |
+| Monoblepharomycota | 2 | 64.0 | 39.6 | 24.0 | 0.289 | 35.4 | 12.4 | 1.11 | 124 |
+| Basidiomycota | 433 | 61.1 | 39.3 | 24.5 | 0.284 | 36.5 | 13.4 | 1.00 | 130 |
+| Kickxellomycota | 15 | 58.6 | 37.6 | 23.0 | 0.270 | 28.1 | 9.6 | 1.05 | 126 |
+| Zoopagomycota | 8 | 55.8 | 34.0 | 19.3 | 0.244 | 29.7 | 9.9 | 0.89 | 115 |
+| Mucoromycota | 40 | 55.9 | 33.5 | 18.9 | 0.242 | 28.1 | 7.8 | 0.88 | 112 |
+| Aphelidiomycota | 2 | 52.7 | 27.8 | 14.8 | 0.204 | 30.8 | 7.5 | 0.83 | 103 |
+| Neocallimastigomycota | 5 | 43.8 | 24.1 | 13.1 | 0.173 | 39.1 | 6.9 | 0.78 | 124 |
+| Glomeromycota | 15 | 34.4 | 20.6 | 12.5 | 0.151 | 59.5 | 8.9 | 0.47 | 97 |
+| Entomophthoromycota | 7 | 36.5 | 19.6 | 10.7 | 0.145 | 39.1 | 5.3 | 0.52 | 101 |
+| Microsporidia | 34 | 21.8 | 10.8 | 6.2 | 0.084 | 56.9 | 5.2 | 0.27 | 88 |
+
+Reading: Microsporidia have the lowest values (median 10.8% of proteins at fraction 0.3 or more); Mortierellomycota the highest (44.0%). Phyla with few genomes (fewer than 5) are in the table but not interpreted. Small proteins are less often scored (see above), and Microsporidia proteomes are short, so length is a confound. The next figure repeats the comparison inside length bins.
+
+## Inside length bins
+
+![Median share of proteins with an IDR fraction of at least 0.3, within four protein-length bins, by phylum.](figures/idr/F3_pct_idr_by_length_bin.png){width=90%}
+
+
+## Classes
+
+![Class medians (classes with at least 8 genus representatives) of five IDR measures. Colour is a z-score per column; the printed numbers are the medians (percent, or the mean fraction).](figures/idr/F2_class_heatmap.png){width=75%}
+
+Class table: `figures/idr/summary_by_CLASS.tsv`. These class values are cross-sectional and ignore shared ancestry (see the evolution page).

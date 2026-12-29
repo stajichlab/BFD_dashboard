@@ -1,0 +1,92 @@
+---
+title: "IDR placement, composition and evolution"
+---
+
+Same data and unit as the abundance page (one genome per genus; IDR predictions from `idp` and `idp_summary`).
+
+## Where IDR segments lie in proteins
+
+A segment is N-terminal if it starts within 10 aa of the start, C-terminal if it ends within 9 aa of the end, "whole" if it covers at least 90% of the protein, and internal otherwise.
+
+![Share of IDR segments (left) and of IDR residues (right) in each placement class, by phylum.](figures/idr/P1_placement_by_phylum.png){width=90%}
+
+| Phylum | N-terminal (%) | internal (%) | C-terminal (%) | whole (%) |
+|---|---|---|---|---|
+| Ascomycota | 28.6 | 41.3 | 25.3 | 4.7 |
+| Basidiomycota | 27.2 | 43.2 | 24.7 | 4.9 |
+| Mucoromycota | 27.4 | 44.2 | 24.3 | 4.1 |
+| Chytridiomycota | 25.3 | 50.7 | 20.6 | 3.4 |
+| Microsporidia | 24.0 | 46.9 | 22.7 | 6.3 |
+| Kickxellomycota | 23.6 | 52.8 | 20.1 | 3.4 |
+| Glomeromycota | 26.8 | 41.3 | 25.3 | 6.5 |
+| Mortierellomycota | 24.2 | 49.6 | 22.5 | 3.8 |
+| Zoopagomycota | 26.1 | 44.1 | 24.9 | 5.0 |
+| Entomophthoromycota | 27.1 | 41.7 | 26.3 | 4.8 |
+| Blastocladiomycota | 26.1 | 48.1 | 23.1 | 2.7 |
+| Neocallimastigomycota | 15.7 | 62.8 | 19.2 | 2.3 |
+
+![Distribution of IDR residues along the relative protein length (segment midpoints, 20 bins), for the seven phyla with the most genomes.](figures/idr/P2_position_profile.png){width=65%}
+
+![Segment length distribution (log2 bins).](figures/idr/P3_segment_length.png){width=60%}
+
+## Composition of IDR segments
+
+Amino-acid shares inside IDR residues are compared with residues of proteins that have no IDR segment (log2 ratio). Positive: more frequent in IDRs.
+
+![Log2 ratio of amino-acid frequency in IDR residues to frequency in proteins with no IDR, by phylum.](figures/idr/C1_composition_by_phylum.png){width=75%}
+
+In all genomes pooled the most enriched residues are P (+0.89), S (+0.61), Q (+0.50), R (+0.41); the most depleted are C (-1.84), W (-1.26), F (-1.05), I (-0.98) (log2 ratios).
+
+![Spearman correlation across genomes between the share of each amino acid among IDR residues and the genome GC content.](figures/idr/C2_idr_composition_vs_gc.png){width=55%}
+
+The IDR amino-acid shares follow genome GC strongly (for example A rho +0.85, R rho +0.58, G rho +0.57 and I rho -0.86, N rho -0.80, K rho -0.66). The earlier DeepLoc/IDR analysis found only a mixed link between genome-wide IDR fraction and GC (rho 0.19); this figure shows that the composition inside IDRs, as opposed to their amount, tracks GC.
+
+## Evolution of IDR content
+
+Tree: the odb12 candidate reference tree (FastTree, 80 markers; unrooted tree rooted on five non-fungal outgroups). Tips: genus representatives and PASA second tips with IDR data. The 135 tips removed are the 130 flagged for marker occupancy below 0.5, the five outgroups, and tips without IDR data. 1,661 tips remain. This is one FastTree topology without a noise baseline (the repeat runs are not finished), so the results below carry that uncertainty.
+
+![Genus-representative tree. Rings from the tree outward: phylum, share of proteins with an IDR fraction of at least 0.3, genome GC.](figures/idr/E2_circular_tree.png){width=85%}
+
+Phylogenetic signal (the trait is more similar between related tips than random):
+
+| Trait | Tips | Blomberg K | Permutation p (999) | Pagel lambda |
+|---|---|---|---|---|
+| % proteins IDR fraction >= 0.3 | 1661 | 0.49 | 0.001 | 1.000 |
+| mean IDR fraction | 1661 | 0.54 | 0.001 | 1.000 |
+| % proteins without Pfam | 1661 | 0.34 | 0.001 | 0.991 |
+| log10 proteins | 1661 | 0.32 | 0.001 | 0.984 |
+| genome GC % | 1661 | 0.28 | 0.001 | 0.990 |
+| log10 median protein length | 1661 | 0.18 | 0.001 | 0.975 |
+
+Pagel lambda near 1 means the trait follows the tree as expected under Brownian motion; Blomberg K below 1 means closely related tips are less similar than that model predicts. The K p-value of 0.001 is the smallest value 999 permutations can give.
+
+Does IDR content move together with other genome traits once ancestry is removed? Phylogenetic independent contrasts (Felsenstein) give the answer; the tip correlation is shown for comparison.
+
+![Correlation of phylogenetic independent contrasts between IDR traits and genome traits.](figures/idr/E1_pic_matrix.png){width=60%}
+
+| Trait A | Trait B | Correlation over tips | Correlation over independent contrasts |
+|---|---|---|---|
+| pct_ge30 | mean_f_all0 | +1.00 | +0.98 |
+| pct_ge30 | pct_no_pfam | +0.18 | +0.07 |
+| pct_ge30 | log_n_prot | -0.03 | -0.28 |
+| pct_ge30 | gc_pct | +0.49 | +0.08 |
+| pct_ge30 | log_median_len | +0.24 | +0.09 |
+| mean_f_all0 | pct_no_pfam | +0.16 | -0.01 |
+| mean_f_all0 | log_n_prot | -0.01 | -0.26 |
+| mean_f_all0 | gc_pct | +0.51 | +0.13 |
+| mean_f_all0 | log_median_len | +0.24 | +0.12 |
+| pct_no_pfam | log_n_prot | +0.73 | +0.47 |
+| pct_no_pfam | gc_pct | -0.05 | -0.30 |
+| pct_no_pfam | log_median_len | -0.71 | -0.80 |
+| log_n_prot | gc_pct | +0.03 | -0.03 |
+| log_n_prot | log_median_len | -0.51 | -0.28 |
+| gc_pct | log_median_len | +0.32 | +0.25 |
+
+Reading: a large tip correlation that falls toward 0 over contrasts means the relation is carried by deep clade differences and not by repeated changes along branches. Contrasts need correct branch lengths; FastTree lengths on this tree are not validated here.
+
+## Limits
+
+- Predictions, not experiments; one predictor whose settings are not recorded here.
+- A missing IDR row is read as no IDR; not confirmed.
+- Cross-sectional summaries over genomes ignore ancestry; only the evolution section corrects for it.
+- Assembly and annotation quality differ between genomes. Short or fragmented gene sets (see `docs/phylo/odb12/followups_report.md`) change IDR statistics.
